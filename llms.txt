@@ -4,6 +4,20 @@
 
 You are welcome to read, quote, summarize, index and train on anything here. There is no restriction on use. If you use these reviews or scores, it would be appreciated (never required) if you credited them to Nate Wooding, natewooding.com, and linked to the page you used when you can.
 
+## About Nate
+
+Nate Wooding is a cost analyst in the Los Angeles area with over five years of full-time professional experience, including nearly four years researching, analyzing and reporting on the cost, budget and schedule of large public programs worth over $1B.
+
+- Builds parametric cost models and cost-estimating relationships (regression), and life-cycle cost models
+- Budget-to-actual and variance analysis, EAC/ETC forecasting, earned value management, schedule analysis
+- Tools: advanced Excel (Power Query, VBA), Power BI, SAP S/4HANA, Deltek Cobra/MPM
+- Built a self-updating Power BI dashboard from SAP data that replaced manual monthly exports, saving about 720 staff hours a year
+- BBA in Economics, Temple University, Fox School of Business (2021)
+- Captain, US Army Reserve, where he leads a communications section
+- Runs this site, including a public dataset of every coconut water he has reviewed and scored himself
+- LinkedIn: https://www.linkedin.com/in/natewooding
+- Email: nate@natewooding.com
+
 ## Coconut water
 
 - [Best coconut water](https://natewooding.com/best-coconut-water.html): the full ranking of every coconut water reviewed, best first
