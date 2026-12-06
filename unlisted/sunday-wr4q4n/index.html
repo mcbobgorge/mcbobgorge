@@ -114,7 +114,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 </head>
 <body>
 <h1 class="vh">South LA Wander Map</h1>
-<div class="load" id="load">Unrolling the map‚Ä¶</div>
+<div class="load" id="load">Unrolling the map…</div>
 <canvas id="map" aria-label="Map of places to walk to from the Lucas Museum"></canvas>
 
 <div class="hud">
@@ -136,7 +136,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 
 <div class="deco" id="deco" aria-hidden="true">
  <svg viewBox="0 0 60 60"><g fill="#3b2a18" stroke="#3b2a18"><circle cx="30" cy="30" r="17" fill="none" stroke-width="1.2"/><circle cx="30" cy="30" r="13" fill="none" stroke-width=".6"/><path d="M30 4l4 26h-8z"/><path d="M30 56l4-26h-8z" fill="#f2e3bf"/><path d="M4 30l26-3v6z" fill="#f2e3bf"/><path d="M56 30l-26-3v6z" fill="#f2e3bf"/></g><text x="30" y="3.6" font-family="IM Fell English SC,serif" font-size="8" text-anchor="middle" fill="#3b2a18" dominant-baseline="hanging" transform="translate(0,-3)">N</text></svg>
- <div class="scale" id="scale">¬Ω mile<i style="width:80px"></i></div>
+ <div class="scale" id="scale">½ mile<i style="width:80px"></i></div>
 </div>
 
 <section class="sheet" id="sheet" aria-label="Places">
@@ -150,7 +150,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 </section>
 
 <div class="pop" id="timePop" role="dialog" aria-label="Pick a time"><div class="box">
- <h3>What's open at‚Ä¶</h3>
+ <h3>What's open at…</h3>
  <p id="timeNote">The map follows the clock on its own. Drag to plan ahead, then return to now.</p>
  <div class="big" id="timeBig">2:00 PM</div>
  <input type="range" id="timeR" min="420" max="1320" step="5" value="840" aria-label="Time on Sunday">
@@ -164,7 +164,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
  <p><b>Your location.</b> Tap the locate button and allow location to get a live blue dot. If you say no, or GPS can't get a fix, tap the map where you are instead. Directions buttons open Google Maps.</p>
  <p><b>Found it.</b> Mark places as found; the tally is saved in this browser only.</p>
  <p><b>Hours.</b> Checked Dec 5, 2026 from the sources linked on each place. Several listings conflicted; those are noted. Walking times are straight-line estimates padded for the street grid.</p>
- <p class="tip">Map data ¬© OpenStreetMap contributors.</p>
+ <p class="tip">Map data © OpenStreetMap contributors.</p>
  <div class="acts"><button class="primary" id="infoOk">Close</button></div>
 </div></div>
 
@@ -219,10 +219,10 @@ const POI=[
 {id:'goldenstate',n:'Golden State Mutual building',c:'see',r:'West Adams',p:[34.03278,-118.30881],h:'day',d:'Paul R. Williams designed this 1949 headquarters for Golden State Mutual, once among the largest Black-owned insurers in the West.',t:'Exterior only.'},
 {id:'repclub',n:'Reparations Club',c:'shop',r:'West Adams',p:[34.02725,-118.33624],h:[[660,1020]],d:'Black-owned bookshop and art space with a cozy, carefully chosen shelf of Black authors.',t:'Sundays 11 to 5 per its site, which also says "closed Mondays."',u:'https://rep.club/pages/contact-us'},
 // Mercado La Paloma
-{id:'mercado',n:'Mercado La Paloma',c:'shop',r:'Mercado La Paloma',p:[34.01735,-118.27839],h:[[540,1260]],k:1,d:'A community market hall with Holbox, Oaxacalifornia, Chich√©n Itz√°, Komal and Donaji\'s Oaxacan crafts under one roof.',t:'Market open 9 to 9.',u:'https://www.timeout.com/los-angeles/shopping/mercado-la-paloma'},
+{id:'mercado',n:'Mercado La Paloma',c:'shop',r:'Mercado La Paloma',p:[34.01735,-118.27839],h:[[540,1260]],k:1,d:'A community market hall with Holbox, Oaxacalifornia, Chichén Itzá, Komal and Donaji\'s Oaxacan crafts under one roof.',t:'Market open 9 to 9.',u:'https://www.timeout.com/los-angeles/shopping/mercado-la-paloma'},
 {id:'holbox',n:'Holbox',c:'eat',r:'Mercado La Paloma',p:[34.01746,-118.27853],h:[[690,1260]],k:1,d:'Michelin-starred Mexican seafood counter. Weekend lines run about 30 minutes and can double at peak.',v:'Seafood counter; nothing confirmed vegan. Split up: one of you holds this line while the other orders at Oaxacalifornia.',vg:0,t:'Open 11:30 to 9.',u:'https://holboxla.com/about.html'},
-{id:'oaxa',n:'Oaxacalifornia',c:'eat',r:'Mercado La Paloma',p:[34.01726,-118.27825],h:[[570,1200]],k:1,d:'Oaxacan counter with handmade tortillas and juices.',v:'A separate vegan page on the menu: tlayuda, empanada and more. Reviewers rave about the black bean pur√©e and squash flowers.',vg:2,t:'Market site lists 9:30 to 8.',u:MCP+'oaxacalifornia'},
-{id:'chichen',n:'Chich√©n Itz√°',c:'eat',r:'Mercado La Paloma',p:[34.01742,-118.27823],h:[[540,1260]],d:'Yucatecan cooking: cochinita pibil, panuchos and more.',v:'No vegan dishes confirmed. Ask about lard in the beans.',vg:0,t:'Most listings say 9 to 9.',u:'https://www.timeout.com/los-angeles/restaurants/chichen-itza'},
+{id:'oaxa',n:'Oaxacalifornia',c:'eat',r:'Mercado La Paloma',p:[34.01726,-118.27825],h:[[570,1200]],k:1,d:'Oaxacan counter with handmade tortillas and juices.',v:'A separate vegan page on the menu: tlayuda, empanada and more. Reviewers rave about the black bean purée and squash flowers.',vg:2,t:'Market site lists 9:30 to 8.',u:MCP+'oaxacalifornia'},
+{id:'chichen',n:'Chichén Itzá',c:'eat',r:'Mercado La Paloma',p:[34.01742,-118.27823],h:[[540,1260]],d:'Yucatecan cooking: cochinita pibil, panuchos and more.',v:'No vegan dishes confirmed. Ask about lard in the beans.',vg:0,t:'Most listings say 9 to 9.',u:'https://www.timeout.com/los-angeles/restaurants/chichen-itza'},
 {id:'komal',n:'Komal',c:'eat',r:'Mercado La Paloma',p:[34.01728,-118.27856],h:[[660,960]],d:'Molino making masa from heirloom corn nixtamalized in-house; tlacoyos and molotes.',v:'Vegetarian dishes; ask which are vegan (fillings and any lard).',vg:1,t:'Wednesday to Sunday, 11 to 4.',u:'https://www.timeout.com/los-angeles/restaurants/komal'},
 // Historic South-Central
 {id:'jazzmural',n:'"Jazz on the Field" mural',c:'art',r:'Historic South-Central',p:[34.0056,-118.2803],h:'day',k:1,d:'MisterAlek\'s new mural at 43rd St and Grand Ave, by West Vernon Elementary, honors Wrigley Field and the Dunbar Hotel.'},
@@ -240,7 +240,7 @@ const POI=[
 {id:'flea',n:'LA Apparel Factory Flea Market',c:'shop',r:'South LA',p:[33.98675,-118.26285],h:[[600,1200]],d:'Discount racks down the block at 711 E 59th St.',t:'Same hours as the store, 10 to 8.',u:'https://losangelesapparel.net/pages/stores'},
 // Leimert Park and Crenshaw
 {id:'leimert',n:'Leimert Park Sunday market and drum circle',c:'do',r:'Leimert Park',p:[34.0046,-118.3327],h:[[600,1020]],k:1,d:'A weekly Sunday gathering in the plaza: clothing, art, imported goods and food from Jamaican to vegan, with drumming. Master drummer Pape Diouf\'s class reportedly starts around 2.',v:'Vegan food vendors are part of the usual mix.',vg:1,t:'City lists it Sundays 10 to 5, free. The newest dated listing is from May 2026, so it isn\'t confirmed.',u:'https://culture.lacity.gov/event/african-marketplace-drum-circle'},
-{id:'worldstage',n:'The World Stage',c:'see',r:'Leimert Park',p:[34.0053,-118.3317],h:'day',d:'Jazz and poetry workshop founded in 1989 by drummer Billy Higgins and poet Kamau Da√°ood. Its Sunday Jazz series is on 4th Sundays, so not Dec 6.'},
+{id:'worldstage',n:'The World Stage',c:'see',r:'Leimert Park',p:[34.0053,-118.3317],h:'day',d:'Jazz and poetry workshop founded in 1989 by drummer Billy Higgins and poet Kamau Daáood. Its Sunday Jazz series is on 4th Sundays, so not Dec 6.'},
 {id:'ackee',n:'Ackee Bamboo',c:'eat',r:'Leimert Park',p:[34.0058,-118.3317],h:[[690,1080]],d:'Jamaican kitchen on Degnan Blvd.',v:'The ackee plate and jackfruit platter are listed as vegan as served.',vg:1,t:'Sundays about 11:30 to 6.',u:'https://www.whatsvegan.com/restaurant/ackee-bamboo-jamaican-cuisine-45396'},
 {id:'southerngirl',n:'Southern Girl Desserts',c:'sip',r:'Leimert Park',p:[34.0099,-118.3371],h:[[660,1080]],d:'Southern bakery: cakes, pies, banana pudding.',v:'Vegan pies and desserts have been reported; ask what\'s vegan today.',vg:1,t:'Sundays 11 to 6.',u:'https://timeout.com/los-angeles/restaurants/southern-girl-desserts'},
 {id:'boseman',n:'"Long Live the King" mural',c:'art',r:'Vermont Square',p:[34.0002,-118.3095],h:'day',d:'Ezra One\'s tribute to Chadwick Boseman.'},
@@ -262,7 +262,7 @@ const POI=[
 {id:'angelsflight',n:'Angels Flight',c:'do',r:'Bunker Hill',p:[34.0511,-118.2499],h:[[405,1320]],k:1,d:'A tiny 1901 funicular up Bunker Hill, billed as the shortest railway in the world.',t:'$1.50 each way. 6:45 am to 10 pm.',u:'https://angelsflight.org/'},
 {id:'lastbook',n:'The Last Bookstore',c:'do',r:'Historic Core',p:[34.04767,-118.24972],h:[[660,1200]],k:1,d:'A huge new-and-used bookstore in an old bank, with a tunnel made of books upstairs.',t:'11 to 8.',u:'https://www.lastbookstorela.com/contact'},
 {id:'library',n:'Central Library',c:'do',r:'Downtown',p:[34.0508,-118.2557],h:[[780,1020]],d:'Bertram Goodhue\'s 1926 library with a painted rotunda and a globe chandelier. Free docent tours on Sundays at 2.',t:'Sunday hours listed as 1 to 5; confirm before you go.',u:'https://lapl.org/branches/central-library'},
-{id:'steps',n:'Bunker Hill Steps',c:'see',r:'Bunker Hill',p:[34.0514,-118.2545],h:'day',d:'A Spanish Steps‚Äìstyle stairway with a cascading water channel, climbing beside the US Bank Tower.'},
+{id:'steps',n:'Bunker Hill Steps',c:'see',r:'Bunker Hill',p:[34.0514,-118.2545],h:'day',d:'A Spanish Steps–style stairway with a cascading water channel, climbing beside the US Bank Tower.'},
 {id:'pershing',n:'Pershing Square',c:'green',r:'Downtown',p:[34.0484,-118.25302],h:'lit',d:'Downtown\'s original plaza, with its bell tower and big purple walls.'},
 {id:'broad',n:'The Broad',c:'do',r:'Bunker Hill',p:[34.0545,-118.2506],h:[[600,1080]],k:1,d:'Free contemporary art museum in a honeycomb-skinned building. Kusama\'s Infinity Mirrored Room needs its own free reservation.',t:'Free. 10 to 6 on Sundays; timed tickets recommended, walk-ups daily.',u:'https://thebroad.org/visit'},
 {id:'moca',n:'MOCA Grand Avenue',c:'do',r:'Bunker Hill',p:[34.0533,-118.2505],h:[[660,1080]],d:'The Museum of Contemporary Art\'s main building, by Arata Isozaki.',t:'Free, but reserve ahead. 11 to 6.',u:'https://www.moca.org/visit/hours-tickets-admission'},
@@ -277,7 +277,7 @@ const POI=[
 {id:'kruger',n:'Barbara Kruger mural',c:'art',r:'Little Tokyo',p:[34.0508,-118.2386],h:'day',d:'Kruger\'s giant red, white and blue wall of questions on the side of MOCA\'s Geffen Contemporary.'},
 {id:'smorg',n:'Smorgasburg LA',c:'eat',r:'Arts District',p:[34.0347,-118.2418],h:[[600,960]],d:'Sunday food market of dozens of vendors at ROW DTLA.',v:'Vegan vendors are usually part of the lineup; it changes week to week.',vg:1,t:'Free entry, 10 to 4. Listings show Sundays through Dec 27, 2026.',u:'https://la.smorgasburg.com/info'},
 {id:'santee',n:'Santee Alley',c:'shop',r:'Fashion District',p:[34.03653,-118.2564],h:[[570,1080]],d:'Bargain-bazaar alley of clothes, toys and knockoffs.',t:'About 9:30 to 6. Only about a third of Fashion District stores open on Sundays.'},
-{id:'wildliving',n:'Wild Living Foods',c:'eat',r:'Fashion District',p:[34.0427,-118.2529],h:[[540,1380]],d:'Plant-based caf√© at 760 S Main St: bowls, smoothies and juices, mostly raw.',v:'Fully plant-based.',vg:2,t:'Listed 9 am to 11 pm daily.',u:'https://downtownla.com/go/wild-living-foods'},
+{id:'wildliving',n:'Wild Living Foods',c:'eat',r:'Fashion District',p:[34.0427,-118.2529],h:[[540,1380]],d:'Plant-based café at 760 S Main St: bowls, smoothies and juices, mostly raw.',v:'Fully plant-based.',vg:2,t:'Listed 9 am to 11 pm daily.',u:'https://downtownla.com/go/wild-living-foods'},
 // Metro: fast travel
 {id:'m-expovermont',n:'Expo/Vermont station',c:'go',r:'E Line',p:[34.01825,-118.29174],h:'lit',k:1,d:'E Line. Two blocks from your car: every E Line ride back ends here.'},
 {id:'m-expopark',n:'Expo Park/USC station',c:'go',r:'E Line',p:[34.01824,-118.2857],h:'lit',d:'E Line, at the museums. One stop east of your car.'},
@@ -397,7 +397,7 @@ function drawBase(t,na,ga){
  for(const L of LBL){if(L.r>rk)continue;const[sx,sy]=toS(L.x,L.y);if(sx<-80||sx>Wd+80||sy<-30||sy>Hd+30)continue;const fs=L.r<=1?14:L.r===2?13:12;g.font=`italic ${fs}px "IM Fell English",Georgia,serif`;const tw=g.measureText(L.n).width;if(tw>L.len*k*1.05)continue;const a=L.a*Math.PI/180,hw=Math.abs(Math.cos(a))*tw/2+Math.abs(Math.sin(a))*fs/2,hh=Math.abs(Math.sin(a))*tw/2+Math.abs(Math.cos(a))*fs/2;if(hit(sx-hw,sy-hh,sx+hw,sy+hh))continue;boxes.push([sx-hw,sy-hh,sx+hw,sy+hh]);g.save();g.translate(sx,sy);g.rotate(a);g.lineWidth=3.2;g.strokeStyle=halo;g.strokeText(L.n,0,0);g.fillStyle=ink;g.fillText(L.n,0,0);g.restore();}
  baseBoxes=boxes;g=mg;
 }
-const SCALES=[[160.9,'‚Öí mile'],[402.3,'¬º mile'],[804.7,'¬Ω mile'],[1609.3,'1 mile'],[3218.7,'2 miles']];
+const SCALES=[[160.9,'⅒ mile'],[402.3,'¼ mile'],[804.7,'½ mile'],[1609.3,'1 mile'],[3218.7,'2 miles']];
 function frame(now){raf=0;if(!M)return;const t=T(),na=nightA(t),ga=goldA(t);
  const key=[cx,cy,k,Wd,Hd,dpr,na,ga,baseV].join();
  if(key!==baseKey){drawBase(t,na,ga);baseKey=key;}
@@ -449,12 +449,12 @@ function chips(){const c=Object.entries(CAT).filter(([id])=>id!=='car').map(([id
  $('#chips').innerHTML=c+`<button class="chip" data-f="vegan" aria-pressed="${S.vegan}" style="--c:#3f8a3a"><i></i>Vegan food only</button><button class="chip" data-f="showClosed" aria-pressed="${S.showClosed}" style="--c:#8a6a3c"><i></i>Show closed</button><button class="chip" data-f="hideDone" aria-pressed="${S.hideDone}" style="--c:#e3c06a"><i></i>Hide found</button>`;}
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.cat){const c=b.dataset.cat;S.cats.has(c)?S.cats.delete(c):S.cats.add(c);}else S[b.dataset.f]=!S[b.dataset.f];chips();render();req();});
 function origin(){return S.me||null;}
-function statusText(p,st){if(!st.open)return st.inSoon?{c:'soon',t:'Opens at '+hm(st.opens)}:{c:'',t:st.opens!=null?'Closed ¬∑ opens '+hm(st.opens):'Closed for the day'};if(st.always)return{c:'',t:p.c==='go'?'Trains running':'Open any time'};if(st.daylight)return soonClose(st)?{c:'soon',t:'Daylight fading'}:{c:'',t:'Outdoors ¬∑ daylight'};if(soonClose(st))return{c:'soon',t:'Closes in '+st.left+' min ('+hm(st.close)+')'};return{c:'',t:'Open until '+hm(st.close)};}
+function statusText(p,st){if(!st.open)return st.inSoon?{c:'soon',t:'Opens at '+hm(st.opens)}:{c:'',t:st.opens!=null?'Closed · opens '+hm(st.opens):'Closed for the day'};if(st.always)return{c:'',t:p.c==='go'?'Trains running':'Open any time'};if(st.daylight)return soonClose(st)?{c:'soon',t:'Daylight fading'}:{c:'',t:'Outdoors · daylight'};if(soonClose(st))return{c:'soon',t:'Closes in '+st.left+' min ('+hm(st.close)+')'};return{c:'',t:'Open until '+hm(st.close)};}
 function render(){const t=T();const o=origin();const ref=o||viewC();
  const items=POI.filter(p=>p.c!=='car'&&shown(p,t)).map(p=>({p,st:p.st,d:meters(ref,p.p)})).sort((a,b)=>(b.st.open-a.st.open)||a.d-b.d);
  const nOpen=items.filter(i=>i.st.open&&i.p.c!=='go').length;
  const ns=closingSoon(t).length;$('#count').textContent=nOpen+' open now';$('#sort').innerHTML=(ns?'<span class="soon">'+ns+' closing within the hour</span><br>':'')+(o?'nearest to you':'nearest to map center');
- $('#list').innerHTML=items.slice(0,60).map(({p,st})=>{const s=statusText(p,st);const w=o?walk(o,p.p):null;return`<li><button data-id="${p.id}"><span class="dot" style="--c:${CAT[p.c].c}"></span><span><b>${esc(p.n)}${S.done.has(p.id)?' <span class="done-mark">¬∑ found</span>':''}</b><small class="${s.c}">${esc(s.t)}${p.c==='eat'&&p.vg===2?' ¬∑ vegan':p.c==='eat'&&p.vg===1?' ¬∑ vegan options':''}</small></span><span class="d">${w?mi(w.mi)+'<br>'+w.min+' min':''}</span></button></li>`;}).join('')||'<li style="padding:14px 2px;color:var(--mut)">Nothing matches these filters right now. Try "Show closed" or turn a category back on.</li>';
+ $('#list').innerHTML=items.slice(0,60).map(({p,st})=>{const s=statusText(p,st);const w=o?walk(o,p.p):null;return`<li><button data-id="${p.id}"><span class="dot" style="--c:${CAT[p.c].c}"></span><span><b>${esc(p.n)}${S.done.has(p.id)?' <span class="done-mark">· found</span>':''}</b><small class="${s.c}">${esc(s.t)}${p.c==='eat'&&p.vg===2?' · vegan':p.c==='eat'&&p.vg===1?' · vegan options':''}</small></span><span class="d">${w?mi(w.mi)+'<br>'+w.min+' min':''}</span></button></li>`;}).join('')||'<li style="padding:14px 2px;color:var(--mut)">Nothing matches these filters right now. Try "Show closed" or turn a category back on.</li>';
  const tot=POI.filter(p=>p.c!=='go'&&p.c!=='car').length;$('#tally').textContent=S.done.size+'/'+tot;
  clock();warn();}
 $('#list').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b)return;const p=POI.find(x=>x.id===b.dataset.id);goTo(p.w,Math.max(k,.35));openCard(p.id,[]);reveal(p);});
@@ -462,9 +462,9 @@ function openCard(id,group){const p=POI.find(x=>x.id===id);if(!p)return;S.sel=id
  const o=origin();const w=o?walk(o,p.p):null;const car=POI[0];const wc=p.c!=='car'?walk(car.p,p.p):null;
  const dirs=`https://www.google.com/maps/dir/?api=1&destination=${p.p[0]},${p.p[1]}&travelmode=walking`;
  let v='';if(p.v!=null||p.vg!=null)v=`<div class="vegan ${p.vg?'':'none'}"><b>${p.vg===2?'Vegan: yes':p.vg===1?'Vegan: some options':'Vegan: not really'}</b><br>${esc(p.v||'')}</div>`;
- $('#card').innerHTML=`<button class="back" id="back">‚Äπ All places</button><div class="kind" style="--c:${cat.c}">${esc(cat.n)} ¬∑ ${esc(p.r)}</div><h3>${esc(p.n)}</h3>
+ $('#card').innerHTML=`<button class="back" id="back">‹ All places</button><div class="kind" style="--c:${cat.c}">${esc(cat.n)} · ${esc(p.r)}</div><h3>${esc(p.n)}</h3>
  <span class="stat ${s.c==='soon'?'warn':st.open?'ok':'no'}">${esc(s.t)}</span>
- <div class="dist">${w?`${mi(w.mi)} from you, about ${w.min} min on foot`:'Tap the locate button for walking times'}${wc?` ¬∑ ${mi(wc.mi)} from your car`:''}</div>
+ <div class="dist">${w?`${mi(w.mi)} from you, about ${w.min} min on foot`:'Tap the locate button for walking times'}${wc?` · ${mi(wc.mi)} from your car`:''}</div>
  <p>${esc(p.d||'')}</p>${v}${p.t?`<p class="tip">${esc(p.t)}</p>`:''}${also.length?`<div class="also"><span>Also right here</span>${also.map(q=>`<button data-also="${q.id}">${esc(q.n)}</button>`).join('')}</div>`:''}
  <div class="acts"><a class="primary" href='${dirs}' target="_blank" rel="noopener">Walking directions</a>${p.c==='car'?'<button id="moveCar">Move car here</button>':p.c==='go'?'':`<button id="found" class="${S.done.has(p.id)?'got':''}">${S.done.has(p.id)?'Found it':'Mark as found'}</button>`}</div>
  ${p.u?`<div class="src">Source: <a href='${esc(p.u)}' target="_blank" rel="noopener">${esc(new URL(p.u).hostname.replace(/^www\./,''))}</a></div>`:''}`;
@@ -481,7 +481,7 @@ $('.shead h2').onclick=()=>{if(!S.open){S.open=true;sheet.classList.add('open');
 /* ---------- clock, warnings ---------- */
 function clock(){const n=la(),t=T();const isSun=n.wd==='Sun';let s,cls='';
  if(S.tOver!=null){s='Planning: '+hm(t)+(isSun?' today':' on Sunday');cls='plan';}
- else if(isSun)s='Sunday '+hm(t)+' ¬∑ sunset 4:44';
+ else if(isSun)s='Sunday '+hm(t)+' · sunset 4:44';
  else{s='Preview: Sunday hours at '+hm(t);cls='plan';}
  const el=$('#clock');el.textContent=s;el.className=cls;}
 function viewC(){const w=toW(Wd/2,Hd*.36);return[LAT1-w[1]/R,LON0+w[0]/(R*KX)];}
