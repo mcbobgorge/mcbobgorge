@@ -94,6 +94,9 @@ def stage(out_dir: Path, reviews, brands, posts) -> None:
         shutil.copy(OUT_BLOG / f"{p.slug}.html", out_dir / "blog" / f"{p.slug}.html")
     if (OUT_BLOG / "img").exists():
         shutil.copytree(OUT_BLOG / "img", out_dir / "blog" / "img")
+    # Temporary, unlisted pages: served as-is, never linked or put in the sitemap.
+    if (ROOT / "unlisted").exists():
+        shutil.copytree(ROOT / "unlisted", out_dir / "unlisted")
 
 
 def main() -> int:
