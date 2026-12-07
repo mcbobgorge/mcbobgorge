@@ -61,13 +61,14 @@ class RealSiteTest(unittest.TestCase):
         line = render.brand_line(r, brands)
         self.assertIn(f"../brands/{render.brand_slug(r.brand)}.html", line)
 
-    def test_brand_intro_states_the_real_count_and_best_score(self):
+    def test_brand_intro_names_the_best_and_its_real_rank(self):
         brands = render.brands_with_multiple(self.reviews)
         ranked = render.by_score(self.reviews)
         items = brands["Vita Coco"]
         intro = render.brand_intro("Vita Coco", items, ranked)
-        self.assertIn(f"scored {len(items)} Vita Coco", intro)
-        self.assertIn(render.fmt_overall(items[0].scores["overall"]), intro)
+        place = [x.slug for x in ranked].index(items[0].slug) + 1
+        self.assertIn(items[0].slug, intro)
+        self.assertIn(f"{render.ordinal(place)} of {len(ranked)}", intro)
 
 
 if __name__ == "__main__":

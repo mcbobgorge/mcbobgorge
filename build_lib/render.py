@@ -93,12 +93,9 @@ def brand_line(r, brands) -> str:
     items = brands.get(r.brand) if brands else None
     if not items:
         return ""
-    others = len(items) - 1
-    word = "review" if others == 1 else "reviews"
     return (
-        f'<p class="brand-line">See my other {others} {esc(r.brand)} '
-        f'{word}: <a href="../brands/{brand_slug(r.brand)}.html">'
-        f'all {esc(r.brand)} coconut water</a>.</p>'
+        f'<p class="brand-line"><a href="../brands/{brand_slug(r.brand)}.html">'
+        f'All {len(items)} {esc(r.brand)} reviews</a></p>'
     )
 
 
@@ -227,7 +224,7 @@ def rank_context(r, ranked) -> str:
     names = [x.slug for x in ranked]
     i = names.index(r.slug)
     rank, total = i + 1, len(ranked)
-    bits = [f"Ranked {ordinal(rank)} of {total} coconut waters I have scored"]
+    bits = []
     if i > 0:
         above = ranked[i - 1]
         bits.append(
@@ -240,10 +237,10 @@ def rank_context(r, ranked) -> str:
             f'above <a href="{below.slug}.html">{esc(below.table_name)}</a> '
             f'({fmt_overall(below.scores["overall"])})'
         )
-    return (
-        " &middot; ".join(bits)
-        + '. <a href="../best-coconut-water.html">See the full ranking</a>.'
-    )
+    out = f"Ranked {ordinal(rank)} of {total}"
+    if bits:
+        out += ", " + " and ".join(bits)
+    return out + "."
 
 
 def ordinal(n: int) -> str:
@@ -371,21 +368,12 @@ def brands_with_multiple(reviews):
 
 def brand_intro(brand: str, items, ranked) -> str:
     """A factual summary built only from Nate's own scores."""
-    best, worst = items[0], items[-1]
+    best = items[0]
     place = [x.slug for x in ranked].index(best.slug) + 1
-    out = (
-        f"I have bought and scored {len(items)} {esc(brand)} coconut waters, "
-        f"listed best to worst by my overall score."
-        f' My highest was <a href="../reviews/{best.slug}.html">{esc(best.table_name)}</a>'
-        f' at {fmt_overall(best.scores["overall"])}/10, which places it '
-        f"{ordinal(place)} of {len(ranked)} overall."
+    return (
+        f'The best, <a href="../reviews/{best.slug}.html">{esc(best.table_name)}</a>, '
+        f"ranks {ordinal(place)} of {len(ranked)} overall."
     )
-    if worst.scores["overall"] != best.scores["overall"]:
-        out += (
-            f' My lowest was <a href="../reviews/{worst.slug}.html">{esc(worst.table_name)}</a>'
-            f' at {fmt_overall(worst.scores["overall"])}/10.'
-        )
-    return out
 
 
 def brand_links(brands, current: str | None = None, prefix: str = "") -> str:
@@ -453,9 +441,6 @@ def render_data_page(reviews) -> str:
             "spreadsheet, with charts: distributions, correlations, and averages by tag, origin, brand and month."
         ),
         og_image=by_score(reviews)[0].image,
-        intro=esc(
-            f"From my scores for {n} coconut waters; updates with each new review."
-        ),
         headline=stats.render_headline(reviews),
         histogram=stats.render_histogram(reviews),
         count_table=stats.render_count_table(reviews),

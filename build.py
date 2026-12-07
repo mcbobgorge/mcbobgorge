@@ -36,11 +36,7 @@ def siblings_line(current) -> str:
     links = " ".join(
         f'<a href="{s["slug"]}.html">{s["h1"]}</a>.' for s in others
     )
-    return (
-        'The full ranking of everything I have scored: '
-        '<a href="best-coconut-water.html">the best coconut water</a>. '
-        f"Other cuts of the same scores: {links}"
-    )
+    return f"More rankings: {links}"
 
 
 def site_config() -> dict:
