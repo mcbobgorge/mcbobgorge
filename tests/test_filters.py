@@ -72,7 +72,7 @@ class FilteredSubsetTest(unittest.TestCase):
         spec = next(s for s in filters.PAGES if s["slug"] == "best-thai-coconut-water")
         intro = spec["intro"](filters.page_subset(spec, self.reviews), ranked)
         if missing:
-            self.assertIn(f"{missing} of the {len(ranked)} reviews do not have one", intro)
+            self.assertIn(f"Another {missing} reviews have no origin listed", intro)
 
 
 class FilteredPageOutputTest(unittest.TestCase):

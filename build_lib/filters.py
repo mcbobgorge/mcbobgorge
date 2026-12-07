@@ -12,46 +12,30 @@ def _positions(subset, ranked):
     return [index[r.slug] for r in subset]
 
 
-def _range_line(subset):
-    top, bottom = subset[0], subset[-1]
-    if top.slug == bottom.slug:
-        return f"The only one is {top.listing_name} at {fmt_overall(top.scores['overall'])}/10."
-    return (
-        f"The highest is {top.listing_name} at {fmt_overall(top.scores['overall'])}/10; "
-        f"the lowest is {bottom.listing_name} at {fmt_overall(bottom.scores['overall'])}/10."
-    )
-
-
 def _placings_line(subset, ranked):
     spots = sorted(_positions(subset, ranked))
     if len(spots) > 8:
         return ""
     worded = [ordinal(n) for n in spots]
     joined = ", ".join(worded[:-1]) + f" and {worded[-1]}"
-    return f" Among all {len(ranked)} they placed {joined}."
+    return f" Overall they placed {joined}."
 
 
 def organic_intro(subset, ranked):
     return (
-        f"{len(subset)} of the {len(ranked)} coconut waters I have bought and scored are "
-        "labelled organic. This page ranks just those by my overall score. "
-        + _range_line(subset)
+        f"{len(subset)} of the {len(ranked)} coconut waters I have scored are organic."
     )
 
 
 def no_sugar_intro(subset, ranked):
     return (
-        f"{len(subset)} of the {len(ranked)} coconut waters I have bought and scored have "
-        "no added sugar. This page ranks just those by my overall score. "
-        + _range_line(subset)
+        f"{len(subset)} of the {len(ranked)} coconut waters I have scored have no added sugar."
     )
 
 
 def unpasteurized_intro(subset, ranked):
     return (
-        f"{len(subset)} of the {len(ranked)} coconut waters I have bought and scored are "
-        "unpasteurized. This page ranks just those by my overall score. "
-        + _range_line(subset)
+        f"{len(subset)} of the {len(ranked)} coconut waters I have scored are unpasteurized."
         + _placings_line(subset, ranked)
     )
 
@@ -61,17 +45,14 @@ def _origin_count_line(ranked):
     if not missing:
         return ""
     return (
-        f" Origin is recorded where my review or the brand itself names it; "
-        f"{missing} of the {len(ranked)} reviews do not have one yet."
+        f" Another {missing} reviews have no origin listed."
     )
 
 
 def origin_intro(country, adjective):
     def intro(subset, ranked):
         return (
-            f"I have scored {len(subset)} coconut waters from {country}. This page ranks "
-            f"just the {adjective} ones by my overall score. "
-            + _range_line(subset)
+            f"{len(subset)} of the {len(ranked)} coconut waters I have scored are from {country}."
             + _placings_line(subset, ranked)
             + _origin_count_line(ranked)
         )
