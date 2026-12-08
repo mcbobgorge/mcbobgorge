@@ -7,6 +7,7 @@ date = "2026-12-08"
 size = "10.8 fl oz (320 mL)"
 style = "Sparkling"
 origin = "Vietnam"
+pasteurized = true
 added_sugar = true
 organic = false
 fair_trade = false
