@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Palos Verdes traverse walking guide</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="A private walking guide for a one-day traverse of the Palos Verdes Peninsula, from Three Sisters to Torrance Beach.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f2ea,#0f1a22);--ink:light-dark(#1b2329,#e9e4da);--mut:light-dark(#5b6670,#9fb0bb);--sea:light-dark(#1d4e6b,#9cc9e0);--seab:light-dark(#1d4e6b,#13324a);--rt:#e8590c;--card:light-dark(#fffdf8,#152430);--line:light-dark(#e2dacb,#25394a);--green:light-dark(#3d6b33,#8fc283)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,7vw,52px)}h2{font-size:clamp(26px,5vw,34px);margin-bottom:12px}h3{font-size:22px}
+a{color:var(--sea)}
+header{background:var(--seab);color:#f6f2ea;padding:22px 16px 26px}
+header .w{max-width:1100px;margin:auto}
+header p{max-width:62ch;margin:10px 0 0;color:#d8e6ee}
+.stats{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:18px}
+.stats div{font-family:"Barlow Condensed";font-size:30px;line-height:1}
+.stats span{display:block;font-family:Barlow;font-size:13px;color:#b9d0dd;margin-top:3px}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:8px 12px}
+.nav a{flex:none;text-decoration:none;color:var(--ink);font-weight:600;font-size:14px;padding:8px 12px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+main{max-width:1100px;margin:auto;padding:0 16px 60px}
+section{padding-top:30px}
+.map{width:100%;border-radius:10px;border:1px solid var(--line);display:block;background:#cfe3ea}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:800px){.cols{grid-template-columns:minmax(0,1fr)}}
+.key{font-size:14px;color:var(--mut);margin:8px 0 0}
+.key b{color:var(--rt)}
+.plan{display:grid;gap:8px}
+.plan div{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:10px;padding:10px 12px;background:var(--card);border:1px solid var(--line);border-radius:8px}
+.plan b{font-family:"Barlow Condensed";font-size:20px;color:var(--rt)}
+.stop{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;padding:18px 0;border-top:1px solid var(--line)}
+.num{width:44px;height:44px;border-radius:50%;background:var(--seab);color:#fff;display:grid;place-items:center;font:700 20px "Barlow Condensed"}
+.mi{font:700 15px Barlow;color:var(--rt)}
+.stop p{margin:6px 0 0;max-width:70ch}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 9px;border-radius:12px;margin:8px 6px 0 0;background:light-dark(#e4efe1,#20372a);color:var(--green)}
+.tag.w{background:light-dark(#dcebf3,#173246);color:var(--sea)}
+.tag.f{background:light-dark(#fbe6d8,#3b2416);color:light-dark(#a13f06,#f3a675)}
+.dir{font-size:15px;color:var(--mut)}
+svg{display:block;width:100%}
+.warn{background:var(--card);border-left:4px solid var(--rt);padding:12px 14px;border-radius:6px;margin:10px 0}
+ul{padding-left:20px;margin:6px 0}li{margin:4px 0}
+.note{font-size:13px;color:var(--mut)}
+</style></head><body>
+<header><div class="w">
+<h1>Three Sisters to Torrance Beach</h1>
+<p>A ridge-to-sea traverse of the Palos Verdes Peninsula: up through the Nature Preserve to Del Cerro, a look down into the moving Portuguese Bend landslide, lunch at Peninsula Center, Lunada Canyon, the Palos Verdes Estates bluffs, Malaga Canyon and down to the sand. The bus takes you to the start, and you can finish at the beach or keep walking to Lamps Plus.</p>
+<div class="stats">
+<div>19.6 mi<span>to Torrance Beach</span></div>
+<div>24.7 mi<span>if you walk on to Lamps Plus</span></div>
+<div>~3,500 ft<span>of climbing (estimate)</span></div>
+<div>~12 mi<span>of dirt and park paths</span></div>
+<div>4:46 PM<span>sunset Sunday</span></div>
+</div></div></header>
+<nav class="nav"><a href="#plan">Plan</a><a href="#stops">Stops</a><a href="#maps">Maps</a><a href="#profile">Elevation</a><a href="#closures">Closures</a><a href="#extend">Lamps Plus leg</a></nav>
+<main>
+<section><img class="map" src="m_overview.jpg" alt="Overview map of the full route with mile markers and numbered stops">
+<p class="key"><b>Solid orange</b> is the main route and <b>dashed orange</b> is the optional leg to Lamps Plus. White circles are miles, dark circles are the stops below. Green dashes are trails, and red dots are closed trails.</p></section>
+
+<section id="plan"><h2>The plan</h2>
+<div class="cols"><div class="plan">
+<div><b>6:53 AM</b><span>Metro 344 southbound from Hawthorne Blvd and 190th St, right by Lamps Plus. Ride to the end of the line, Palos Verdes Dr S and Seacove (about 7:25).</span></div>
+<div><b>7:30</b><span>Walk 0.5 mi west on PV Dr South (face traffic) to the Three Sisters trailhead, then start the climb.</span></div>
+<div><b>~8:50</b><span>Del Cerro Park, mile 2.9. Fill water.</span></div>
+<div><b>~9:55</b><span>Back at Del Cerro after the Burma Road landslide overlook, mile 5.7. Fill water again.</span></div>
+<div><b>~10:40</b><span>Peninsula Center, mile 7.6. Lunch, restroom and refill. Aim to leave by 11:20.</span></div>
+<div><b>~1:15 PM</b><span>Lunada Bay village, mile 12.8. Snack and refill.</span></div>
+<div><b>~3:35</b><span>Malaga Cove Plaza, mile 18.4. Ice cream at the Neptune fountain.</span></div>
+<div><b>~4:00</b><span>Torrance Beach, mile 19.6, about 45 minutes before sunset.</span></div>
+<div><b>~5:50</b><span>Lamps Plus, mile 24.7, if you take the extension. The last hour is after dark, so bring a headlamp.</span></div>
+</div>
+<div>
+<div class="warn"><b>Check the bus tonight.</b> These are last Sunday's 344 times. Metro's feed ended Saturday, which usually means a new schedule starts this weekend, so confirm in the Transit app. The 344 runs hourly. The next bus (7:56) gets you to the start around 8:35 and to the beach after sunset.</div>
+<p><b>Pace.</b> The times assume about 2.7 mph including hills, plus 40 minutes for lunch and 15 minutes at Lunada Bay. The first six miles hold most of the climbing.</p>
+<p><b>Water.</b> Leave with 2 to 2.5 L. The longest dry gap is the start to Del Cerro (2.9 mi, about 900 ft up). After that you never go more than about 5 miles without a store or fountain.</p>
+<p><b>Navigation.</b> <a href="pv-traverse.gpx">Download the GPX</a> and load it into your phone app. Several connectors are unnamed park paths, so follow the line rather than signs. If a path is fenced or signed closed, use the street beside it.</p>
+<p><b>Weather.</b> The forecast is sunny with a high near 68°F and no rain. The Nature Preserve closes for 48 hours after rain, so this applies only if that changes.</p>
+</div></div></section>
+
+<section id="stops"><h2>Stop by stop</h2>
+<div class="stop"><div class="num">1</div><div><span class="mi">Mile 0 · Three Sisters Reserve</span><h3>Start on the coast</h3>
+<p>Before you climb, look west: Point Vicente Lighthouse sits on the next headland, and Catalina fills the horizon about 20 miles out. December is the start of the gray whale migration south, so keep an eye out for spouts from every ocean view today.</p>
+<p class="dir">Three Sisters Trail climbs north from PV Dr South, then McCarrel Canyon and a connector bring you onto Zote's Cutacross. You're in the Palos Verdes Nature Preserve, the open space the city has assembled across the south face of the peninsula.</p></div></div>
+<div class="stop"><div class="num">2</div><div><span class="mi">Mile 2.9 · ~1,150 ft</span><h3>Del Cerro Park</h3>
+<p>This is the top of Crenshaw Blvd and one of the best views on the peninsula: the whole Portuguese Bend bowl below, Catalina beyond, and Rolling Hills' horse country to the east.</p>
+<span class="tag w">Drinking fountain</span><span class="tag">No restroom</span>
+<p class="dir">Zote's Cutacross crosses the Filiorum Reserve, then a short climb on a park path takes you up to Park Place.</p></div></div>
+<div class="stop"><div class="num">3</div><div><span class="mi">Mile 4.4 · out and back from Del Cerro</span><h3>Burma Road landslide overlook</h3>
+<p>Upper Burma Road drops east from Del Cerro toward the Fire Station Trail junction. Below you is the Portuguese Bend landslide complex, which has been moving since 1956 and sped up sharply in 2023–24. That's why most of the trails you can see are closed. Look for cracked ground, tilted fences and fresh scarps.</p>
+<p class="dir">Turn around at the junction and return to Del Cerro (mile 5.7) for a second fill. Lower Burma Road is closed beyond the Eagle's Nest and Vanderlip junction, so don't drop further.</p></div></div>
+<div class="stop"><div class="num">4</div><div><span class="mi">Mile 7.0</span><h3>Vista del Norte Reserve</h3>
+<p>The view flips here: north over the South Bay and the downtown towers, with the San Gabriels behind on a clear day.</p>
+<p class="dir">From Del Cerro, follow the Crenshaw-side trail north to Indian Peak Road and the Indian Peak Loop paths into the reserve.</p></div></div>
+<div class="stop"><div class="num">5</div><div><span class="mi">Mile 7.6 · lunch</span><h3>Peninsula Center</h3>
+<p>This is the peninsula's main shopping hub and your big refuel stop. Options right on the route include Yellow Vase (café), Mayer's Bakery, Trio Mediterranean Grill, Jersey Mike's and Ruby's Diner. Pavilions has groceries, bottled water and a restroom.</p>
+<span class="tag f">Lunch</span><span class="tag w">Water</span><span class="tag">Restrooms</span>
+<p class="dir">This is the longest street section of the day (about 2.5 mi): quiet residential streets through Palos Verdes Estates to Lunada Canyon. The Olmsted Brothers planned PV Estates in the 1920s, which is why the streets curve with the land.</p></div></div>
+<div class="stop"><div class="num">6</div><div><span class="mi">Mile 10.0–11.3</span><h3>Lunada Canyon</h3>
+<p>A green slot of a canyon hidden between the back yards. Then you pick up the trails of the Palos Verdes cross-country course (mile 11.9) above PV Drive West.</p></div></div>
+<div class="stop"><div class="num">7</div><div><span class="mi">Mile 12.8</span><h3>Lunada Bay village</h3>
+<p>This is a tiny commercial strip at Yarmouth Rd and PV Dr West, with Lunada Market &amp; Deli, St. Honoré French Bistro &amp; Caffe and Raffaello's Pizza. Get your afternoon snack here, because Malaga Cove is the next food stop, 5.6 miles away.</p>
+<span class="tag f">Snacks</span><span class="tag w">Water</span>
+<p class="dir">Head down Yarmouth to Paseo del Mar and the bluff edge.</p></div></div>
+<div class="stop"><div class="num">8</div><div><span class="mi">Mile 13.1–15.4</span><h3>The PV Estates bluffs to Bluff Cove</h3>
+<p>This is the scenic peak of the day: about 2.5 miles on the bluff-top path of the Palos Verdes Estates Shoreline Preserve. Lunada Bay's horseshoe of cliffs is a famous big-wave winter surf break, known just as much for its territorial locals. Farther on are the rocky points and coves down to Bluff Cove, where the coastline bends and the whole Santa Monica Bay opens up toward Malibu.</p>
+<p class="dir">Low tide is not until 6:21 PM, so stay on top. The paths down to the coves are steep and loose.</p></div></div>
+<div class="stop"><div class="num">9</div><div><span class="mi">Mile 16.1–18.0</span><h3>Malaga Canyon and the Valmonte trails</h3>
+<p>Leave the coast via Via Almar into a eucalyptus-shaded canyon network behind Malaga Cove. The Valmonte Trail and connectors loop you through the trees and back out at PV Drive North.</p></div></div>
+<div class="stop"><div class="num">10</div><div><span class="mi">Mile 18.4</span><h3>Malaga Cove Plaza</h3>
+<p>This is PV Estates' original 1920s Mediterranean-style town square. Its fountain is a bronze copy of Giambologna's Neptune in Bologna. Up the hill is La Venta Inn (1923), the first building in the development.</p>
+<span class="tag f">Neptune's Frozen Treats</span><span class="tag f">Malaga Cove Ranch Market</span><span class="tag f">Chez Allez</span></div></div>
+<div class="stop"><div class="num">11</div><div><span class="mi">Mile 19.6 · finish</span><h3>Torrance Beach</h3>
+<p>Drop down past Paseo de la Playa to RAT Beach ("Right After Torrance") and the south end of Torrance Beach, at about 4:00 with the sun going down over the peninsula you just crossed. The beach has restrooms.</p>
+<span class="tag">Restrooms</span><span class="tag w">Fountains</span></div></div>
+<div class="stop"><div class="num">12</div><div><span class="mi">Mile 24.7 · optional</span><h3>On to Lamps Plus</h3>
+<p>See the <a href="#extend">Lamps Plus leg</a> below.</p></div></div>
+</section>
+
+<section id="maps"><h2>Section maps</h2>
+<h3>Start to Peninsula Center, miles 0–7.6</h3><img class="map" src="m_a.jpg" alt="Map of miles 0 to 7.6" loading="lazy" style="margin:10px 0 24px">
+<h3>Peninsula Center to Malaga Cove, miles 7.6–18.4</h3><img class="map" src="m_b.jpg" alt="Map of miles 7.6 to 18.4" loading="lazy" style="margin:10px 0 24px">
+<h3>Malaga Cove to the beach and Lamps Plus, miles 16–24.7</h3><img class="map" src="m_c.jpg" alt="Map of the finish and the Lamps Plus extension" loading="lazy" style="margin-top:10px">
+</section>
+
+<section id="profile"><h2>Elevation</h2>
+<svg id="prof" height="220" role="img" aria-label="Elevation profile from Three Sisters to Torrance Beach"></svg>
+<p class="note">Profile from terrain data, so expect the real climb to be within a few hundred feet of 3,500 ft. The one big climb comes first, about 800 ft in the first mile, topping out near 1,200 ft around Del Cerro.</p>
+</section>
+
+<section id="closures"><h2>Closures to respect</h2>
+<ul>
+<li><b>Portuguese Bend Reserve:</b> 17 trails are closed because of the landslide, including lower Burma Road below the Eagle's Nest and Vanderlip junction, Vanderlip, Kubota, Rim, Panorama, Landslide Scarp, Toyon and Water Tank. The route stays on upper Burma Road.</li>
+<li><b>Filiorum Reserve:</b> Eucalyptus, Ford and Gary's Gulch trails, plus parts of Kelvin Canyon and Pony, are closed. Zote's Cutacross is open.</li>
+<li><b>Abalone Cove:</b> the beaches and beach-access trails are closed. They're not on this route.</li>
+<li>The landslide stretch of PV Drive South is open to cars but closed to bikes. You're on it only for the first half mile, on the stable west end.</li>
+</ul>
+<p class="note">Source: <a href="https://rpvca.gov/1007/Trail-Conditions-Alerts">RPV trail alerts</a> and <a href="https://rpvca.gov/1728/Land-Movement-Updates">land movement updates</a> (Dec 2, 2026). Signs on the ground beat this page.</p>
+</section>
+
+<section id="extend"><h2>Lamps Plus leg (+5.1 mi)</h2>
+<p>From Torrance Beach, walk north on the Strand to Redondo Pier (mile 21.6), then cut inland past Diamond St and Beryl St to 190th Street. Head east on 190th to Lamps Plus at Hawthorne Blvd (mile 24.7). It's flat, lit and easy, but it's city walking and most of it comes after sunset. If your legs are done at the beach, a rideshare to Lamps Plus takes about 10 minutes.</p>
+</section>
+<p class="note" style="margin-top:30px">Route built from OpenStreetMap-derived path data (Overture Maps, Nov 2026 release) with current closures removed. Business names come from map listings, so check Sunday hours before you count on one.</p>
+</main>
+<script>
+{
+const P=[[0, 253], [0.04, 259], [0.08, 265], [0.18, 292], [0.26, 328], [0.33, 345], [0.38, 386], [0.41, 427], [0.48, 447], [0.52, 482], [0.58, 526], [0.64, 572], [0.72, 648], [0.78, 729], [0.87, 847], [0.95, 948], [0.99, 995], [1.03, 1019], [1.17, 1059], [1.28, 1049], [1.35, 1040], [1.4, 1058], [1.47, 1053], [1.55, 1044], [1.66, 974], [1.76, 873], [1.8, 829], [1.83, 818], [1.89, 830], [1.99, 844], [2.03, 840], [2.12, 783], [2.16, 736], [2.19, 724], [2.21, 729], [2.22, 738], [2.24, 750], [2.26, 764], [2.29, 772], [2.3, 790], [2.32, 803], [2.33, 821], [2.35, 834], [2.42, 854], [2.46, 894], [2.5, 929], [2.55, 976], [2.59, 1008], [2.63, 1040], [2.65, 1078], [2.66, 1096], [2.68, 1126], [2.69, 1132], [2.72, 1150], [2.77, 1177], [2.87, 1179], [2.91, 1176], [2.94, 1184], [2.96, 1185], [2.98, 1179], [3.02, 1175], [3.1, 1183], [3.17, 1158], [3.2, 1139], [3.22, 1128], [3.24, 1108], [3.25, 1083], [3.27, 1053], [3.3, 1019], [3.34, 985], [3.38, 945], [3.43, 907], [3.48, 867], [3.54, 839], [3.57, 828], [3.59, 803], [3.62, 784], [3.65, 786], [3.71, 765], [3.75, 741], [3.78, 757], [3.82, 792], [3.85, 790], [3.88, 824], [3.93, 941], [4.0, 1067], [4.03, 1136], [4.07, 1156], [4.11, 1140], [4.13, 1126], [4.18, 1090], [4.24, 1064], [4.27, 1051], [4.31, 1031], [4.38, 1016], [4.42, 1019], [4.48, 1039], [4.53, 1057], [4.54, 1067], [4.62, 1108], [4.65, 1130], [4.68, 1146], [4.71, 1157], [4.75, 1115], [4.79, 1025], [4.85, 897], [4.9, 801], [4.94, 795], [4.96, 780], [5.0, 750], [5.04, 744], [5.08, 779], [5.14, 785], [5.16, 788], [5.19, 813], [5.22, 831], [5.25, 844], [5.32, 883], [5.36, 917], [5.41, 960], [5.44, 996], [5.49, 1029], [5.51, 1067], [5.53, 1089], [5.55, 1120], [5.56, 1128], [5.58, 1145], [5.61, 1168], [5.72, 1183], [5.77, 1174], [5.81, 1183], [5.82, 1186], [5.84, 1183], [5.87, 1174], [5.93, 1183], [6.03, 1175], [6.1, 1168], [6.14, 1159], [6.19, 1163], [6.2, 1166], [6.23, 1180], [6.26, 1194], [6.3, 1205], [6.31, 1208], [6.34, 1204], [6.42, 1180], [6.51, 1147], [6.59, 1108], [6.65, 1096], [6.67, 1089], [6.69, 1085], [6.78, 1060], [6.8, 1053], [6.87, 1030], [6.99, 994], [7.09, 973], [7.14, 976], [7.22, 970], [7.24, 971], [7.35, 979], [7.37, 980], [7.42, 982], [7.44, 983], [7.46, 982], [7.52, 986], [7.54, 987], [7.58, 989], [7.62, 989], [7.65, 992], [7.68, 997], [7.71, 999], [7.73, 997], [7.75, 998], [7.78, 1005], [7.81, 1019], [7.83, 1021], [7.87, 1036], [7.98, 1067], [8.03, 1082], [8.06, 1092], [8.15, 1098], [8.2, 1096], [8.21, 1092], [8.22, 1092], [8.27, 1094], [8.38, 1101], [8.45, 1129], [8.56, 1133], [8.63, 1109], [8.75, 1049], [8.86, 1019], [8.97, 1019], [9.11, 1032], [9.24, 1032], [9.37, 1026], [9.48, 1007], [9.59, 951], [9.69, 891], [9.81, 883], [9.92, 874], [10.03, 843], [10.07, 802], [10.13, 734], [10.19, 693], [10.21, 704], [10.23, 694], [10.24, 690], [10.28, 705], [10.38, 688], [10.42, 684], [10.51, 695], [10.59, 699], [10.59, 679], [10.61, 654], [10.61, 636], [10.62, 623], [10.63, 620], [10.64, 617], [10.66, 606], [10.67, 597], [10.69, 598], [10.7, 616], [10.72, 627], [10.75, 631], [10.77, 630], [10.79, 635], [10.8, 638], [10.81, 631], [10.83, 619], [10.85, 607], [10.87, 579], [10.89, 579], [10.94, 572], [10.98, 544], [11.06, 478], [11.12, 383], [11.21, 349], [11.27, 329], [11.29, 323], [11.33, 316], [11.39, 315], [11.51, 307], [11.64, 292], [11.73, 293], [11.76, 299], [11.78, 314], [11.8, 338], [11.82, 366], [11.84, 403], [11.88, 418], [11.92, 429], [11.94, 435], [11.96, 440], [11.98, 445], [12.01, 440], [12.02, 435], [12.05, 429], [12.14, 418], [12.19, 396], [12.22, 391], [12.26, 402], [12.3, 401], [12.34, 399], [12.39, 398], [12.42, 397], [12.45, 406], [12.48, 405], [12.51, 376], [12.54, 336], [12.6, 303], [12.65, 282], [12.72, 270], [12.78, 254], [12.84, 242], [12.91, 219], [13.04, 185], [13.18, 161], [13.24, 159], [13.33, 156], [13.37, 148], [13.46, 163], [13.53, 173], [13.61, 182], [13.66, 190], [13.78, 189], [13.83, 191], [13.9, 196], [13.93, 187], [13.95, 187], [13.96, 187], [14.0, 200], [14.04, 204], [14.07, 206], [14.09, 203], [14.12, 199], [14.14, 195], [14.17, 198], [14.21, 199], [14.24, 199], [14.27, 202], [14.3, 206], [14.34, 212], [14.36, 225], [14.38, 229], [14.42, 240], [14.45, 240], [14.49, 227], [14.54, 243], [14.58, 266], [14.62, 283], [14.67, 296], [14.7, 305], [14.73, 307], [14.86, 296], [14.95, 297], [15.02, 309], [15.12, 325], [15.21, 318], [15.29, 294], [15.33, 274], [15.39, 252], [15.49, 247], [15.56, 265], [15.68, 230], [15.76, 151], [15.92, 122], [16.0, 133], [16.09, 117], [16.11, 106], [16.15, 109], [16.19, 111], [16.26, 121], [16.36, 146], [16.4, 168], [16.43, 185], [16.47, 200], [16.53, 211], [16.56, 215], [16.59, 214], [16.66, 211], [16.67, 209], [16.71, 206], [16.76, 190], [16.78, 189], [16.79, 197], [16.84, 229], [16.92, 258], [17.03, 277], [17.12, 301], [17.15, 297], [17.18, 285], [17.2, 263], [17.22, 254], [17.24, 264], [17.26, 275], [17.3, 301], [17.34, 317], [17.37, 320], [17.41, 317], [17.44, 314], [17.46, 300], [17.48, 295], [17.49, 310], [17.53, 317], [17.56, 320], [17.58, 319], [17.63, 309], [17.67, 282], [17.69, 268], [17.72, 256], [17.73, 258], [17.76, 277], [17.78, 295], [17.81, 302], [17.87, 286], [17.99, 264], [18.07, 241], [18.14, 204], [18.15, 192], [18.17, 186], [18.21, 202], [18.26, 209], [18.28, 209], [18.34, 213], [18.37, 217], [18.37, 218], [18.41, 218], [18.42, 217], [18.46, 218], [18.47, 218], [18.48, 216], [18.52, 214], [18.55, 208], [18.6, 195], [18.66, 178], [18.71, 170], [18.74, 160], [18.76, 163], [18.79, 179], [18.9, 188], [18.99, 206], [19.07, 212], [19.14, 207], [19.18, 205], [19.25, 179], [19.37, 141], [19.44, 117], [19.48, 99], [19.54, 82], [19.58, 71], [19.63, 34], [19.64, 23]];
+const S=[[0,"1"],[2.9,"2"],[4.4,"3"],[7.0,"4"],[7.6,"5"],[10.9,"6"],[12.8,"7"],[15.4,"8"],[17.2,"9"],[18.4,"10"],[19.6,"11"]];
+const svg=document.getElementById('prof');
+function draw(){
+ const W=svg.clientWidth,H=220,l=40,r=10,t=18,b=26,mx=P[P.length-1][0],my=1300;
+ const x=d=>l+d/mx*(W-l-r),y=e=>t+(1-e/my)*(H-t-b);
+ let p=P.map((q,i)=>(i?'L':'M')+x(q[0]).toFixed(1)+','+y(Math.max(q[1],0)).toFixed(1)).join('');
+ let g='';
+ for(const e of [0,400,800,1200]) g+=`<line x1="${l}" x2="${W-r}" y1="${y(e)}" y2="${y(e)}" stroke="currentColor" stroke-opacity=".12"/><text x="${l-6}" y="${y(e)+4}" font-size="12" text-anchor="end" fill="currentColor" fill-opacity=".6">${e}</text>`;
+ for(let m=0;m<=19;m+=(W<500?5:2)) g+=`<text x="${x(m)}" y="${H-6}" font-size="12" text-anchor="middle" fill="currentColor" fill-opacity=".6">${m}</text>`;
+ const ev=d=>{let q=P.reduce((a,c)=>Math.abs(c[0]-d)<Math.abs(a[0]-d)?c:a);return q[1]};
+ let s=S.map(([d,n])=>`<circle cx="${x(d)}" cy="${y(ev(d))}" r="9" fill="#1d4e6b" stroke="#fff" stroke-width="1.5"/><text x="${x(d)}" y="${y(ev(d))+4}" font-size="10" font-weight="700" text-anchor="middle" fill="#fff">${n}</text>`).join('');
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ svg.innerHTML=g+`<path d="${p}L${x(mx)},${y(0)}L${x(0)},${y(0)}Z" fill="#e8590c" fill-opacity=".15"/><path d="${p}" fill="none" stroke="#e8590c" stroke-width="2.5"/>`+s+`<text x="${l}" y="12" font-size="12" fill="currentColor" fill-opacity=".6">feet</text>`;
+}
+const ro=new ResizeObserver(draw);ro.observe(svg);
+}
+</script>
+</body></html>
