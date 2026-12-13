@@ -93,6 +93,9 @@ def stage(out_dir: Path, reviews, brands, posts) -> None:
     # Temporary, unlisted pages: served as-is, never linked or put in the sitemap.
     if (ROOT / "unlisted").exists():
         shutil.copytree(ROOT / "unlisted", out_dir / "unlisted")
+    # Nate's short unlisted page at /pv (noindex, not linked, not in the sitemap).
+    if (ROOT / "pv").exists():
+        shutil.copytree(ROOT / "pv", out_dir / "pv")
 
 
 def main() -> int:
