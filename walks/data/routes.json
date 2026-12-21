@@ -3,12 +3,12 @@
  "routes": [
   {
    "id": "pasadena-dense",
-   "name": "Pasadena: a vanished church college, Robin Hood's archery range, a CD-ROM inside a bronze head, and Caltech's turtles",
-   "headline": "A Moorish hotel, what's left of a church college that booked Pavarotti, three miles of trail through the Lower Arroyo past the range where Errol Flynn's Robin Hood was shot, a wartime army hospital turned federal court, an alley named for a sitcom, ten-foot bronze heads with CD-ROMs inside, a Chinese palace museum, and Caltech's seismology lab and Franco-Prussian cannon to finish.",
+   "name": "Pasadena: a vanished church college, Robin Hood's archery range, a CD-ROM inside a bronze head, and a Chinese palace museum",
+   "headline": "A Moorish hotel, what's left of a church college that booked Pavarotti, three miles of trail through the Lower Arroyo past the range where Errol Flynn's Robin Hood was shot, a wartime army hospital turned federal court, an alley named for a sitcom, ten-foot bronze heads with CD-ROMs inside, a Chinese palace museum, and back to the train past the 1932 Civic Auditorium.",
    "pick_if": "you want something at every turn: trail in the middle, dense old streets on both ends, and no stop you've already done.",
    "best_day": "sat",
    "day_note": {
-    "sat": "Best day. Everything on the list is open, and Caltech's campus is quiet.",
+    "sat": "Best day. Everything on the list is open.",
     "sun": "Same walk. On the second Sunday of the month the Pacific Asia Museum is free. The Lower Arroyo trail is busier."
    },
    "start": {
@@ -17,35 +17,31 @@
      -118.14836,
      34.14167
     ],
-    "transit": "Metro A Line to Del Mar station. The walk starts on the platform; Castle Green is across the street.",
+    "transit": "Metro A Line to Del Mar station. The walk starts and ends on the platform; Castle Green is across the street.",
     "parking": "Paid garage under the station.",
     "src": [
      "metro-a"
     ]
    },
-   "finish": {
-    "name": "The Athenaeum, Caltech (Hill Ave at California Blvd)",
-    "ride": "Walk 1.5 miles north to Allen station and take the A Line three stops back to Del Mar, or get a ride back to Del Mar station (about 2.5 miles)."
-   },
+   "finish": null,
    "start_window": [
     "08:30",
     "09:00"
    ],
    "cutoffs": [
     "The Lower Arroyo is open dawn to dusk. On this plan you're off the trail by about noon.",
-    "The Pacific Asia Museum is open Wed-Sun 11-5. You reach it around 1:00 to 3:00.",
-    "Sunset in late December is around 4:50. Caltech is the last stop; it's fine in the dark, but the turtle pond and cannon are better in daylight.",
+    "The Pacific Asia Museum is open Wed-Sun 11-5. You reach it in the early afternoon.",
     "Late December to early January, Rose Parade bleachers go up along Orange Grove Blvd and Colorado Blvd. Sidewalks can be narrow or blocked; use the next street over."
    ],
-   "bailout": "The A Line has stations at Del Mar (start), Memorial Park (half a mile from Old Pasadena) and Lake (half a mile north of Vroman's). From the trail, the quickest exit is back up to Arroyo Blvd at the casting pond.",
+   "bailout": "Del Mar station is never more than about 1.5 miles away. From the trail, the quickest exit is back up to Arroyo Blvd at the casting pond. Memorial Park station is two blocks north of Big Bang Theory Way.",
    "original_ideas": [],
    "variants": [
     {
      "id": "main",
-     "label": "Main: Del Mar station to Caltech",
-     "note": "Old Pasadena, the Lower Arroyo trail loop, Orange Grove Blvd, Old Pasadena again, the Playhouse district, and Caltech.",
-     "miles": 9.56,
-     "gain_ft": 380,
+     "label": "Main loop from Del Mar station",
+     "note": "The Ambassador campus and Wrigley Gardens, the Lower Arroyo trail loop, Orange Grove Blvd, Old Pasadena, the Civic Center and the Playhouse district, and back to the station.",
+     "miles": 8.98,
+     "gain_ft": 400,
      "geometry": "routes/pasadena-dense.geojson#main",
      "stops": [
       {
@@ -185,59 +181,27 @@
        ]
       },
       {
-       "id": "playhouse",
-       "mile": 7.92,
-       "arrive": [
-        "1:19",
-        "3:39"
-       ]
-      },
-      {
        "id": "vromans",
-       "mile": 8.03,
+       "mile": 7.88,
        "arrive": [
-        "1:24",
-        "3:46"
+        "1:18",
+        "3:38"
        ]
       },
       {
-       "id": "bullocks",
-       "mile": 8.63,
+       "id": "playhouse",
+       "mile": 7.94,
        "arrive": [
-        "1:46",
-        "4:16"
+        "1:29",
+        "3:54"
        ]
       },
       {
-       "id": "beckman",
-       "mile": 9.13,
+       "id": "civic",
+       "mile": 8.43,
        "arrive": [
-        "1:59",
-        "4:33"
-       ]
-      },
-      {
-       "id": "seismo",
-       "mile": 9.2,
-       "arrive": [
-        "2:04",
-        "4:39"
-       ]
-      },
-      {
-       "id": "turtle",
-       "mile": 9.38,
-       "arrive": [
-        "2:10",
-        "4:49"
-       ]
-      },
-      {
-       "id": "cannon",
-       "mile": 9.5,
-       "arrive": [
-        "2:18",
-        "5:00"
+        "1:42",
+        "4:11"
        ]
       }
      ],
@@ -245,10 +209,10 @@
     },
     {
      "id": "cut",
-     "label": "Cut: A Line from Memorial Park",
-     "note": "Skip the Gamble House spur, the Playhouse district and Caltech. After Big Bang Theory Way, walk two blocks north to Memorial Park station (mile 6.9) and ride one stop back to Del Mar.",
-     "miles": 6.91,
-     "gain_ft": 380,
+     "label": "Cut: back to the station after lunch",
+     "note": "Skip the Gamble House spur. After lunch in Old Pasadena, walk four blocks back to Del Mar station. You skip everything east of Fair Oaks Ave.",
+     "miles": 6.82,
+     "gain_ft": 360,
      "geometry": "routes/pasadena-dense.geojson#cut",
      "stops": [
       {
@@ -354,24 +318,16 @@
         "11:28",
         "1:11"
        ]
-      },
-      {
-       "id": "bbt",
-       "mile": 6.73,
-       "arrive": [
-        "12:08",
-        "2:02"
-       ]
       }
      ],
-     "transit": "metro-a"
+     "transit": null
     },
     {
      "id": "ext",
-     "label": "Extension: the Busch Gardens remnants",
-     "note": "At the south end of the trail loop, climb out to Busch Garden Dr for the Lower Gardens marker and the Old Mill gate, then drop back to the east-bank trail. About a mile more, with one climb.",
-     "miles": 10.63,
-     "gain_ft": 470,
+     "label": "Extension: Caltech",
+     "note": "From Vroman's, go south on Lake Ave past Bullock's Pasadena to Caltech: Beckman Auditorium, the Gene Pool and the Seismo Lab, the turtle pond, and the Fleming Cannon on the Olive Walk. Then come back west to the Playhouse and finish the loop. About 3 miles more.",
+     "miles": 11.9,
+     "gain_ft": 460,
      "geometry": "routes/pasadena-dense.geojson#ext",
      "stops": [
       {
@@ -439,139 +395,107 @@
        ]
       },
       {
-       "id": "busch",
-       "mile": 3.49,
-       "arrive": [
-        "10:10",
-        "11:21"
-       ]
-      },
-      {
        "id": "bridge",
-       "mile": 5.94,
+       "mile": 4.87,
        "arrive": [
-        "11:07",
-        "12:32"
+        "10:38",
+        "11:54"
        ]
       },
       {
        "id": "vista",
-       "mile": 6.02,
+       "mile": 4.95,
        "arrive": [
-        "11:14",
-        "12:42"
+        "10:45",
+        "12:04"
        ]
       },
       {
        "id": "fenyes",
-       "mile": 6.46,
+       "mile": 5.39,
        "arrive": [
-        "11:26",
-        "12:58"
+        "10:56",
+        "12:20"
        ]
       },
       {
        "id": "gamble",
-       "mile": 6.73,
+       "mile": 5.66,
        "arrive": [
-        "11:36",
-        "1:19"
+        "11:07",
+        "12:41"
        ]
       },
       {
        "id": "oldpas",
-       "mile": 7.83,
+       "mile": 6.76,
        "arrive": [
-        "12:03",
-        "1:55"
+        "11:34",
+        "1:18"
        ]
       },
       {
        "id": "lunch",
-       "mile": 7.84,
+       "mile": 6.77,
        "arrive": [
-        "12:08",
-        "2:06"
+        "11:39",
+        "1:28"
        ]
       },
       {
        "id": "bbt",
-       "mile": 8.09,
+       "mile": 7.02,
        "arrive": [
-        "12:48",
-        "2:57"
+        "12:19",
+        "2:19"
        ]
       },
       {
        "id": "cityhall",
-       "mile": 8.38,
+       "mile": 7.31,
        "arrive": [
-        "12:56",
-        "3:07"
+        "12:27",
+        "2:29"
        ]
       },
       {
        "id": "pam",
-       "mile": 8.65,
+       "mile": 7.58,
        "arrive": [
-        "1:12",
-        "3:28"
-       ]
-      },
-      {
-       "id": "playhouse",
-       "mile": 8.99,
-       "arrive": [
-        "1:48",
-        "4:16"
+        "12:42",
+        "2:50"
        ]
       },
       {
        "id": "vromans",
+       "mile": 7.92,
+       "arrive": [
+        "1:19",
+        "3:39"
+       ]
+      },
+      {
+       "id": "caltech",
        "mile": 9.1,
        "arrive": [
-        "1:54",
-        "4:24"
+        "1:53",
+        "4:22"
        ]
       },
       {
-       "id": "bullocks",
-       "mile": 9.7,
+       "id": "playhouse",
+       "mile": 10.87,
        "arrive": [
-        "2:16",
-        "4:53"
+        "2:53",
+        "5:44"
        ]
       },
       {
-       "id": "beckman",
-       "mile": 10.2,
+       "id": "civic",
+       "mile": 11.35,
        "arrive": [
-        "2:29",
-        "5:10"
-       ]
-      },
-      {
-       "id": "seismo",
-       "mile": 10.27,
-       "arrive": [
-        "2:33",
-        "5:17"
-       ]
-      },
-      {
-       "id": "turtle",
-       "mile": 10.45,
-       "arrive": [
-        "2:40",
-        "5:26"
-       ]
-      },
-      {
-       "id": "cannon",
-       "mile": 10.57,
-       "arrive": [
-        "2:47",
-        "5:37"
+        "3:06",
+        "6:01"
        ]
       }
      ],
@@ -584,7 +508,7 @@
      "to": "ambassador",
      "from_mile": 0.19,
      "to_mile": 0.74,
-     "directions": "West on Green St through Old Pasadena, then St John Ave to the old campus."
+     "directions": "West through Old Pasadena on Green St, then St John Ave to the old campus."
     },
     {
      "from": "ambassador",
@@ -633,7 +557,7 @@
      "to": "bridge",
      "from_mile": 3.08,
      "to_mile": 4.87,
-     "directions": "Cross and head back north on the east-bank trail. It's a different path from the one you came down, with the channel between them."
+     "directions": "Cross and head back north on the east-bank trail, a different path from the one you came down, all the way to the Colorado Street Bridge."
     },
     {
      "from": "bridge",
@@ -693,59 +617,31 @@
     },
     {
      "from": "pam",
-     "to": "playhouse",
-     "from_mile": 7.58,
-     "to_mile": 7.92,
-     "directions": "East on Colorado Blvd to El Molino Ave."
-    },
-    {
-     "from": "playhouse",
      "to": "vromans",
-     "from_mile": 7.92,
-     "to_mile": 8.03,
-     "directions": "East on Colorado Blvd."
+     "from_mile": 7.58,
+     "to_mile": 7.88,
+     "directions": "East on Colorado Blvd to Vroman's."
     },
     {
      "from": "vromans",
-     "to": "bullocks",
-     "from_mile": 8.03,
-     "to_mile": 8.63,
-     "directions": "Colorado Blvd to Lake Ave, then south."
+     "to": "playhouse",
+     "from_mile": 7.88,
+     "to_mile": 7.94,
+     "directions": "Back west a block to El Molino Ave."
     },
     {
-     "from": "bullocks",
-     "to": "beckman",
-     "from_mile": 8.63,
-     "to_mile": 9.13,
-     "directions": "South on Lake Ave, east on Del Mar Blvd into Caltech's north end."
+     "from": "playhouse",
+     "to": "civic",
+     "from_mile": 7.94,
+     "to_mile": 8.43,
+     "directions": "South to Green St and west to the auditorium."
     },
     {
-     "from": "beckman",
-     "to": "seismo",
-     "from_mile": 9.13,
-     "to_mile": 9.2,
-     "directions": "West along the lawn to the Gene Pool's tiles."
-    },
-    {
-     "from": "seismo",
-     "to": "turtle",
-     "from_mile": 9.2,
-     "to_mile": 9.38,
-     "directions": "South through the Olive Walk area to the Throop garden."
-    },
-    {
-     "from": "turtle",
-     "to": "cannon",
-     "from_mile": 9.38,
-     "to_mile": 9.5,
-     "directions": "East along the Olive Walk."
-    },
-    {
-     "from": "cannon",
+     "from": "civic",
      "to": "finish",
-     "from_mile": 9.5,
-     "to_mile": 9.56,
-     "directions": "A few steps east to the Athenaeum."
+     "from_mile": 8.43,
+     "to_mile": 8.98,
+     "directions": "West on Green St to Castle Green and the station."
     }
    ],
    "stops": [
@@ -1204,31 +1100,6 @@
      "holiday": "Closed Mon-Tue, Christmas Day, New Year's Eve and New Year's Day."
     },
     {
-     "id": "playhouse",
-     "name": "Pasadena Playhouse",
-     "kind": "oddity",
-     "coord": [
-      -118.13728,
-      34.14513
-     ],
-     "dwell": [
-      3,
-      5
-     ],
-     "what": "A Spanish Colonial Revival theater from 1925, the official State Theatre of California since 1937. Dustin Hoffman, Gene Hackman and Raymond Burr trained here.",
-     "look_for": "The courtyard off El Molino Ave.",
-     "photo": "The tower from the courtyard.",
-     "sat": "Courtyard",
-     "sun": "Courtyard",
-     "badges": [
-      "outdoor"
-     ],
-     "if_closed": "It's a facade stop.",
-     "src": [
-      "playhouse-w"
-     ]
-    },
-    {
      "id": "vromans",
      "name": "Vroman's Bookstore",
      "kind": "popin",
@@ -1255,158 +1126,83 @@
      ]
     },
     {
-     "id": "bullocks",
-     "name": "Bullock's Pasadena",
+     "id": "playhouse",
+     "name": "Pasadena Playhouse",
      "kind": "oddity",
      "coord": [
-      -118.1323,
-      34.1403
+      -118.13728,
+      34.14513
      ],
      "dwell": [
       3,
       5
      ],
-     "what": "A 1947 Late Moderne department store by Wurdeman and Becket, one of the first built for shoppers who drove, with a conveyor that carried purchases out to the parking lot. Still a Macy's; not on the 2026 closing list.",
-     "look_for": "The long curved corners on Lake Ave.",
-     "photo": "From across Lake Ave.",
-     "sat": "Store hours",
-     "sun": "Store hours",
+     "what": "A Spanish Colonial Revival theater from 1925, the official State Theatre of California since 1937. Dustin Hoffman, Gene Hackman and Raymond Burr trained here.",
+     "look_for": "The courtyard off El Molino Ave.",
+     "photo": "The tower from the courtyard.",
+     "sat": "Courtyard",
+     "sun": "Courtyard",
+     "badges": [
+      "outdoor"
+     ],
+     "if_closed": "It's a facade stop.",
+     "src": [
+      "playhouse-w"
+     ]
+    },
+    {
+     "id": "civic",
+     "name": "Pasadena Civic Auditorium",
+     "kind": "oddity",
+     "coord": [
+      -118.144,
+      34.144
+     ],
+     "dwell": [
+      3,
+      5
+     ],
+     "what": "Opened in 1932 at 300 E Green St. The ceilings are by Giovanni Smeraldi, who also painted the Biltmore's, and a five-manual Moller theater organ that once toured Britain with the BBC organist Reginald Foort was installed in 1979.",
+     "look_for": "The tiled facade and the courtyard fountain out front.",
+     "photo": "From the Paseo across Green St.",
+     "sat": "Exterior; inside for shows",
+     "sun": "Exterior; inside for shows",
      "badges": [
       "outdoor",
       "always visible"
      ],
      "if_closed": "It's a facade stop.",
      "src": [
-      "bullocks-w",
-      "bullocks-lac",
-      "macys-2026"
+      "civic"
      ]
     },
     {
-     "id": "beckman",
-     "name": "Beckman Auditorium",
-     "kind": "oddity",
-     "coord": [
-      -118.12553,
-      34.13918
-     ],
-     "dwell": [
-      3,
-      5
-     ],
-     "what": "Caltech's round, white \"wedding cake\" auditorium. The campus is open to walk; Caltech publishes a self-guided tour, and the rest of the stops follow it.",
-     "look_for": "The round, tiered shape.",
-     "photo": "From the lawn to the north.",
-     "sat": "Campus",
-     "sun": "Campus",
-     "badges": [
-      "outdoor"
-     ],
-     "if_closed": "Nothing to close.",
-     "src": [
-      "caltech-tour",
-      "caltech-visit"
-     ]
-    },
-    {
-     "id": "seismo",
-     "name": "The Gene Pool and the Seismo Lab",
+     "id": "caltech",
+     "name": "Caltech (extension)",
      "kind": "oddity",
      "coord": [
       -118.12666,
       34.1388
      ],
      "dwell": [
-      3,
-      5
+      25,
+      40
      ],
-     "what": "Tiles in the pool outside the biology building form a double helix. Nearby, the Seismological Laboratory, where the earthquake magnitude scale was invented, and where Clair Patterson's lead measurements exposed leaded gasoline.",
-     "look_for": "The helix in the tiles.",
-     "photo": "Over the pool.",
+     "what": "Start with Bullock's Pasadena on Lake Ave, a 1947 Late Moderne department store built for shoppers who drove, still a Macy's. Then walk the campus, which follows Caltech's self-guided tour: Beckman Auditorium, the round \"wedding cake\"; the Gene Pool, whose tiles form a double helix; the Seismological Laboratory, where the earthquake magnitude scale was invented and Clair Patterson's lead measurements exposed leaded gasoline; the turtle pond in the Throop garden; and the 1.3-ton Franco-Prussian War Fleming Cannon on the Olive Walk.",
+     "look_for": "The helix in the Gene Pool tiles.",
+     "photo": "The cannon down the Olive Walk.",
      "sat": "Campus",
      "sun": "Campus",
-     "badges": [
-      "outdoor"
-     ],
-     "if_closed": "Nothing to close.",
-     "src": [
-      "caltech-tour"
-     ]
-    },
-    {
-     "id": "turtle",
-     "name": "Throop garden turtle pond",
-     "kind": "outdoor",
-     "coord": [
-      -118.12486,
-      34.13702
-     ],
-     "dwell": [
-      5,
-      8
-     ],
-     "what": "A shady garden pond with turtles and boulders.",
-     "look_for": "Turtles on the rocks.",
-     "photo": "Turtles on the rocks.",
-     "sat": "Campus",
-     "sun": "Campus",
-     "badges": [
-      "outdoor"
-     ],
-     "if_closed": "Nothing to close.",
-     "src": [
-      "caltech-tour"
-     ]
-    },
-    {
-     "id": "cannon",
-     "name": "Fleming Cannon",
-     "kind": "oddity",
-     "coord": [
-      -118.12312,
-      34.13681
-     ],
-     "dwell": [
-      2,
-      3
-     ],
-     "what": "A 1.3-ton Franco-Prussian War cannon on the Olive Walk.",
-     "look_for": "The inscriptions.",
-     "photo": "Down the barrel along the Olive Walk.",
-     "sat": "Campus",
-     "sun": "Campus",
-     "badges": [
-      "outdoor"
-     ],
-     "if_closed": "Nothing to close.",
-     "src": [
-      "caltech-tour"
-     ]
-    },
-    {
-     "id": "busch",
-     "name": "Busch Gardens: the Lower Gardens marker and the Old Mill gate",
-     "kind": "oddity",
-     "coord": [
-      -118.162564,
-      34.127667
-     ],
-     "dwell": [
-      8,
-      12
-     ],
-     "what": "Adolphus Busch's gardens were free to the public from 1905 to 1920 and later became houses. An Arroyo-rock marker and rusted fencing stand where the ticket booth was, at Arroyo Blvd and Busch Garden Dr. A block east on Madeline Dr, the Old Mill's gate faces the sidewalk.",
-     "look_for": "The rock marker, then the gate.",
-     "photo": "From the street, never the driveway.",
-     "sat": "Street view",
-     "sun": "Street view",
      "badges": [
       "outdoor",
-      "private property"
+      "free"
      ],
-     "if_closed": "It's a street view.",
+     "if_closed": "Nothing to close.",
      "src": [
-      "busch-pbs"
+      "bullocks-w",
+      "macys-2026",
+      "caltech-tour",
+      "caltech-visit"
      ]
     }
    ],
@@ -2091,6 +1887,12 @@
    "title": "Father Nature Lavash Bistro",
    "url": "https://visitpasadena.com/directory/father-nature-lavash-bistro",
    "publisher": "Visit Pasadena",
+   "checked": "2026-12-21"
+  },
+  "civic": {
+   "title": "Pasadena Civic Auditorium",
+   "url": "https://losangelestheatres.blogspot.com/2017/03/pasadena-civic.html",
+   "publisher": "Los Angeles Theatres",
    "checked": "2026-12-21"
   }
  }
