@@ -2,206 +2,210 @@
  "generated": "2026-12-21",
  "routes": [
   {
-   "id": "pasadena-dense",
-   "name": "Pasadena: a vanished church college, Robin Hood's archery range, a CD-ROM inside a bronze head, and a Chinese palace museum",
-   "headline": "A Moorish hotel, what's left of a church college that booked Pavarotti, three miles of trail through the Lower Arroyo past the range where Errol Flynn's Robin Hood was shot, a wartime army hospital turned federal court, an alley named for a sitcom, ten-foot bronze heads with CD-ROMs inside, a Chinese palace museum, and back to the train past the 1932 Civic Auditorium.",
-   "pick_if": "you want something at every turn: trail in the middle, dense old streets on both ends, and no stop you've already done.",
+   "id": "pasadena-p2p",
+   "name": "Pasadena, top to bottom: JPL's first rocket, Devil's Gate, the Rose Bowl, and back to the train",
+   "headline": "Ride the bus to the top of the Arroyo, walk the wash where JPL fired its first rocket, cross Devil's Gate Dam, follow two miles of creek trail to the Rose Bowl, pass seven Greene and Greene houses in four blocks, and come down through Old Pasadena, the Civic Center and the Playhouse district to the Del Mar platform.",
+   "pick_if": "you want to cover the whole Arroyo in one day, with trail for the first half and dense old town for the second.",
    "best_day": "sat",
    "day_note": {
-    "sat": "Best day. Everything on the list is open.",
-    "sun": "Same walk. On the second Sunday of the month the Pacific Asia Museum is free. The Lower Arroyo trail is busier."
+    "sat": "Best day. The Devil's Gate trails are open on weekends, and the Rose Bowl is usually quiet when there's no event.",
+    "sun": "Same walk. On the second Sunday of the month the Pacific Asia Museum is free."
    },
    "start": {
-    "name": "Del Mar A Line station, Raymond Ave at Del Mar Blvd",
+    "name": "Lincoln Ave at Altadena Dr (Metro 662 stop)",
     "coord": [
-     -118.14836,
-     34.14167
+     -118.159137,
+     34.198008
     ],
-    "transit": "Metro A Line to Del Mar station. The walk starts and ends on the platform; Castle Green is across the street.",
-    "parking": "Paid garage under the station.",
+    "transit": "Park in the Del Mar station garage (or ride the A Line there). Take Metro 662 from Raymond Ave at Del Mar Blvd, outside the station, toward Altadena; get off at Lincoln / Altadena. Weekend buses leave Raymond / Del Mar at 7:50, 8:21 and 8:52 and reach Lincoln / Altadena at 8:13, 8:45 and 9:16. The start is on the edge of Altadena, which the January 2025 Eaton Fire hit hard; expect rebuilding.",
+    "parking": "",
     "src": [
-     "metro-a"
+     "metro-662"
     ]
    },
-   "finish": null,
+   "finish": {
+    "name": "Del Mar A Line station (where you started)",
+    "ride": "You end on the platform you left from. If you drove, your car is in the station garage."
+   },
    "start_window": [
-    "08:30",
-    "09:00"
+    "08:13",
+    "08:45"
    ],
    "cutoffs": [
-    "The Lower Arroyo is open dawn to dusk. On this plan you're off the trail by about noon.",
+    "Arroyo trails are open dawn to dusk. You're off the dirt by about 10:30 to 11:30.",
     "The Pacific Asia Museum is open Wed-Sun 11-5. You reach it in the early afternoon.",
+    "Check the Rose Bowl calendar: on game and concert days the area around it is parking.",
     "Late December to early January, Rose Parade bleachers go up along Orange Grove Blvd and Colorado Blvd. Sidewalks can be narrow or blocked; use the next street over."
    ],
-   "bailout": "Del Mar station is never more than about 1.5 miles away. From the trail, the quickest exit is back up to Arroyo Blvd at the casting pond. Memorial Park station is two blocks north of Big Bang Theory Way.",
+   "bailout": "Metro 662 runs on Lincoln Ave, half a mile east of the Arroyo, the whole way from Altadena Dr down to Washington Blvd. After the Rose Bowl, Memorial Park and Del Mar stations are each under 1.5 miles away.",
    "original_ideas": [],
    "variants": [
     {
      "id": "main",
-     "label": "Main loop from Del Mar station",
-     "note": "The Ambassador campus and Wrigley Gardens, the Lower Arroyo trail loop, Orange Grove Blvd, Old Pasadena, the Civic Center and the Playhouse district, and back to the station.",
-     "miles": 8.98,
-     "gain_ft": 400,
-     "geometry": "routes/pasadena-dense.geojson#main",
+     "label": "Main: Altadena Dr to Del Mar station",
+     "note": "Hahamongna, Devil's Gate, the Arroyo trails, the Rose Bowl, Arroyo Terrace, Old Pasadena, the Civic Center and the Playhouse district.",
+     "miles": 10.1,
+     "gain_ft": 330,
+     "geometry": "routes/pasadena-p2p.geojson#main",
      "stops": [
       {
-       "id": "castle",
-       "mile": 0.19,
+       "id": "hahamongna",
+       "mile": 1.18,
        "arrive": [
-        "8:33",
-        "9:04"
+        "8:36",
+        "9:13"
        ]
       },
       {
-       "id": "ambassador",
-       "mile": 0.74,
+       "id": "rocket",
+       "mile": 1.18,
        "arrive": [
-        "8:47",
-        "9:22"
+        "8:41",
+        "9:23"
        ]
       },
       {
-       "id": "tournament",
-       "mile": 1.2,
+       "id": "devilsgate",
+       "mile": 2.42,
        "arrive": [
-        "9:02",
-        "9:43"
+        "9:09",
+        "9:58"
        ]
       },
       {
-       "id": "casita",
-       "mile": 1.77,
+       "id": "arroyo-trail",
+       "mile": 2.97,
        "arrive": [
-        "9:18",
-        "10:07"
+        "9:25",
+        "10:21"
        ]
       },
       {
-       "id": "casting",
-       "mile": 1.91,
+       "id": "brookside",
+       "mile": 4.41,
        "arrive": [
-        "9:26",
-        "10:18"
+        "9:54",
+        "11:00"
        ]
       },
       {
-       "id": "archers",
-       "mile": 2.23,
+       "id": "rosebowl",
+       "mile": 5.02,
        "arrive": [
-        "9:37",
-        "10:34"
+        "10:11",
+        "11:25"
        ]
       },
       {
-       "id": "laloma",
-       "mile": 2.48,
+       "id": "terrace",
+       "mile": 5.9,
        "arrive": [
-        "9:45",
-        "10:48"
-       ]
-      },
-      {
-       "id": "south",
-       "mile": 3.08,
-       "arrive": [
-        "9:59",
-        "11:06"
-       ]
-      },
-      {
-       "id": "bridge",
-       "mile": 4.87,
-       "arrive": [
-        "10:38",
-        "11:54"
-       ]
-      },
-      {
-       "id": "vista",
-       "mile": 4.95,
-       "arrive": [
-        "10:45",
-        "12:04"
-       ]
-      },
-      {
-       "id": "fenyes",
-       "mile": 5.39,
-       "arrive": [
-        "10:56",
-        "12:20"
+        "10:39",
+        "12:01"
        ]
       },
       {
        "id": "gamble",
-       "mile": 5.66,
+       "mile": 6.1,
        "arrive": [
-        "11:07",
-        "12:41"
+        "10:53",
+        "12:21"
+       ]
+      },
+      {
+       "id": "fenyes",
+       "mile": 6.32,
+       "arrive": [
+        "11:02",
+        "12:36"
+       ]
+      },
+      {
+       "id": "vista",
+       "mile": 6.82,
+       "arrive": [
+        "11:17",
+        "1:03"
+       ]
+      },
+      {
+       "id": "ambassador",
+       "mile": 7.55,
+       "arrive": [
+        "11:35",
+        "1:26"
        ]
       },
       {
        "id": "oldpas",
-       "mile": 6.76,
+       "mile": 7.88,
        "arrive": [
-        "11:34",
-        "1:18"
+        "11:46",
+        "1:44"
        ]
       },
       {
        "id": "lunch",
-       "mile": 6.77,
+       "mile": 7.89,
        "arrive": [
-        "11:39",
-        "1:28"
+        "11:51",
+        "1:54"
        ]
       },
       {
        "id": "bbt",
-       "mile": 7.02,
+       "mile": 8.14,
        "arrive": [
-        "12:19",
-        "2:19"
+        "12:31",
+        "2:45"
        ]
       },
       {
        "id": "cityhall",
-       "mile": 7.31,
+       "mile": 8.43,
        "arrive": [
-        "12:27",
-        "2:29"
+        "12:39",
+        "2:55"
        ]
       },
       {
        "id": "pam",
-       "mile": 7.58,
+       "mile": 8.7,
        "arrive": [
-        "12:42",
-        "2:50"
+        "12:55",
+        "3:16"
        ]
       },
       {
        "id": "vromans",
-       "mile": 7.88,
+       "mile": 9.0,
        "arrive": [
-        "1:18",
-        "3:38"
+        "1:31",
+        "4:04"
        ]
       },
       {
        "id": "playhouse",
-       "mile": 7.94,
+       "mile": 9.06,
        "arrive": [
-        "1:29",
-        "3:54"
+        "1:42",
+        "4:20"
        ]
       },
       {
        "id": "civic",
-       "mile": 8.43,
+       "mile": 9.55,
        "arrive": [
-        "1:42",
-        "4:11"
+        "1:55",
+        "4:37"
+       ]
+      },
+      {
+       "id": "castle",
+       "mile": 9.9,
+       "arrive": [
+        "2:05",
+        "4:50"
        ]
       }
      ],
@@ -209,293 +213,285 @@
     },
     {
      "id": "cut",
-     "label": "Cut: back to the station after lunch",
-     "note": "Skip the Gamble House spur. After lunch in Old Pasadena, walk four blocks back to Del Mar station. You skip everything east of Fair Oaks Ave.",
-     "miles": 6.82,
-     "gain_ft": 360,
-     "geometry": "routes/pasadena-dense.geojson#cut",
+     "label": "Cut: skip Hahamongna, end at Memorial Park",
+     "note": "Ride the 662 one stop less far, to Lincoln / Woodbury, and walk Woodbury Rd straight to Devil's Gate Dam. After City Hall, take the A Line from Memorial Park station, two blocks north.",
+     "miles": 6.88,
+     "gain_ft": 220,
+     "geometry": "routes/pasadena-p2p.geojson#cut",
      "stops": [
       {
-       "id": "castle",
-       "mile": 0.19,
+       "id": "arroyo-trail",
+       "mile": 1.27,
        "arrive": [
-        "8:33",
-        "9:04"
+        "8:38",
+        "9:15"
        ]
       },
       {
-       "id": "ambassador",
-       "mile": 0.74,
+       "id": "brookside",
+       "mile": 2.57,
        "arrive": [
-        "8:47",
-        "9:22"
+        "9:04",
+        "9:51"
        ]
       },
       {
-       "id": "tournament",
-       "mile": 1.2,
+       "id": "rosebowl",
+       "mile": 3.17,
        "arrive": [
-        "9:02",
-        "9:43"
+        "9:21",
+        "10:16"
        ]
       },
       {
-       "id": "casita",
-       "mile": 1.77,
+       "id": "terrace",
+       "mile": 4.06,
        "arrive": [
-        "9:18",
-        "10:07"
-       ]
-      },
-      {
-       "id": "casting",
-       "mile": 1.91,
-       "arrive": [
-        "9:26",
-        "10:18"
-       ]
-      },
-      {
-       "id": "archers",
-       "mile": 2.23,
-       "arrive": [
-        "9:37",
-        "10:34"
-       ]
-      },
-      {
-       "id": "laloma",
-       "mile": 2.48,
-       "arrive": [
-        "9:45",
-        "10:48"
-       ]
-      },
-      {
-       "id": "south",
-       "mile": 3.08,
-       "arrive": [
-        "9:59",
-        "11:06"
-       ]
-      },
-      {
-       "id": "bridge",
-       "mile": 4.87,
-       "arrive": [
-        "10:38",
-        "11:54"
-       ]
-      },
-      {
-       "id": "vista",
-       "mile": 4.95,
-       "arrive": [
-        "10:45",
-        "12:04"
-       ]
-      },
-      {
-       "id": "fenyes",
-       "mile": 5.39,
-       "arrive": [
-        "10:56",
-        "12:20"
-       ]
-      },
-      {
-       "id": "oldpas",
-       "mile": 6.47,
-       "arrive": [
-        "11:23",
-        "1:01"
-       ]
-      },
-      {
-       "id": "lunch",
-       "mile": 6.48,
-       "arrive": [
-        "11:28",
-        "1:11"
-       ]
-      }
-     ],
-     "transit": null
-    },
-    {
-     "id": "ext",
-     "label": "Extension: Caltech",
-     "note": "From Vroman's, go south on Lake Ave past Bullock's Pasadena to Caltech: Beckman Auditorium, the Gene Pool and the Seismo Lab, the turtle pond, and the Fleming Cannon on the Olive Walk. Then come back west to the Playhouse and finish the loop. About 3 miles more.",
-     "miles": 11.9,
-     "gain_ft": 460,
-     "geometry": "routes/pasadena-dense.geojson#ext",
-     "stops": [
-      {
-       "id": "castle",
-       "mile": 0.19,
-       "arrive": [
-        "8:33",
-        "9:04"
-       ]
-      },
-      {
-       "id": "ambassador",
-       "mile": 0.74,
-       "arrive": [
-        "8:47",
-        "9:22"
-       ]
-      },
-      {
-       "id": "tournament",
-       "mile": 1.2,
-       "arrive": [
-        "9:02",
-        "9:43"
-       ]
-      },
-      {
-       "id": "casita",
-       "mile": 1.77,
-       "arrive": [
-        "9:18",
-        "10:07"
-       ]
-      },
-      {
-       "id": "casting",
-       "mile": 1.91,
-       "arrive": [
-        "9:26",
-        "10:18"
-       ]
-      },
-      {
-       "id": "archers",
-       "mile": 2.23,
-       "arrive": [
-        "9:37",
-        "10:34"
-       ]
-      },
-      {
-       "id": "laloma",
-       "mile": 2.48,
-       "arrive": [
-        "9:45",
-        "10:48"
-       ]
-      },
-      {
-       "id": "south",
-       "mile": 3.08,
-       "arrive": [
-        "9:59",
-        "11:06"
-       ]
-      },
-      {
-       "id": "bridge",
-       "mile": 4.87,
-       "arrive": [
-        "10:38",
-        "11:54"
-       ]
-      },
-      {
-       "id": "vista",
-       "mile": 4.95,
-       "arrive": [
-        "10:45",
-        "12:04"
-       ]
-      },
-      {
-       "id": "fenyes",
-       "mile": 5.39,
-       "arrive": [
-        "10:56",
-        "12:20"
+        "9:49",
+        "10:52"
        ]
       },
       {
        "id": "gamble",
-       "mile": 5.66,
+       "mile": 4.26,
        "arrive": [
-        "11:07",
-        "12:41"
+        "10:03",
+        "11:12"
+       ]
+      },
+      {
+       "id": "fenyes",
+       "mile": 4.47,
+       "arrive": [
+        "10:12",
+        "11:27"
+       ]
+      },
+      {
+       "id": "vista",
+       "mile": 4.97,
+       "arrive": [
+        "10:27",
+        "11:54"
+       ]
+      },
+      {
+       "id": "ambassador",
+       "mile": 5.71,
+       "arrive": [
+        "10:45",
+        "12:17"
        ]
       },
       {
        "id": "oldpas",
-       "mile": 6.76,
+       "mile": 6.03,
        "arrive": [
-        "11:34",
-        "1:18"
+        "10:56",
+        "12:34"
        ]
       },
       {
        "id": "lunch",
-       "mile": 6.77,
+       "mile": 6.05,
        "arrive": [
-        "11:39",
-        "1:28"
+        "11:02",
+        "12:45"
        ]
       },
       {
        "id": "bbt",
-       "mile": 7.02,
+       "mile": 6.29,
        "arrive": [
-        "12:19",
-        "2:19"
+        "11:41",
+        "1:35"
        ]
       },
       {
        "id": "cityhall",
-       "mile": 7.31,
+       "mile": 6.59,
        "arrive": [
-        "12:27",
-        "2:29"
+        "11:49",
+        "1:46"
+       ]
+      }
+     ],
+     "transit": "metro-a"
+    },
+    {
+     "id": "ext",
+     "label": "Extension: Wrigley Gardens",
+     "note": "After the bridge, walk south on Grand Ave and Orange Grove Blvd to the Tournament House and Wrigley Gardens, then up to the Ambassador campus.",
+     "miles": 10.76,
+     "gain_ft": 330,
+     "geometry": "routes/pasadena-p2p.geojson#ext",
+     "stops": [
+      {
+       "id": "hahamongna",
+       "mile": 1.18,
+       "arrive": [
+        "8:36",
+        "9:13"
+       ]
+      },
+      {
+       "id": "rocket",
+       "mile": 1.18,
+       "arrive": [
+        "8:41",
+        "9:23"
+       ]
+      },
+      {
+       "id": "devilsgate",
+       "mile": 2.42,
+       "arrive": [
+        "9:09",
+        "9:58"
+       ]
+      },
+      {
+       "id": "arroyo-trail",
+       "mile": 2.97,
+       "arrive": [
+        "9:25",
+        "10:21"
+       ]
+      },
+      {
+       "id": "brookside",
+       "mile": 4.41,
+       "arrive": [
+        "9:54",
+        "11:00"
+       ]
+      },
+      {
+       "id": "rosebowl",
+       "mile": 5.02,
+       "arrive": [
+        "10:11",
+        "11:25"
+       ]
+      },
+      {
+       "id": "terrace",
+       "mile": 5.9,
+       "arrive": [
+        "10:39",
+        "12:01"
+       ]
+      },
+      {
+       "id": "gamble",
+       "mile": 6.1,
+       "arrive": [
+        "10:53",
+        "12:21"
+       ]
+      },
+      {
+       "id": "fenyes",
+       "mile": 6.32,
+       "arrive": [
+        "11:02",
+        "12:36"
+       ]
+      },
+      {
+       "id": "vista",
+       "mile": 6.82,
+       "arrive": [
+        "11:17",
+        "1:03"
+       ]
+      },
+      {
+       "id": "tournament",
+       "mile": 7.59,
+       "arrive": [
+        "11:35",
+        "1:27"
+       ]
+      },
+      {
+       "id": "ambassador",
+       "mile": 8.13,
+       "arrive": [
+        "11:56",
+        "1:55"
+       ]
+      },
+      {
+       "id": "oldpas",
+       "mile": 8.54,
+       "arrive": [
+        "12:09",
+        "2:14"
+       ]
+      },
+      {
+       "id": "lunch",
+       "mile": 8.56,
+       "arrive": [
+        "12:15",
+        "2:25"
+       ]
+      },
+      {
+       "id": "bbt",
+       "mile": 8.8,
+       "arrive": [
+        "12:55",
+        "3:16"
+       ]
+      },
+      {
+       "id": "cityhall",
+       "mile": 9.1,
+       "arrive": [
+        "1:03",
+        "3:26"
        ]
       },
       {
        "id": "pam",
-       "mile": 7.58,
+       "mile": 9.36,
        "arrive": [
-        "12:42",
-        "2:50"
+        "1:18",
+        "3:47"
        ]
       },
       {
        "id": "vromans",
-       "mile": 7.92,
+       "mile": 9.66,
        "arrive": [
-        "1:19",
-        "3:39"
-       ]
-      },
-      {
-       "id": "caltech",
-       "mile": 9.1,
-       "arrive": [
-        "1:53",
-        "4:22"
+        "1:54",
+        "4:34"
        ]
       },
       {
        "id": "playhouse",
-       "mile": 10.87,
+       "mile": 9.72,
        "arrive": [
-        "2:53",
-        "5:44"
+        "2:05",
+        "4:51"
        ]
       },
       {
        "id": "civic",
-       "mile": 11.35,
+       "mile": 10.22,
        "arrive": [
-        "3:06",
-        "6:01"
+        "2:18",
+        "5:08"
+       ]
+      },
+      {
+       "id": "castle",
+       "mile": 10.57,
+       "arrive": [
+        "2:28",
+        "5:21"
        ]
       }
      ],
@@ -504,324 +500,189 @@
    ],
    "legs": [
     {
-     "from": "castle",
-     "to": "ambassador",
-     "from_mile": 0.19,
-     "to_mile": 0.74,
-     "directions": "West through Old Pasadena on Green St, then St John Ave to the old campus."
+     "from": "hahamongna",
+     "to": "rocket",
+     "from_mile": 1.18,
+     "to_mile": 1.18,
+     "directions": "A few steps on, at the bottom of the wash."
     },
     {
-     "from": "ambassador",
-     "to": "tournament",
-     "from_mile": 0.74,
-     "to_mile": 1.2,
-     "directions": "South on St John Ave and Orange Grove Blvd to Arbor St."
+     "from": "rocket",
+     "to": "devilsgate",
+     "from_mile": 1.18,
+     "to_mile": 2.42,
+     "directions": "South along the basin trails to the dam."
     },
     {
-     "from": "tournament",
-     "to": "casita",
-     "from_mile": 1.2,
-     "to_mile": 1.77,
-     "directions": "West on Arbor St and down Arroyo Blvd into the Arroyo."
+     "from": "devilsgate",
+     "to": "arroyo-trail",
+     "from_mile": 2.42,
+     "to_mile": 2.97,
+     "directions": "Across the dam and down the path on the south side."
     },
     {
-     "from": "casita",
-     "to": "casting",
-     "from_mile": 1.77,
-     "to_mile": 1.91,
-     "directions": "Down the path to the casting pond."
+     "from": "arroyo-trail",
+     "to": "brookside",
+     "from_mile": 2.97,
+     "to_mile": 4.41,
+     "directions": "South on the trail along the stream to Brookside Park."
     },
     {
-     "from": "casting",
-     "to": "archers",
-     "from_mile": 1.91,
-     "to_mile": 2.23,
-     "directions": "South on the west-bank trail. Stay on the trail past the archery range."
+     "from": "brookside",
+     "to": "rosebowl",
+     "from_mile": 4.41,
+     "to_mile": 5.02,
+     "directions": "Past the golf course to the stadium."
     },
     {
-     "from": "archers",
-     "to": "laloma",
-     "from_mile": 2.23,
-     "to_mile": 2.48,
-     "directions": "Keep south. The trail runs under La Loma Bridge."
+     "from": "rosebowl",
+     "to": "terrace",
+     "from_mile": 5.02,
+     "to_mile": 5.9,
+     "directions": "South on Arroyo Blvd and the path above it, then Rosemont Ave to Arroyo Terrace."
     },
     {
-     "from": "laloma",
-     "to": "south",
-     "from_mile": 2.48,
-     "to_mile": 3.08,
-     "directions": "South on the trail to the footbridge at the bottom of the Lower Arroyo."
-    },
-    {
-     "from": "south",
-     "to": "bridge",
-     "from_mile": 3.08,
-     "to_mile": 4.87,
-     "directions": "Cross and head back north on the east-bank trail, a different path from the one you came down, all the way to the Colorado Street Bridge."
-    },
-    {
-     "from": "bridge",
-     "to": "vista",
-     "from_mile": 4.87,
-     "to_mile": 4.95,
-     "directions": "Up Arroyo Dr past the Vista del Arroyo bungalows."
-    },
-    {
-     "from": "vista",
-     "to": "fenyes",
-     "from_mile": 4.95,
-     "to_mile": 5.39,
-     "directions": "Holly St east, then the path to the Pasadena Museum of History."
-    },
-    {
-     "from": "fenyes",
+     "from": "terrace",
      "to": "gamble",
-     "from_mile": 5.39,
-     "to_mile": 5.66,
-     "directions": "North on Orange Grove Blvd to the Gamble House drive."
+     "from_mile": 5.9,
+     "to_mile": 6.1,
+     "directions": "Around the corner on Orange Grove Blvd."
     },
     {
      "from": "gamble",
+     "to": "fenyes",
+     "from_mile": 6.1,
+     "to_mile": 6.32,
+     "directions": "South on Orange Grove Blvd."
+    },
+    {
+     "from": "fenyes",
+     "to": "vista",
+     "from_mile": 6.32,
+     "to_mile": 6.82,
+     "directions": "Holly St west and down Arroyo Dr for the bridge."
+    },
+    {
+     "from": "vista",
+     "to": "ambassador",
+     "from_mile": 6.82,
+     "to_mile": 7.55,
+     "directions": "Back up to Colorado Blvd and east, then St John Ave."
+    },
+    {
+     "from": "ambassador",
      "to": "oldpas",
-     "from_mile": 5.66,
-     "to_mile": 6.76,
-     "directions": "Back south on Orange Grove Blvd (the old Millionaires' Row), past the Norton Simon's Rodins, then east on Colorado Blvd into Old Pasadena."
+     "from_mile": 7.55,
+     "to_mile": 7.88,
+     "directions": "East on Green St into Old Pasadena."
     },
     {
      "from": "oldpas",
      "to": "lunch",
-     "from_mile": 6.76,
-     "to_mile": 6.77,
+     "from_mile": 7.88,
+     "to_mile": 7.89,
      "directions": "Lunch is on Fair Oaks Ave half a block south."
     },
     {
      "from": "lunch",
      "to": "bbt",
-     "from_mile": 6.77,
-     "to_mile": 7.02,
+     "from_mile": 7.89,
+     "to_mile": 8.14,
      "directions": "Back up to Colorado Blvd and east to the alley behind the shops."
     },
     {
      "from": "bbt",
      "to": "cityhall",
-     "from_mile": 7.02,
-     "to_mile": 7.31,
+     "from_mile": 8.14,
+     "to_mile": 8.43,
      "directions": "East on Union St and the paseo to Garfield Ave."
     },
     {
      "from": "cityhall",
      "to": "pam",
-     "from_mile": 7.31,
-     "to_mile": 7.58,
+     "from_mile": 8.43,
+     "to_mile": 8.7,
      "directions": "East along the Civic Center to Los Robles Ave."
     },
     {
      "from": "pam",
      "to": "vromans",
-     "from_mile": 7.58,
-     "to_mile": 7.88,
+     "from_mile": 8.7,
+     "to_mile": 9.0,
      "directions": "East on Colorado Blvd to Vroman's."
     },
     {
      "from": "vromans",
      "to": "playhouse",
-     "from_mile": 7.88,
-     "to_mile": 7.94,
+     "from_mile": 9.0,
+     "to_mile": 9.06,
      "directions": "Back west a block to El Molino Ave."
     },
     {
      "from": "playhouse",
      "to": "civic",
-     "from_mile": 7.94,
-     "to_mile": 8.43,
+     "from_mile": 9.06,
+     "to_mile": 9.55,
      "directions": "South to Green St and west to the auditorium."
     },
     {
      "from": "civic",
+     "to": "castle",
+     "from_mile": 9.55,
+     "to_mile": 9.9,
+     "directions": "West on Green St to Castle Green."
+    },
+    {
+     "from": "castle",
      "to": "finish",
-     "from_mile": 8.43,
-     "to_mile": 8.98,
-     "directions": "West on Green St to Castle Green and the station."
+     "from_mile": 9.9,
+     "to_mile": 10.1,
+     "directions": "Across Raymond Ave to the platform."
     }
    ],
    "stops": [
     {
-     "id": "castle",
-     "name": "Castle Green",
-     "kind": "oddity",
-     "coord": [
-      -118.149429,
-      34.143946
-     ],
-     "dwell": [
-      3,
-      5
-     ],
-     "what": "A Moorish-style former hotel at 99 S Raymond Ave, now private residences. It opens to visitors only for a holiday tour and a spring tour.",
-     "look_for": "The towers and the long verandas.",
-     "photo": "From Raymond Ave, looking north.",
-     "sat": "Exterior",
-     "sun": "Exterior",
-     "badges": [
-      "outdoor",
-      "always visible"
-     ],
-     "if_closed": "It's a facade stop.",
-     "src": [
-      "castle"
-     ]
-    },
-    {
-     "id": "ambassador",
-     "name": "Ambassador College, the Worldwide Church of God's old campus",
-     "kind": "oddity",
-     "coord": [
-      -118.156478,
-      34.14328
-     ],
-     "dwell": [
-      5,
-      10
-     ],
-     "what": "Herbert W. Armstrong moved his Worldwide Church of God here in 1947 and built a college to train ministers. Ambassador Auditorium, from the 1970s, hosted Pavarotti and Ella Fitzgerald; it now belongs to Harvest Rock Church. Most of the campus was torn down for apartments, but the auditorium, its reflecting pool and the Merritt mansion remain, with parts of Garrett Eckbo's landscape.",
-     "look_for": "The auditorium's columns over the reflecting pool.",
-     "photo": "The auditorium across the pool.",
-     "sat": "Grounds from the street",
-     "sun": "Grounds from the street",
-     "badges": [
-      "outdoor",
-      "private property"
-     ],
-     "if_closed": "Stay on the public sidewalk if the gates are closed.",
-     "src": [
-      "ambassador-ao",
-      "ambassador-tclf",
-      "ambassador-w"
-     ]
-    },
-    {
-     "id": "tournament",
-     "name": "Tournament House and Wrigley Gardens",
+     "id": "hahamongna",
+     "name": "Hahamongna basin, West Rim Trail",
      "kind": "outdoor",
      "coord": [
-      -118.16,
-      34.1396
+      -118.1719,
+      34.1969
      ],
      "dwell": [
       5,
       10
      ],
-     "what": "William Wrigley Jr.'s mansion, now the Tournament of Roses headquarters. The gardens are a city park, open sunrise to sunset every day. The house is tour-only, on Thursdays in season.",
-     "look_for": "The rose garden and fountain on the Orange Grove side.",
-     "photo": "The pink mansion from the fountain.",
-     "sat": "Gardens sunrise-sunset",
-     "sun": "Gardens sunrise-sunset",
-     "badges": [
-      "outdoor",
-      "free"
-     ],
-     "if_closed": "If parade setup closes the gardens, see the house from Orange Grove Blvd.",
-     "src": [
-      "wrigley",
-      "th-tours"
-     ]
-    },
-    {
-     "id": "casita",
-     "name": "La Casita del Arroyo",
-     "kind": "oddity",
-     "coord": [
-      -118.166443,
-      34.142466
-     ],
-     "dwell": [
-      5,
-      8
-     ],
-     "what": "A 1933 Pasadena Garden Club cottage by Myron Hunt, built from Arroyo boulders and lumber from the 1932 Olympics bicycle track. The garden includes a butterfly sanctuary.",
-     "look_for": "The boulder walls.",
-     "photo": "Garden path toward the cottage.",
-     "sat": "Garden, often open",
-     "sun": "Garden, often open",
-     "badges": [
-      "outdoor",
-      "free"
-     ],
-     "if_closed": "See the building from Arroyo Blvd.",
-     "src": [
-      "casita"
-     ]
-    },
-    {
-     "id": "casting",
-     "name": "Lower Arroyo casting pond",
-     "kind": "oddity",
-     "coord": [
-      -118.166649,
-      34.14002
-     ],
-     "dwell": [
-      5,
-      8
-     ],
-     "what": "A lighted fly-casting pond run by the Pasadena Casting Club. Casters practice by dropping lines into floating rings. Restroom near the pond.",
-     "look_for": "Casters at the rings, if anyone's out.",
-     "photo": "Across the pond to the Colorado Street Bridge.",
+     "what": "The dry basin behind Devil's Gate Dam, about 1,300 acres of watershed between the mountains and JPL, named for the Hahamongna settlement that stood here. The disc golf course by the Oak Grove Dr entrance is billed as the world's first permanent one.",
+     "look_for": "JPL's buildings across the basin to the west.",
+     "photo": "South down the basin toward the dam.",
      "sat": "Dawn to dusk",
      "sun": "Dawn to dusk",
      "badges": [
       "outdoor",
-      "restrooms",
-      "water"
+      "trail"
      ],
-     "if_closed": "If the trail is muddy, walk Arroyo Blvd above it.",
+     "if_closed": "If the rim trail is closed, use the paved Oak Grove Dr path above it.",
      "src": [
-      "la-city",
-      "la-asf"
+      "haha-pbs",
+      "arroyo-guide"
      ]
     },
     {
-     "id": "archers",
-     "name": "Pasadena Roving Archers range",
+     "id": "rocket",
+     "name": "Where JPL began: the 1936 rocket test",
      "kind": "oddity",
      "coord": [
-      -118.1679,
-      34.137
+      -118.172,
+      34.1972
      ],
      "dwell": [
       3,
-      8
+      5
      ],
-     "what": "The club has shot here since 1935. Member Howard Hill was the archery coach and trick shooter for Errol Flynn's The Adventures of Robin Hood (1938), filmed partly in the Lower Arroyo. The range is on the National Register. Saturday-morning classes run on the range.",
-     "look_for": "Target butts and archers in the trees. Stay on the trail.",
-     "photo": "None while people are shooting.",
-     "sat": "Range active",
-     "sun": "Range active",
-     "badges": [
-      "outdoor",
-      "stay on trail"
-     ],
-     "if_closed": "Nothing to close; keep to the trail.",
-     "src": [
-      "pra",
-      "pra-nr"
-     ]
-    },
-    {
-     "id": "laloma",
-     "name": "Under La Loma Bridge",
-     "kind": "outdoor",
-     "coord": [
-      -118.1668,
-      34.1335
-     ],
-     "dwell": [
-      2,
-      4
-     ],
-     "what": "A 1914 concrete arch bridge, the Colorado Street Bridge's \"little sister\", renovated 2015-17. The trail runs beneath it.",
-     "look_for": "The open spandrels from below.",
-     "photo": "Up through the arches.",
+     "what": "On Halloween 1936, a group from Caltech's aeronautics lab fired their first rocket motor in this riverbed, about 400 yards southeast of JPL's founders' marker. The oxygen hose caught fire. Their project became the Jet Propulsion Laboratory in 1944. One of them, Jack Parsons, also led the California lodge of Aleister Crowley's occult order. The marker itself is inside JPL and not open to the public.",
+     "look_for": "The flat sandy wash below the rim: you're standing over it.",
+     "photo": "The wash with JPL behind.",
      "sat": "Trail",
      "sun": "Trail",
      "badges": [
@@ -829,87 +690,168 @@
      ],
      "if_closed": "Nothing to close.",
      "src": [
-      "laloma"
+      "rocket-hmdb",
+      "rocket-jpl",
+      "devilsgate-laist"
      ]
     },
     {
-     "id": "south",
-     "name": "South end of the Lower Arroyo",
-     "kind": "outdoor",
-     "coord": [
-      -118.1664,
-      34.1252
-     ],
-     "dwell": [
-      3,
-      5
-     ],
-     "what": "The bottom of the loop, below the hillside that was Adolphus Busch's gardens from about 1905 to 1920. The two trails meet at the footbridge here.",
-     "look_for": "The wooded slope on the east side: that was the Lower Gardens.",
-     "photo": "North up the channel.",
-     "sat": "Trail",
-     "sun": "Trail",
-     "badges": [
-      "outdoor"
-     ],
-     "if_closed": "Turn around and take the same trail back.",
-     "src": [
-      "busch-pbs",
-      "la-asf"
-     ]
-    },
-    {
-     "id": "bridge",
-     "name": "Colorado Street Bridge, from below",
+     "id": "devilsgate",
+     "name": "Devil's Gate Dam",
      "kind": "oddity",
      "coord": [
-      -118.164581,
-      34.144556
+      -118.176,
+      34.1855
      ],
      "dwell": [
       5,
-      8
+      10
      ],
-     "what": "Opened Dec 13, 1913: 1,467 feet long, 11 arches, nearly 150 feet high, with a 52-degree curve. You walk under it on Arroyo Blvd.",
-     "look_for": "The curve.",
-     "photo": "Straight up from Arroyo Blvd.",
-     "sat": "Open",
-     "sun": "Open",
+     "what": "A flood-control dam built here in 1920 after the 1914 floods, at a gap named for a rock that looks like a horned devil. The rock sits below the dam above a locked tunnel; the city says the 1998 reinforcement covered part of the formation. Stories of Parsons holding rituals at the gate are unconfirmed.",
+     "look_for": "Look down from the dam toward the gorge for the face.",
+     "photo": "The spillway gorge from the dam.",
+     "sat": "Open weekends",
+     "sun": "Open weekends",
      "badges": [
       "outdoor",
-      "always visible"
+      "trail"
      ],
-     "if_closed": "Nothing to close.",
+     "if_closed": "Some Devil's Gate trails close on weekdays for county work; weekends are open. If the dam crossing is closed, use Oak Grove Dr.",
      "src": [
-      "csb-pbs"
+      "arroyo-guide",
+      "devilsgate-laist",
+      "devilsgate-to",
+      "devilsgate-dpw"
      ]
     },
     {
-     "id": "vista",
-     "name": "Vista del Arroyo: hotel, army hospital, federal court",
-     "kind": "oddity",
+     "id": "arroyo-trail",
+     "name": "Central Arroyo trails",
+     "kind": "outdoor",
      "coord": [
-      -118.1638,
-      34.1452
+      -118.1731,
+      34.18
      ],
      "dwell": [
-      3,
+      0,
       5
      ],
-     "what": "A hotel since 1882, rebuilt in the 1920s with a six-story bell tower in 1931. The Army made it McCornack General Hospital from 1943 to 1949; since 1985 it's the Ninth Circuit's courthouse. Myron Hunt designed some of the bungalows along Arroyo Dr.",
-     "look_for": "The tiled dome on the tower.",
-     "photo": "The tower over the bridge.",
-     "sat": "Exterior",
-     "sun": "Exterior",
+     "what": "About two miles of dirt trail south from the dam through the natural stream reaches, one of the Arroyo Seco's few natural stream reaches.",
+     "look_for": "Water in the stream after rain.",
+     "photo": "Back north toward the dam and the mountains.",
+     "sat": "Dawn to dusk",
+     "sun": "Dawn to dusk",
      "badges": [
       "outdoor",
-      "always visible"
+      "trail"
      ],
-     "if_closed": "It's a street view.",
+     "if_closed": "If muddy, walk the paved bike path alongside.",
      "src": [
-      "vista-w",
-      "vista-gsa"
+      "arroyo-guide"
      ]
+    },
+    {
+     "id": "brookside",
+     "name": "Brookside Park",
+     "kind": "outdoor",
+     "coord": [
+      -118.169,
+      34.166
+     ],
+     "dwell": [
+      5,
+      10
+     ],
+     "what": "Jackie Robinson Stadium, the Rose Bowl Aquatics Center, and Kidspace Children's Museum in the old Fanny Morrison Horticultural Center.",
+     "look_for": "The baseball stadium named for Pasadena's own.",
+     "photo": "Across the golf course to the stadium.",
+     "sat": "6 am-10 pm",
+     "sun": "6 am-10 pm",
+     "badges": [
+      "outdoor"
+     ],
+     "if_closed": "Nothing to close.",
+     "src": [
+      "arroyo-guide"
+     ]
+    },
+    {
+     "id": "rosebowl",
+     "name": "The Rose Bowl",
+     "kind": "anchor",
+     "coord": [
+      -118.169,
+      34.1615
+     ],
+     "dwell": [
+      10,
+      15
+     ],
+     "what": "Built in 1922, a National Historic Landmark. The 3.3-mile Rose Bowl Loop around it is a road shared with walkers, who are asked to go counterclockwise.",
+     "look_for": "The stadium from the loop.",
+     "photo": "From the south lawn.",
+     "sat": "Exterior; closed on game and event days",
+     "sun": "Exterior; closed on game and event days",
+     "badges": [
+      "outdoor"
+     ],
+     "if_closed": "On event days the area fills with parking; stay on the loop.",
+     "src": [
+      "arroyo-guide"
+     ]
+    },
+    {
+     "id": "terrace",
+     "name": "Arroyo Terrace: seven Greene and Greene houses",
+     "kind": "oddity",
+     "coord": [
+      -118.1615,
+      34.154
+     ],
+     "dwell": [
+      10,
+      15
+     ],
+     "what": "The densest cluster of Greene and Greene work anywhere: of eleven houses built here from 1902 to 1912 on Arroyo Terrace, N Grand Ave and Orange Grove, the brothers designed seven. Myron Hunt's own house is here too. On the National Register since 2007.",
+     "look_for": "Shingles, clinker brick and Arroyo stone.",
+     "photo": "Down Arroyo Terrace.",
+     "sat": "Street",
+     "sun": "Street",
+     "badges": [
+      "outdoor",
+      "private homes"
+     ],
+     "if_closed": "They're private homes: sidewalk only.",
+     "src": [
+      "arroyo-terrace"
+     ]
+    },
+    {
+     "id": "gamble",
+     "name": "The Gamble House",
+     "kind": "popin",
+     "coord": [
+      -118.160751,
+      34.151678
+     ],
+     "dwell": [
+      5,
+      10
+     ],
+     "what": "A 1908 Greene and Greene Craftsman house. Inside by guided tour only (buy ahead); the grounds are open to wander.",
+     "look_for": "The front door's stained-glass tree.",
+     "photo": "The low roofline from the lawn.",
+     "sat": "Tours; bookstore 10-4",
+     "sun": "Tours; bookstore 10-4",
+     "badges": [
+      "ticket",
+      "advance tickets"
+     ],
+     "if_closed": "Grounds and exterior are open on touring days.",
+     "src": [
+      "gamble"
+     ],
+     "holiday": "Closed Mon and Wed, Christmas and New Year's Day."
     },
     {
      "id": "fenyes",
@@ -939,31 +881,60 @@
      "holiday": "Closed Dec 24-25 and major holidays."
     },
     {
-     "id": "gamble",
-     "name": "The Gamble House",
-     "kind": "popin",
+     "id": "vista",
+     "name": "Colorado Street Bridge and Vista del Arroyo",
+     "kind": "oddity",
      "coord": [
-      -118.160751,
-      34.151678
+      -118.1638,
+      34.1452
+     ],
+     "dwell": [
+      3,
+      5
+     ],
+     "what": "A short spur down Arroyo Dr for the bridge (1913: 1,467 feet long, 11 arches, a 52-degree curve) and the Vista del Arroyo, a hotel since 1882, the Army's McCornack General Hospital from 1943 to 1949, and the Ninth Circuit's courthouse since 1985.",
+     "look_for": "The tower's tiled dome above the bridge.",
+     "photo": "The tower over the bridge.",
+     "sat": "Exterior",
+     "sun": "Exterior",
+     "badges": [
+      "outdoor",
+      "always visible"
+     ],
+     "if_closed": "It's a street view.",
+     "src": [
+      "csb-pbs",
+      "vista-w",
+      "vista-gsa"
+     ]
+    },
+    {
+     "id": "ambassador",
+     "name": "Ambassador College, the Worldwide Church of God's old campus",
+     "kind": "oddity",
+     "coord": [
+      -118.156478,
+      34.14328
      ],
      "dwell": [
       5,
       10
      ],
-     "what": "A 1908 Greene and Greene Craftsman house. Inside by guided tour only (buy ahead); the grounds are open to wander.",
-     "look_for": "The front door's stained-glass tree.",
-     "photo": "The low roofline from the lawn.",
-     "sat": "Tours; bookstore 10-4",
-     "sun": "Tours; bookstore 10-4",
+     "what": "Herbert W. Armstrong moved his Worldwide Church of God here in 1947 and built a college to train ministers. Ambassador Auditorium, from the 1970s, hosted Pavarotti and Ella Fitzgerald; it now belongs to Harvest Rock Church. Most of the campus was torn down for apartments, but the auditorium, its reflecting pool and the Merritt mansion remain, with parts of Garrett Eckbo's landscape.",
+     "look_for": "The auditorium's columns over the reflecting pool.",
+     "photo": "The auditorium across the pool.",
+     "sat": "Grounds from the street",
+     "sun": "Grounds from the street",
      "badges": [
-      "ticket",
-      "advance tickets"
+      "outdoor",
+      "private property"
      ],
-     "if_closed": "Grounds and exterior are open on touring days.",
+     "if_closed": "Stay on the public sidewalk if the gates are closed.",
      "src": [
-      "gamble"
-     ],
-     "holiday": "Closed Mon and Wed, Christmas and New Year's Day."
+      "ambassador-ao",
+      "ambassador-tclf",
+      "ambassador-w"
+     ]
     },
     {
      "id": "oldpas",
@@ -1177,32 +1148,56 @@
      ]
     },
     {
-     "id": "caltech",
-     "name": "Caltech (extension)",
+     "id": "castle",
+     "name": "Castle Green",
      "kind": "oddity",
      "coord": [
-      -118.12666,
-      34.1388
+      -118.149429,
+      34.143946
      ],
      "dwell": [
-      25,
-      40
+      3,
+      5
      ],
-     "what": "Start with Bullock's Pasadena on Lake Ave, a 1947 Late Moderne department store built for shoppers who drove, still a Macy's. Then walk the campus, which follows Caltech's self-guided tour: Beckman Auditorium, the round \"wedding cake\"; the Gene Pool, whose tiles form a double helix; the Seismological Laboratory, where the earthquake magnitude scale was invented and Clair Patterson's lead measurements exposed leaded gasoline; the turtle pond in the Throop garden; and the 1.3-ton Franco-Prussian War Fleming Cannon on the Olive Walk.",
-     "look_for": "The helix in the Gene Pool tiles.",
-     "photo": "The cannon down the Olive Walk.",
-     "sat": "Campus",
-     "sun": "Campus",
+     "what": "A Moorish-style former hotel at 99 S Raymond Ave, now private residences, across from the station. It opens to visitors only for a holiday tour and a spring tour.",
+     "look_for": "The towers and the long verandas.",
+     "photo": "The towers from Raymond Ave, last thing before the platform.",
+     "sat": "Exterior",
+     "sun": "Exterior",
+     "badges": [
+      "outdoor",
+      "always visible"
+     ],
+     "if_closed": "It's a facade stop.",
+     "src": [
+      "castle"
+     ]
+    },
+    {
+     "id": "tournament",
+     "name": "Tournament House and Wrigley Gardens",
+     "kind": "outdoor",
+     "coord": [
+      -118.16,
+      34.1396
+     ],
+     "dwell": [
+      10,
+      15
+     ],
+     "what": "William Wrigley Jr.'s mansion, now the Tournament of Roses headquarters. The gardens are a city park, open sunrise to sunset every day. The house is tour-only, on Thursdays in season.",
+     "look_for": "The rose garden and fountain on the Orange Grove side.",
+     "photo": "The pink mansion from the fountain.",
+     "sat": "Gardens sunrise-sunset",
+     "sun": "Gardens sunrise-sunset",
      "badges": [
       "outdoor",
       "free"
      ],
-     "if_closed": "Nothing to close.",
+     "if_closed": "If parade setup closes the gardens, see the house from Orange Grove Blvd.",
      "src": [
-      "bullocks-w",
-      "macys-2026",
-      "caltech-tour",
-      "caltech-visit"
+      "wrigley",
+      "th-tours"
      ]
     }
    ],
@@ -1233,22 +1228,23 @@
    "water": [
     {
      "mile_hint": 0.0,
-     "text": "Use a restroom before you start; the next sure one is at the casting pond."
+     "text": "Use the restroom at Del Mar station area before the bus; there's nothing sure until Brookside Park."
     },
     {
-     "mile_hint": 2.0,
-     "text": "Restroom and fountains by the casting pond. Nothing else on the trail loop."
+     "mile_hint": 4.4,
+     "text": "Brookside Park: the most likely restrooms on the walk's first half."
     },
     {
-     "mile_hint": 6.8,
+     "mile_hint": 8.0,
      "text": "Restrooms at lunch, for customers."
     }
    ],
    "recheck": [
+    "The Rose Bowl event calendar for your date.",
     "All India Cafe's hours for your day.",
+    "Metro 662 times from Raymond / Del Mar (the Transit app or metro.net).",
     "Rose Parade bleacher closures on Orange Grove and Colorado if you go between Christmas and early January.",
-    "The Lower Arroyo after heavy rain: the trail gets muddy and the channel crossings can flood.",
-    "Gamble House tour tickets if you want to go inside."
+    "The Arroyo trails after heavy rain."
    ]
   }
  ],
@@ -1893,6 +1889,66 @@
    "title": "Pasadena Civic Auditorium",
    "url": "https://losangelestheatres.blogspot.com/2017/03/pasadena-civic.html",
    "publisher": "Los Angeles Theatres",
+   "checked": "2026-12-21"
+  },
+  "metro-662": {
+   "title": "Line 662 Saturday schedule (GTFS, Dec 2026 service change)",
+   "url": "https://gitlab.com/LACMTA/gtfs_bus",
+   "publisher": "LA Metro",
+   "checked": "2026-12-21"
+  },
+  "haha-pbs": {
+   "title": "Upper Arroyo / Hahamongna Watershed Park",
+   "url": "https://www.pbssocal.org/departures-field-guides/upper-arroyohahamongna-watershed-park",
+   "publisher": "PBS SoCal",
+   "checked": "2026-12-21"
+  },
+  "arroyo-guide": {
+   "title": "Arroyo Seco trail guide",
+   "url": "https://www.cityofpasadena.net/wp-content/uploads/sites/29/Aroyo-Seco-Trail-Guide-Infosheet.pdf",
+   "publisher": "City of Pasadena",
+   "checked": "2026-12-21"
+  },
+  "rocket-hmdb": {
+   "title": "Jet Propulsion Laboratory marker",
+   "url": "https://www.hmdb.org/m.asp?m=118834",
+   "publisher": "Historical Marker Database",
+   "checked": "2026-12-21"
+  },
+  "rocket-jpl": {
+   "title": "Slice of history: the first rocket motor firing",
+   "url": "https://www.jpl.nasa.gov/images/slice-of-history-the-first-rocket-motor-firing",
+   "publisher": "NASA JPL",
+   "checked": "2026-12-21"
+  },
+  "devilsgate-laist": {
+   "title": "Devil's Gate Dam and the rocket scientists",
+   "url": "https://laist.com/news/la-history/devils-gate-dam-rocket-science-history-blood-sweat-rockets-podcast",
+   "publisher": "LAist",
+   "checked": "2026-12-21"
+  },
+  "devilsgate-to": {
+   "title": "Devil's Gate",
+   "url": "https://timeout.com/los-angeles/things-to-do/devils-gate",
+   "publisher": "Time Out Los Angeles",
+   "checked": "2026-12-21"
+  },
+  "devilsgate-dpw": {
+   "title": "Devil's Gate trail closures (weekday)",
+   "url": "https://ladpw.org/swe/DevilsGate/docs/SedimentRemovalTrailClosures.pdf",
+   "publisher": "LA County Public Works",
+   "checked": "2026-12-21"
+  },
+  "eaton-closures": {
+   "title": "Eaton Fire and Palisades Fire closures",
+   "url": "https://trails.lacounty.gov/Alert/4270/eaton-fire-and-palisades-fire-closures",
+   "publisher": "LA County Trails",
+   "checked": "2026-12-21"
+  },
+  "arroyo-terrace": {
+   "title": "Park Place-Arroyo Terrace Historic District",
+   "url": "https://en.wikipedia.org/wiki/Park_Place%E2%80%93Arroyo_Terrace_Historic_District",
+   "publisher": "Wikipedia",
    "checked": "2026-12-21"
   }
  }
