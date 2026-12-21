@@ -1,0 +1,2537 @@
+{
+ "generated": "2026-12-21",
+ "routes": [
+  {
+   "id": "san-pedro",
+   "name": "San Pedro: forts, a bell and a falling coast",
+   "headline": "A 1941 ferry terminal, a 1931 movie palace, a buried gun battery, a 17-ton bell with no clapper, a lighthouse that lost its lens to a real estate office, and a neighborhood that slid toward the sea.",
+   "pick_if": "you want ocean the whole back half, military oddities, and a Saturday with a model railroad in it.",
+   "best_day": "sat",
+   "day_note": {
+    "sat": "Best day. The model railroad club opens its layout 12 to 4, and every other stop is open too.",
+    "sun": "Same walk minus the model railroad (Saturdays only). Every other stop keeps its Saturday hours."
+   },
+   "start": {
+    "name": "Los Angeles Maritime Museum, Harbor Blvd at 6th St",
+    "coord": [
+     -118.279708,
+     33.738839
+    ],
+    "transit": "Metro J Line (950) to the Downtown San Pedro stop, then a short walk to 6th St and Harbor Blvd. Recheck weekend service before you go.",
+    "parking": "Street and lot parking around 6th St and Harbor Blvd. Read the posted signs; limits vary block to block.",
+    "src": [
+     "metro-j"
+    ]
+   },
+   "start_window": [
+    "09:30",
+    "10:00"
+   ],
+   "cutoffs": [
+    "Reach the Chori-Man by about 1:30. It closes at 2.",
+    "Be at the lighthouse by 3:00 for the last 3 pm tour.",
+    "Leave Point Fermin by 3:15 in December to finish the last 3 miles in daylight."
+   ],
+   "bailout": "Anywhere along Gaffey St or Pacific Ave, Metro 246 runs back toward downtown San Pedro (Pacific Ave at 7th St). Check the June 7, 2026 timetable for weekend frequency.",
+   "original_ideas": [
+    {
+     "title": "Original idea: walk the cliff road from White Point to Point Fermin",
+     "text": "In November 2011 the White Point landslide took about 400 feet of Paseo del Mar. That stretch is still closed and fenced, so the route drops inland on Alma St and 37th St and rejoins Paseo del Mar at Weymouth Ave, where the road now ends in a turnaround.",
+     "src": [
+      "pdm-boe",
+      "pdm-boe2"
+     ]
+    },
+    {
+     "title": "Original idea: walk into Sunken City",
+     "text": "Sunken City is closed behind a fence. On Dec 21, 2026 the city approved a fence plan that would open a strip between two fences, through a gate at the end of Paseo del Mar, likely dawn to dusk. Appeals run to Jan 20, 2027 and nothing is built yet. This route stays on the public sidewalk outside the fence.",
+     "src": [
+      "sc-boe",
+      "sc-laist"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "main",
+     "label": "Main loop",
+     "note": "The full loop back to the harbor.",
+     "miles": 9.38,
+     "gain_ft": 470,
+     "geometry": "routes/san-pedro.geojson#main",
+     "stops": [
+      {
+       "id": "maritime-museum",
+       "mile": 0.0,
+       "arrive": [
+        "9:30",
+        "10:00"
+       ]
+      },
+      {
+       "id": "warner-grand",
+       "mile": 0.45,
+       "arrive": [
+        "9:39",
+        "10:10"
+       ]
+      },
+      {
+       "id": "chori-man",
+       "mile": 2.2,
+       "arrive": [
+        "10:16",
+        "10:57"
+       ]
+      },
+      {
+       "id": "slide-end",
+       "mile": 3.97,
+       "arrive": [
+        "11:11",
+        "12:15"
+       ]
+      },
+      {
+       "id": "corner-store",
+       "mile": 4.12,
+       "arrive": [
+        "11:17",
+        "12:26"
+       ]
+      },
+      {
+       "id": "fort-mac",
+       "mile": 4.78,
+       "arrive": [
+        "12:00",
+        "12:52"
+       ]
+      },
+      {
+       "id": "model-rr",
+       "mile": 5.11,
+       "arrive": [
+        "12:31",
+        "1:40"
+       ]
+      },
+      {
+       "id": "bell",
+       "mile": 5.54,
+       "arrive": [
+        "12:55",
+        "2:15"
+       ]
+      },
+      {
+       "id": "lighthouse",
+       "mile": 6.05,
+       "arrive": [
+        "1:15",
+        "2:43"
+       ]
+      },
+      {
+       "id": "walkers",
+       "mile": 6.15,
+       "arrive": [
+        "1:37",
+        "3:30"
+       ]
+      },
+      {
+       "id": "sunken-city",
+       "mile": 6.25,
+       "arrive": [
+        "1:39",
+        "3:43"
+       ]
+      },
+      {
+       "id": "aquarium",
+       "mile": 6.73,
+       "arrive": [
+        "1:54",
+        "4:04"
+       ]
+      },
+      {
+       "id": "park22",
+       "mile": 8.28,
+       "arrive": [
+        "2:45",
+        "5:21"
+       ]
+      }
+     ],
+     "transit": null
+    },
+    {
+     "id": "cut",
+     "label": "Cut: end at Point Fermin",
+     "note": "Walk the first 6 miles, then ride Metro 246 from Paseo del Mar at Gaffey St back to Pacific Ave at 7th St, about half a mile from the start.",
+     "miles": 6.05,
+     "gain_ft": 390,
+     "geometry": "routes/san-pedro.geojson#cut",
+     "stops": [
+      {
+       "id": "maritime-museum",
+       "mile": 0.0,
+       "arrive": [
+        "9:30",
+        "10:00"
+       ]
+      },
+      {
+       "id": "warner-grand",
+       "mile": 0.45,
+       "arrive": [
+        "9:39",
+        "10:10"
+       ]
+      },
+      {
+       "id": "chori-man",
+       "mile": 2.2,
+       "arrive": [
+        "10:16",
+        "10:57"
+       ]
+      },
+      {
+       "id": "slide-end",
+       "mile": 3.97,
+       "arrive": [
+        "11:11",
+        "12:15"
+       ]
+      },
+      {
+       "id": "corner-store",
+       "mile": 4.12,
+       "arrive": [
+        "11:17",
+        "12:26"
+       ]
+      },
+      {
+       "id": "fort-mac",
+       "mile": 4.78,
+       "arrive": [
+        "12:00",
+        "12:52"
+       ]
+      },
+      {
+       "id": "model-rr",
+       "mile": 5.11,
+       "arrive": [
+        "12:31",
+        "1:40"
+       ]
+      },
+      {
+       "id": "bell",
+       "mile": 5.54,
+       "arrive": [
+        "12:55",
+        "2:15"
+       ]
+      },
+      {
+       "id": "lighthouse",
+       "mile": 6.05,
+       "arrive": [
+        "1:15",
+        "2:43"
+       ]
+      }
+     ],
+     "transit": "metro-246"
+    },
+    {
+     "id": "ext",
+     "label": "Extension: White Point",
+     "note": "Adds an out-and-back to the White Point Nature Education Center, a 1950s Nike missile building in a coastal preserve. Preserve trails are dawn to dusk; the center opens Sat and Sun.",
+     "miles": 12.51,
+     "gain_ft": 870,
+     "geometry": "routes/san-pedro.geojson#ext",
+     "stops": [
+      {
+       "id": "maritime-museum",
+       "mile": 0.0,
+       "arrive": [
+        "9:30",
+        "10:00"
+       ]
+      },
+      {
+       "id": "warner-grand",
+       "mile": 0.45,
+       "arrive": [
+        "9:39",
+        "10:10"
+       ]
+      },
+      {
+       "id": "chori-man",
+       "mile": 2.18,
+       "arrive": [
+        "10:15",
+        "10:57"
+       ]
+      },
+      {
+       "id": "white-point",
+       "mile": 4.14,
+       "arrive": [
+        "11:14",
+        "12:19"
+       ]
+      },
+      {
+       "id": "slide-end",
+       "mile": 7.1,
+       "arrive": [
+        "12:34",
+        "2:00"
+       ]
+      },
+      {
+       "id": "corner-store",
+       "mile": 7.26,
+       "arrive": [
+        "12:40",
+        "2:12"
+       ]
+      },
+      {
+       "id": "fort-mac",
+       "mile": 7.91,
+       "arrive": [
+        "12:53",
+        "2:37"
+       ]
+      },
+      {
+       "id": "model-rr",
+       "mile": 8.24,
+       "arrive": [
+        "1:24",
+        "3:25"
+       ]
+      },
+      {
+       "id": "bell",
+       "mile": 8.68,
+       "arrive": [
+        "1:48",
+        "4:01"
+       ]
+      },
+      {
+       "id": "lighthouse",
+       "mile": 9.18,
+       "arrive": [
+        "2:08",
+        "4:28"
+       ]
+      },
+      {
+       "id": "walkers",
+       "mile": 9.28,
+       "arrive": [
+        "2:30",
+        "5:15"
+       ]
+      },
+      {
+       "id": "sunken-city",
+       "mile": 9.38,
+       "arrive": [
+        "2:32",
+        "5:28"
+       ]
+      },
+      {
+       "id": "aquarium",
+       "mile": 9.87,
+       "arrive": [
+        "2:47",
+        "5:49"
+       ]
+      },
+      {
+       "id": "park22",
+       "mile": 11.41,
+       "arrive": [
+        "3:38",
+        "7:06"
+       ]
+      }
+     ],
+     "transit": null
+    }
+   ],
+   "legs": [
+    {
+     "from": "maritime-museum",
+     "to": "warner-grand",
+     "from_mile": 0.0,
+     "to_mile": 0.45,
+     "directions": "North on Harbor Blvd a block, then west up 6th St through downtown San Pedro."
+    },
+    {
+     "from": "warner-grand",
+     "to": "chori-man",
+     "from_mile": 0.45,
+     "to_mile": 2.2,
+     "directions": "South on Grand Ave, then a stair-step of 16th, Cabrillo, 18th, Meyler and 21st Streets through bungalow blocks to Alma St."
+    },
+    {
+     "from": "chori-man",
+     "to": "slide-end",
+     "from_mile": 2.2,
+     "to_mile": 3.97,
+     "directions": "South on Alma St all the way to 37th St, then west on 37th to Weymouth Ave and down to the end of the road."
+    },
+    {
+     "from": "slide-end",
+     "to": "corner-store",
+     "from_mile": 3.97,
+     "to_mile": 4.12,
+     "directions": "East on Paseo del Mar along the bluff, then inland on Barbara St, 37th St, Emily St and 36th St to the Corner Store."
+    },
+    {
+     "from": "corner-store",
+     "to": "fort-mac",
+     "from_mile": 4.12,
+     "to_mile": 4.78,
+     "directions": "Leavenworth Dr south into Angels Gate Park, then the road up to Battery Osgood-Farley."
+    },
+    {
+     "from": "fort-mac",
+     "to": "model-rr",
+     "from_mile": 4.78,
+     "to_mile": 5.11,
+     "directions": "Climb the park roads (NCO, ORC, Leary-Merriam) past the old barracks to Building 824."
+    },
+    {
+     "from": "model-rr",
+     "to": "bell",
+     "from_mile": 5.11,
+     "to_mile": 5.54,
+     "directions": "Downhill on the park paths to the bell pavilion."
+    },
+    {
+     "from": "bell",
+     "to": "lighthouse",
+     "from_mile": 5.54,
+     "to_mile": 6.05,
+     "directions": "Down to Gaffey St and south into Point Fermin Park."
+    },
+    {
+     "from": "lighthouse",
+     "to": "walkers",
+     "from_mile": 6.05,
+     "to_mile": 6.15,
+     "directions": "Through the park to Paseo del Mar."
+    },
+    {
+     "from": "walkers",
+     "to": "sunken-city",
+     "from_mile": 6.15,
+     "to_mile": 6.25,
+     "directions": "East along the fence line."
+    },
+    {
+     "from": "sunken-city",
+     "to": "aquarium",
+     "from_mile": 6.25,
+     "to_mile": 6.73,
+     "directions": "Bluff Pl to Stephen M. White Dr and down to the aquarium."
+    },
+    {
+     "from": "aquarium",
+     "to": "park22",
+     "from_mile": 6.73,
+     "to_mile": 8.28,
+     "directions": "North on Pacific Ave for about a mile, then east on 22nd St into 22nd St Park."
+    },
+    {
+     "from": "park22",
+     "to": "finish",
+     "from_mile": 8.28,
+     "to_mile": 9.38,
+     "directions": "Through the park, then Miner St, Gulch Rd and Beacon St back to 6th St and the harbor."
+    }
+   ],
+   "stops": [
+    {
+     "id": "maritime-museum",
+     "name": "Los Angeles Maritime Museum",
+     "kind": "popin",
+     "coord": [
+      -118.278854,
+      33.738722
+     ],
+     "dwell": [
+      0,
+      0
+     ],
+     "what": "A 1941 WPA Streamline Moderne ferry terminal. The municipal ferry stopped in 1963 when the Vincent Thomas Bridge opened, and the museum moved in in 1979. Inside: the SS Poseidon film model and a working ham radio station.",
+     "look_for": "The tug Angels Gate and the fireboat Ralph J. Scott moored nearby.",
+     "photo": "From the Harbor Blvd sidewalk, the tower against the bridge.",
+     "sat": "12-5 (last entry 4:30)",
+     "sun": "12-5 (last entry 4:30)",
+     "holiday": "Closed Dec 24-25. Closes 3 pm Dec 31.",
+     "badges": [
+      "ticket $5",
+      "indoor"
+     ],
+     "if_closed": "The building and the boats along the waterfront are the point from outside. Save the inside for the finish if you're back before 4:30.",
+     "src": [
+      "lamm",
+      "lamm-w"
+     ]
+    },
+    {
+     "id": "warner-grand",
+     "name": "Warner Grand Theatre",
+     "kind": "oddity",
+     "coord": [
+      -118.287384,
+      33.738886
+     ],
+     "dwell": [
+      2,
+      5
+     ],
+     "what": "Opened Jan 20, 1931. B. Marcus Priteca designed it with Anthony Heinsbergen on the interiors. Art Deco and city-owned since 1996.",
+     "look_for": "The vertical blade sign and the facade's zigzag detailing.",
+     "photo": "Across 6th St, wide enough to get the whole sign.",
+     "sat": "Exterior any time",
+     "sun": "Exterior any time",
+     "badges": [
+      "outdoor",
+      "free"
+     ],
+     "if_closed": "It's a facade stop. Nothing to miss.",
+     "src": [
+      "wg-w"
+     ]
+    },
+    {
+     "id": "chori-man",
+     "name": "The Chori-Man",
+     "kind": "food",
+     "coord": [
+      -118.299187,
+      33.723104
+     ],
+     "dwell": [
+      20,
+      35
+     ],
+     "what": "A chorizo maker's shop. The menu lists a Vegan Soyrizo Burrito ($13.99): red soyrizo, beans, Mexican rice, pickled onions and avocado cream. Colossus bakery is next door.",
+     "look_for": "The cases of house chorizo in their colors.",
+     "photo": "The storefront from across Alma St.",
+     "sat": "8-2",
+     "sun": "8-2",
+     "holiday": "The ordering page showed 'Opens Dec 26' on Dec 21. Expect a holiday closure.",
+     "badges": [
+      "vegan main",
+      "food"
+     ],
+     "vegan": "Vegan Soyrizo Burrito",
+     "if_closed": "Eat at the end instead: Ko Ryu Ramen's Vegetable Ramen on 6th St (finish). Carry snacks for the middle.",
+     "src": [
+      "chori",
+      "chori-dla"
+     ]
+    },
+    {
+     "id": "slide-end",
+     "name": "The end of Paseo del Mar",
+     "kind": "oddity",
+     "coord": [
+      -118.3043,
+      33.7125
+     ],
+     "dwell": [
+      3,
+      8
+     ],
+     "what": "Where a coast road stops because the coast moved. The 2011 slide took about 400 feet of street; the city built a turnaround and fenced the far end.",
+     "look_for": "The fence, the turnaround, and where the old roadway would have gone.",
+     "photo": "West along the fence with the ocean on your left.",
+     "sat": "Public street, any time",
+     "sun": "Public street, any time",
+     "badges": [
+      "outdoor",
+      "always visible"
+     ],
+     "if_closed": "If the sidewalk is blocked, stay on 37th St and pick up Paseo del Mar again at Barbara St.",
+     "src": [
+      "pdm-boe",
+      "pdm-boe2"
+     ]
+    },
+    {
+     "id": "corner-store",
+     "name": "The Corner Store",
+     "kind": "food",
+     "coord": [
+      -118.304329,
+      33.713804
+     ],
+     "dwell": [
+      0,
+      10
+     ],
+     "what": "Neighborhood store and deli at 37th and Barbara. HappyCow lists vegan sandwiches; we couldn't confirm current hours.",
+     "look_for": "",
+     "photo": "The corner from across 37th St.",
+     "sat": "Unverified (call 310-832-2424)",
+     "sun": "Unverified (call 310-832-2424)",
+     "badges": [
+      "food",
+      "hours unverified"
+     ],
+     "if_closed": "Walk on. Point Fermin Park is 2 miles ahead.",
+     "src": []
+    },
+    {
+     "id": "fort-mac",
+     "name": "Fort MacArthur Museum, Battery Osgood-Farley",
+     "kind": "popin",
+     "coord": [
+      -118.296043,
+      33.712099
+     ],
+     "dwell": [
+      25,
+      40
+     ],
+     "not_before": "12:00",
+     "what": "Coastal guns went in here starting in 1917 and came out by 1974. The battery is called the best-preserved US coastal gun emplacement, and the museum opened in 1985. On Feb 24, 1942 an air-raid scare had batteries firing about 1,500 rounds at nothing.",
+     "look_for": "The open gun pits and the tunnels between them.",
+     "photo": "Down into a gun pit with the harbor beyond.",
+     "sat": "12-5 (older source)",
+     "sun": "12-5 (older source)",
+     "badges": [
+      "free",
+      "indoor",
+      "hours to recheck"
+     ],
+     "if_closed": "Walk the battery's outside walls along the park road; the concrete is the main event.",
+     "src": [
+      "fm-laist",
+      "fm-rap",
+      "fm-dla",
+      "fm-w",
+      "fm-ao"
+     ]
+    },
+    {
+     "id": "model-rr",
+     "name": "Belmont Shore Model Railroad Club",
+     "kind": "popin",
+     "coord": [
+      -118.293678,
+      33.713804
+     ],
+     "dwell": [
+      15,
+      25
+     ],
+     "not_before": "12:00",
+     "what": "An N-scale layout in Building 824, an old Fort MacArthur building up the hill from the bell, beside the WWII-era pool.",
+     "look_for": "Trains running through miniature harbor scenes.",
+     "photo": "Low along the layout's edge.",
+     "sat": "12-4",
+     "sun": "Closed",
+     "badges": [
+      "free",
+      "indoor",
+      "Saturday only"
+     ],
+     "if_closed": "On Sunday skip it; the bell is a few minutes downhill.",
+     "src": [
+      "bsmrr",
+      "bsmrr-spt"
+     ]
+    },
+    {
+     "id": "bell",
+     "name": "Korean Bell of Friendship",
+     "kind": "anchor",
+     "coord": [
+      -118.293785,
+      33.709702
+     ],
+     "dwell": [
+      10,
+      15
+     ],
+     "what": "Dedicated Oct 3, 1976 for the Bicentennial. Over 17 tons, modeled on the Emille Bell, and there is no clapper: it's struck from outside with a wooden log. It rings on the first Saturday of each month at 11:30 am and on a few holidays.",
+     "look_for": "The relief figures on the bell and the 12 zodiac columns around the pavilion.",
+     "photo": "From downhill, pavilion roof against the sea.",
+     "sat": "Park 6:30 am-10 pm",
+     "sun": "Park 6:30 am-10 pm",
+     "badges": [
+      "anchor",
+      "outdoor",
+      "always visible",
+      "free"
+     ],
+     "if_closed": "The bell sits in an open pavilion. Fenced off for repairs? You can still see it from the lawn.",
+     "src": [
+      "bell-w"
+     ]
+    },
+    {
+     "id": "lighthouse",
+     "name": "Point Fermin Lighthouse",
+     "kind": "popin",
+     "coord": [
+      -118.292885,
+      33.706339
+     ],
+     "dwell": [
+      20,
+      45
+     ],
+     "not_before": "13:00",
+     "what": "Built 1874 from a Paul J. Pelz design, in redwood. It went dark after Pearl Harbor; the lens was removed in 1942 and turned up in 2006 in a Malibu real estate office. Guided tours only.",
+     "look_for": "The replica lantern on top (1974).",
+     "photo": "From the lawn to the south, porch and tower together.",
+     "sat": "Tours 1, 2, 3 pm",
+     "sun": "Tours 1, 2, 3 pm",
+     "holiday": "May close on holidays.",
+     "badges": [
+      "free",
+      "indoor",
+      "guided tour"
+     ],
+     "if_closed": "The park, the cliff edge and the building's outside are all open; tour groups are small and first come.",
+     "src": [
+      "pflh",
+      "pflh-w"
+     ]
+    },
+    {
+     "id": "walkers",
+     "name": "Walker's Cafe",
+     "kind": "food",
+     "coord": [
+      -118.292152,
+      33.706282
+     ],
+     "dwell": [
+      0,
+      10
+     ],
+     "what": "Long-running roadside cafe on Paseo del Mar facing the park.",
+     "look_for": "Its spot right across from the park.",
+     "photo": "From the park side of Paseo del Mar.",
+     "sat": "Unverified",
+     "sun": "Unverified",
+     "badges": [
+      "food",
+      "hours unverified"
+     ],
+     "if_closed": "Cabrillo Marine Aquarium is a half mile on.",
+     "src": []
+    },
+    {
+     "id": "sunken-city",
+     "name": "Sunken City fence",
+     "kind": "oddity",
+     "coord": [
+      -118.289925,
+      33.705816
+     ],
+     "dwell": [
+      5,
+      10
+     ],
+     "what": "In 1929 a bungalow tract here began to slide. By 1941 the ground had moved more than 30 feet. It is closed; you see it through and over the fence.",
+     "look_for": "Broken street slabs and graffiti on tilted concrete.",
+     "photo": "Along the fence line toward the ocean.",
+     "sat": "Closed; view from sidewalk",
+     "sun": "Closed; view from sidewalk",
+     "badges": [
+      "outdoor",
+      "always visible",
+      "closed area"
+     ],
+     "if_closed": "This stop is the view from outside. Don't go over the fence.",
+     "src": [
+      "sc-w",
+      "sc-laist",
+      "sc-boe"
+     ]
+    },
+    {
+     "id": "aquarium",
+     "name": "Cabrillo Marine Aquarium",
+     "kind": "popin",
+     "coord": [
+      -118.285316,
+      33.710955
+     ],
+     "dwell": [
+      20,
+      40
+     ],
+     "what": "City-run aquarium of Southern California sea life. Free with a suggested donation.",
+     "look_for": "The tide pool tanks.",
+     "photo": "The courtyard with the breakwater behind.",
+     "sat": "10-5",
+     "sun": "10-5",
+     "holiday": "Closed Dec 24, Dec 25, Jul 4, Thanksgiving.",
+     "badges": [
+      "free",
+      "indoor",
+      "restrooms"
+     ],
+     "if_closed": "Walk out onto Cabrillo Beach before heading north on Pacific Ave.",
+     "src": [
+      "cma"
+     ]
+    },
+    {
+     "id": "park22",
+     "name": "22nd Street Park",
+     "kind": "outdoor",
+     "coord": [
+      -118.28123,
+      33.725369
+     ],
+     "dwell": [
+      0,
+      5
+     ],
+     "what": "A long park strip above the harbor on the way home.",
+     "look_for": "The cranes of the port to the east.",
+     "photo": "East across the harbor.",
+     "sat": "Park hours",
+     "sun": "Park hours",
+     "badges": [
+      "outdoor"
+     ],
+     "if_closed": "Stay on 22nd St to Gaffey, then Pacific Ave north to 6th St.",
+     "src": []
+    },
+    {
+     "id": "white-point",
+     "name": "White Point Nature Education Center",
+     "kind": "popin",
+     "coord": [
+      -118.315094,
+      33.716597
+     ],
+     "dwell": [
+      20,
+      30
+     ],
+     "what": "A coastal preserve with layered history: Tongva land, Japanese farmers and abalone divers, WWII gun batteries, then a 1950s Nike missile site. The education center was the missile assembly building.",
+     "look_for": "The concrete gun platforms on the trail.",
+     "photo": "From the bluff trail looking back at the center.",
+     "sat": "Center 10-3:30 or 4",
+     "sun": "Center 10-3:30 or 4",
+     "badges": [
+      "free",
+      "indoor",
+      "extension only"
+     ],
+     "if_closed": "Preserve trails are open dawn to dusk even when the center is closed.",
+     "src": [
+      "wp-pvplc",
+      "wp-rap"
+     ]
+    }
+   ],
+   "food": [
+    {
+     "name": "The Chori-Man",
+     "where": "2309 S Alma St, mile ~2.2",
+     "main": "Vegan Soyrizo Burrito ($13.99)",
+     "hours": "Sat-Sun 8-2",
+     "src": [
+      "chori"
+     ],
+     "note": "Holiday closure likely through Dec 25."
+    },
+    {
+     "name": "Ko Ryu Ramen",
+     "where": "362 W 6th St, at the finish",
+     "main": "Vegetable Ramen (listed vegan, kale noodles)",
+     "hours": "11:30-7:40 (per menu page)",
+     "src": [
+      "koryu"
+     ],
+     "note": "Fallback."
+    },
+    {
+     "name": "Colossus",
+     "where": "2311 S Alma St, next to Chori-Man",
+     "main": "Bakery; ask which breads are vegan",
+     "hours": "Not checked",
+     "src": [],
+     "note": "Snack."
+    }
+   ],
+   "water": [
+    {
+     "mile_hint": 0.0,
+     "text": "Downtown San Pedro cafes at the start and finish."
+    },
+    {
+     "mile_hint": 2.2,
+     "text": "Chori-Man and Colossus (customers)."
+    },
+    {
+     "mile_hint": 6.77,
+     "text": "Cabrillo Marine Aquarium restrooms when open (10-5)."
+    },
+    {
+     "mile_hint": 6.05,
+     "text": "Point Fermin Park likely has restrooms; not confirmed for this guide."
+    }
+   ],
+   "recheck": [
+    "Fort MacArthur Museum hours (newest source we found is from 2010). Phone 310-548-2631.",
+    "The Chori-Man reopening date after the holidays.",
+    "Lighthouse tour times and holiday closures.",
+    "Metro 246 weekend timetable if you plan the cut or bailout.",
+    "Sunken City: whether the new viewing strip has opened (it would change the last mile of the cliff)."
+   ]
+  },
+  {
+   "id": "culver-city",
+   "name": "Culver City: towers, stairs, Cold War and a cabinet of wonder",
+   "headline": "A concrete creek, Eric Owen Moss's bent warehouses, 282 uneven steps up an old oil field, a museum of the Eastern Bloc in a 1949 armory, and the Museum of Jurassic Technology to finish.",
+   "pick_if": "you want three museums in one walk, a real climb with a view, and the strongest Sunday of the three.",
+   "best_day": "sun",
+   "day_note": {
+    "sat": "Works the same. All three museums and the overlook are open Saturday too. Sat lunch at Mensho is 12-2 like Sunday.",
+    "sun": "Best day. Every museum on the line is open, the Hayden Tract office streets are empty for photos, and it leaves Saturday for the San Pedro railroad."
+   },
+   "start": {
+    "name": "Town Plaza, Culver Blvd by the Culver Hotel",
+    "coord": [
+     -118.394075,
+     34.023693
+    ],
+    "transit": "Metro E Line to Culver City station, about 0.4 mi north on Washington Blvd and Venice Blvd.",
+    "parking": "City garages on Cardiff Ave, Watseka Ave and Ince Blvd. First hour free, then $1 per 30 minutes, $12 daily max.",
+    "src": [
+     "metro-e",
+     "cc-park"
+    ]
+   },
+   "start_window": [
+    "08:45",
+    "09:15"
+   ],
+   "cutoffs": [
+    "Reach Mensho by 1:45 for lunch (lunch service ends at 2). Later than that, eat at AFURI.",
+    "Be at the MJT by 4:30 to get real time inside before 6.",
+    "Don't start the stairs after about 3:30 in December; the overlook closes at sunset."
+   ],
+   "bailout": "After the stairs, walk Jefferson Blvd to Duquesne Ave and straight back north to downtown (about 5.4 mi total). Or ride the E Line from Culver City station.",
+   "original_ideas": [],
+   "variants": [
+    {
+     "id": "main",
+     "label": "Main loop",
+     "note": "Creek, Hayden Tract, stairs, creek again, Wende, downtown, MJT.",
+     "miles": 8.2,
+     "gain_ft": 490,
+     "geometry": "routes/culver-city.geojson#main",
+     "stops": [
+      {
+       "id": "start",
+       "mile": 0.0,
+       "arrive": [
+        "8:45",
+        "9:15"
+       ]
+      },
+      {
+       "id": "creek-ne",
+       "mile": 0.74,
+       "arrive": [
+        "8:59",
+        "9:32"
+       ]
+      },
+      {
+       "id": "hayden",
+       "mile": 2.04,
+       "arrive": [
+        "9:25",
+        "10:06"
+       ]
+      },
+      {
+       "id": "stairs",
+       "mile": 2.96,
+       "arrive": [
+        "9:54",
+        "10:49"
+       ]
+      },
+      {
+       "id": "overlook",
+       "mile": 3.26,
+       "arrive": [
+        "10:10",
+        "11:16"
+       ]
+      },
+      {
+       "id": "creek-sw",
+       "mile": 4.97,
+       "arrive": [
+        "10:59",
+        "12:22"
+       ]
+      },
+      {
+       "id": "wende",
+       "mile": 6.78,
+       "arrive": [
+        "11:35",
+        "1:05"
+       ]
+      },
+      {
+       "id": "mensho",
+       "mile": 7.79,
+       "arrive": [
+        "12:30",
+        "2:29"
+       ]
+      },
+      {
+       "id": "mjt",
+       "mile": 8.02,
+       "arrive": [
+        "1:10",
+        "3:25"
+       ]
+      }
+     ],
+     "transit": null
+    },
+    {
+     "id": "cut",
+     "label": "Cut: skip the Wende",
+     "note": "After the stairs, walk the creek southwest to Sepulveda Blvd, turn back on the same path, and finish at the MJT.",
+     "miles": 6.82,
+     "gain_ft": 490,
+     "geometry": "routes/culver-city.geojson#cut",
+     "stops": [
+      {
+       "id": "start",
+       "mile": 0.0,
+       "arrive": [
+        "8:45",
+        "9:15"
+       ]
+      },
+      {
+       "id": "creek-ne",
+       "mile": 0.74,
+       "arrive": [
+        "8:59",
+        "9:32"
+       ]
+      },
+      {
+       "id": "hayden",
+       "mile": 2.04,
+       "arrive": [
+        "9:25",
+        "10:06"
+       ]
+      },
+      {
+       "id": "stairs",
+       "mile": 2.96,
+       "arrive": [
+        "9:54",
+        "10:49"
+       ]
+      },
+      {
+       "id": "overlook",
+       "mile": 3.26,
+       "arrive": [
+        "10:10",
+        "11:16"
+       ]
+      },
+      {
+       "id": "creek-sw",
+       "mile": 4.97,
+       "arrive": [
+        "10:59",
+        "12:22"
+       ]
+      },
+      {
+       "id": "mensho",
+       "mile": 6.46,
+       "arrive": [
+        "11:29",
+        "12:58"
+       ]
+      },
+      {
+       "id": "mjt",
+       "mile": 6.63,
+       "arrive": [
+        "12:07",
+        "1:52"
+       ]
+      }
+     ],
+     "transit": null
+    }
+   ],
+   "legs": [
+    {
+     "from": "start",
+     "to": "creek-ne",
+     "from_mile": 0.0,
+     "to_mile": 0.74,
+     "directions": "South from Town Plaza through Van Buren Pl, Farragut Dr, Lafayette Pl and Lucerne Ave to Duquesne Ave and the creek."
+    },
+    {
+     "from": "creek-ne",
+     "to": "hayden",
+     "from_mile": 0.74,
+     "to_mile": 2.04,
+     "directions": "Northeast on the Ballona Creek Bike Path to Higuera St."
+    },
+    {
+     "from": "hayden",
+     "to": "stairs",
+     "from_mile": 2.04,
+     "to_mile": 2.96,
+     "directions": "Up Higuera, through Warner Dr and out and back on Hayden Ave."
+    },
+    {
+     "from": "stairs",
+     "to": "overlook",
+     "from_mile": 2.96,
+     "to_mile": 3.26,
+     "directions": "Higuera to Jefferson Blvd, then the Hillside Trail to the foot of the stairs."
+    },
+    {
+     "from": "overlook",
+     "to": "creek-sw",
+     "from_mile": 3.26,
+     "to_mile": 4.97,
+     "directions": "Back down the stairs, west on Jefferson Blvd to Duquesne Ave."
+    },
+    {
+     "from": "creek-sw",
+     "to": "wende",
+     "from_mile": 4.97,
+     "to_mile": 6.78,
+     "directions": "Southwest on the Ballona Creek Bike Path."
+    },
+    {
+     "from": "wende",
+     "to": "mensho",
+     "from_mile": 6.78,
+     "to_mile": 7.79,
+     "directions": "North on Sepulveda Blvd sidewalks, Barman Ave and Coombs Ave, to Culver Blvd."
+    },
+    {
+     "from": "mensho",
+     "to": "mjt",
+     "from_mile": 7.79,
+     "to_mile": 8.02,
+     "directions": "Northeast on Culver Blvd into downtown."
+    },
+    {
+     "from": "mjt",
+     "to": "finish",
+     "from_mile": 8.02,
+     "to_mile": 8.2,
+     "directions": "Main St to Venice Blvd and back down Culver Blvd to the plaza."
+    }
+   ],
+   "stops": [
+    {
+     "id": "start",
+     "name": "Town Plaza and the Culver Hotel",
+     "kind": "outdoor",
+     "coord": [
+      -118.394524,
+      34.02363
+     ],
+     "dwell": [
+      0,
+      0
+     ],
+     "what": "Downtown Culver City's plaza next to the flatiron Culver Hotel (9400 Culver Blvd).",
+     "look_for": "The hotel's wedge shape where Culver and Washington meet.",
+     "photo": "From the plaza, hotel point-on.",
+     "sat": "Public plaza",
+     "sun": "Public plaza",
+     "badges": [
+      "outdoor"
+     ],
+     "if_closed": "Public space. Start on the sidewalk.",
+     "src": []
+    },
+    {
+     "id": "creek-ne",
+     "name": "Ballona Creek at Duquesne",
+     "kind": "outdoor",
+     "coord": [
+      -118.38995,
+      34.01633
+     ],
+     "dwell": [
+      0,
+      3
+     ],
+     "what": "Ballona Creek runs in a concrete channel here. The bike path on its bank is the walking spine for a third of this route.",
+     "look_for": "The narrow low-flow channel cut into the concrete floor.",
+     "photo": "From the path, along the channel toward the hills.",
+     "sat": "Path open",
+     "sun": "Path open",
+     "badges": [
+      "outdoor",
+      "path"
+     ],
+     "if_closed": "If an access gate is shut, use the sidewalk on Jefferson Blvd east to Higuera St.",
+     "src": []
+    },
+    {
+     "id": "hayden",
+     "name": "Hayden Tract: Stealth and Samitaur Tower",
+     "kind": "oddity",
+     "coord": [
+      -118.380814,
+      34.026884
+     ],
+     "dwell": [
+      10,
+      20
+     ],
+     "what": "Eric Owen Moss's rebuilt warehouse district. Samitaur Tower (2010) is a 72-foot sculpture-tower over the street. Nearby: Stealth, What Wall? (1998), Umbrella (1999, 3542 Hayden) and Cactus Garden (2011, 3585 Hayden).",
+     "look_for": "Umbrella's glass canopy and the angled walls of Stealth.",
+     "photo": "Low under the Samitaur Tower, looking up.",
+     "sat": "Exterior any time",
+     "sun": "Exterior any time",
+     "badges": [
+      "outdoor",
+      "always visible",
+      "free"
+     ],
+     "if_closed": "These are working offices. Photograph from the sidewalk; don't enter lobbies or lots.",
+     "src": [
+      "hayden-lamag",
+      "samitaur-an"
+     ]
+    },
+    {
+     "id": "stairs",
+     "name": "Culver City Stairs",
+     "kind": "oddity",
+     "coord": [
+      -118.382469,
+      34.02065
+     ],
+     "dwell": [
+      10,
+      20
+     ],
+     "what": "282 irregular steps of recycled concrete. The average riser is 10.5 inches and the tallest about 20. A marker between steps 247 and 248 reads 375 feet.",
+     "look_for": "The elevation marker near the top.",
+     "photo": "From the bottom, the stairs running straight up the slope.",
+     "sat": "8 am-sunset",
+     "sun": "8 am-sunset",
+     "badges": [
+      "outdoor",
+      "climb",
+      "free"
+     ],
+     "if_closed": "If the stairs are closed, the Hillside Trail switchbacks up beside them.",
+     "src": [
+      "bhso-w",
+      "bhso"
+     ]
+    },
+    {
+     "id": "overlook",
+     "name": "Baldwin Hills Scenic Overlook",
+     "kind": "popin",
+     "coord": [
+      -118.381897,
+      34.018156
+     ],
+     "dwell": [
+      15,
+      25
+     ],
+     "what": "State park on a former oil field, opened in 2009. The visitor center sits at the top.",
+     "look_for": "Pumpjacks still working the Inglewood field below, and downtown LA on a clear day.",
+     "photo": "Northwest from the rim over Culver City to the ocean.",
+     "sat": "Park 8 am-sunset; visitor center Wed-Sun",
+     "sun": "Park 8 am-sunset; visitor center Wed-Sun",
+     "badges": [
+      "free",
+      "indoor",
+      "restrooms",
+      "views"
+     ],
+     "if_closed": "Visitor center shut? The rim trail view is the stop.",
+     "src": [
+      "bhso"
+     ]
+    },
+    {
+     "id": "creek-sw",
+     "name": "Ballona Creek, going southwest",
+     "kind": "outdoor",
+     "coord": [
+      -118.39538,
+      34.00772
+     ],
+     "dwell": [
+      0,
+      0
+     ],
+     "what": "The second creek leg, toward Sepulveda Blvd.",
+     "look_for": "Bikes move fast here. Keep right and listen for bells.",
+     "photo": "Under the bridges.",
+     "sat": "Path open",
+     "sun": "Path open",
+     "badges": [
+      "outdoor",
+      "path"
+     ],
+     "if_closed": "Take Culver Blvd west instead.",
+     "src": []
+    },
+    {
+     "id": "wende",
+     "name": "Wende Museum",
+     "kind": "popin",
+     "coord": [
+      -118.403915,
+      34.011501
+     ],
+     "dwell": [
+      35,
+      60
+     ],
+     "not_before": "10:00",
+     "what": "Cold War Eastern Bloc art and everyday objects, more than 100,000 of them, in a 1949 National Guard armory. Founded in 2002 by Justinian Jampol; in the armory since 2017.",
+     "look_for": "The East German guardhouse in the garden.",
+     "photo": "The armory front from Culver Blvd.",
+     "sat": "10-5, tour 2:30",
+     "sun": "10-5, tour 2:30",
+     "holiday": "Closed Dec 24 through Jan 1.",
+     "badges": [
+      "free",
+      "indoor"
+     ],
+     "if_closed": "The guardhouse and garden are visible from the sidewalk. Then take the cut timing.",
+     "src": [
+      "wende",
+      "wende-w"
+     ]
+    },
+    {
+     "id": "mensho",
+     "name": "Mensho Tokyo",
+     "kind": "food",
+     "coord": [
+      -118.394615,
+      34.023233
+     ],
+     "dwell": [
+      35,
+      50
+     ],
+     "what": "Ramen counter known for tori paitan. Its vegan bowls include the Vegan Cauliflower Tantan.",
+     "look_for": "The vegan bowls are on the regular menu, not a separate one.",
+     "photo": "Bowl-level.",
+     "sat": "Lunch 12-2, dinner from 4",
+     "sun": "Lunch 12-2, dinner from 4",
+     "badges": [
+      "vegan main",
+      "food"
+     ],
+     "vegan": "Vegan Cauliflower Tantan",
+     "if_closed": "AFURI at 9300 Culver Blvd lists vegan tantanmen and is open all afternoon.",
+     "src": [
+      "mensho",
+      "mensho-to"
+     ]
+    },
+    {
+     "id": "mjt",
+     "name": "Museum of Jurassic Technology and CLUI",
+     "kind": "anchor",
+     "coord": [
+      -118.395012,
+      34.025812
+     ],
+     "dwell": [
+      60,
+      90
+     ],
+     "not_before": "12:00",
+     "what": "Founded in 1988 by David and Diana Wilson. Dim rooms of microminiatures in the eye of a needle, trailer-park collections and exhibits where fact and fiction are left for you to sort out. Upstairs, the Tula Tea Room. Next door, the Center for Land Use Interpretation runs free shows about how land gets used.",
+     "look_for": "The doves on the roof garden by the tea room.",
+     "photo": "Outside only; the facade on Venice Blvd.",
+     "sat": "MJT 12-6; CLUI 12-5",
+     "sun": "MJT 12-6; CLUI 12-5",
+     "holiday": "MJT closed Christmas. CLUI closed Christmas and New Year's Day.",
+     "badges": [
+      "anchor",
+      "indoor",
+      "donation $5",
+      "timed entry"
+     ],
+     "if_closed": "CLUI next door keeps similar weekend hours. If both are shut, the MJT facade is the stop.",
+     "src": [
+      "mjt",
+      "mjt-w",
+      "clui"
+     ]
+    }
+   ],
+   "food": [
+    {
+     "name": "Mensho Tokyo",
+     "where": "9516 Culver Blvd, mile ~7.7",
+     "main": "Vegan Cauliflower Tantan",
+     "hours": "Lunch 12-2 Tue-Sun, dinner from 4 Sat-Sun",
+     "src": [
+      "mensho"
+     ],
+     "note": "Vegan items from an aggregator; confirm when ordering."
+    },
+    {
+     "name": "AFURI",
+     "where": "9300 Culver Blvd, by the start",
+     "main": "Vegan tantanmen",
+     "hours": "Sat 11:30-10, Sun 11-9",
+     "src": [
+      "afuri"
+     ],
+     "note": "Fallback, open all afternoon."
+    }
+   ],
+   "water": [
+    {
+     "mile_hint": 0.0,
+     "text": "Downtown Culver City cafes and the parking garages."
+    },
+    {
+     "mile_hint": 3.26,
+     "text": "Overlook visitor center restrooms and water when open (Wed-Sun)."
+    },
+    {
+     "mile_hint": 6.79,
+     "text": "Wende Museum when open."
+    }
+   ],
+   "recheck": [
+    "Wende Museum holiday closure (Dec 24-Jan 1).",
+    "MJT hours and whether timed tickets are needed.",
+    "Mensho's vegan bowls on the day's menu.",
+    "Baldwin Hills overlook and stairs open status (rain closes them sometimes)."
+   ]
+  },
+  {
+   "id": "pasadena",
+   "name": "Pasadena: a beer baron's lost gardens, a casting pond and the 1913 bridge",
+   "headline": "The ruins of Adolphus Busch's gardens hidden in a hillside neighborhood, a lighted fly-casting pond in the Arroyo, a cottage built from 1932 Olympic lumber, the curving Colorado Street Bridge, and a 1915 soda fountain to end.",
+   "pick_if": "you want trail in the Arroyo, Craftsman houses, a world-class art museum, and the easiest transit start (A Line).",
+   "best_day": "sat",
+   "day_note": {
+    "sat": "Best day. The Norton Simon stays open to 7, so the timing is loose.",
+    "sun": "Same walk. The Norton Simon closes at 5 (last entry 4:15), so go there before lunch."
+   },
+   "start": {
+    "name": "South Pasadena A Line station, Mission St at Meridian Ave",
+    "coord": [
+     -118.157265,
+     34.115743
+    ],
+    "transit": "Metro A Line to South Pasadena station. The walk starts on the platform.",
+    "parking": "Paid station lot next to the tracks.",
+    "src": [
+     "metro-a"
+    ]
+   },
+   "start_window": [
+    "10:00",
+    "10:30"
+   ],
+   "cutoffs": [
+    "Lunch lands mid-afternoon, after the Norton Simon. Eat a real breakfast or carry food.",
+    "Be on the Lower Arroyo trail before about 2:00 in December; it's dawn to dusk.",
+    "Norton Simon last entry is 4:15 on Sunday, 6:15 on Saturday.",
+    "Gamble House tours need advance tickets; grounds and exterior are open on touring days."
+   ],
+   "bailout": "Memorial Park, Del Mar and Fillmore stations on the A Line are each within a few blocks of the return leg.",
+   "original_ideas": [],
+   "variants": [
+    {
+     "id": "main",
+     "label": "Main loop",
+     "note": "Arroyo trail out, Old Pasadena back, finish on the Mission St soda fountain.",
+     "miles": 8.42,
+     "gain_ft": 420,
+     "geometry": "routes/pasadena.geojson#main",
+     "stops": [
+      {
+       "id": "meridian",
+       "mile": 0.05,
+       "arrive": [
+        "10:01",
+        "10:31"
+       ]
+      },
+      {
+       "id": "old-mill",
+       "mile": 1.09,
+       "arrive": [
+        "10:23",
+        "11:01"
+       ]
+      },
+      {
+       "id": "busch-marker",
+       "mile": 1.26,
+       "arrive": [
+        "10:32",
+        "11:13"
+       ]
+      },
+      {
+       "id": "casting",
+       "mile": 2.7,
+       "arrive": [
+        "11:04",
+        "11:52"
+       ]
+      },
+      {
+       "id": "casita",
+       "mile": 3.21,
+       "arrive": [
+        "11:19",
+        "12:15"
+       ]
+      },
+      {
+       "id": "bridge",
+       "mile": 3.43,
+       "arrive": [
+        "11:28",
+        "12:30"
+       ]
+      },
+      {
+       "id": "nsm",
+       "mile": 4.07,
+       "arrive": [
+        "12:00",
+        "12:55"
+       ]
+      },
+      {
+       "id": "pmh",
+       "mile": 4.54,
+       "arrive": [
+        "1:09",
+        "2:36"
+       ]
+      },
+      {
+       "id": "gamble",
+       "mile": 4.69,
+       "arrive": [
+        "1:32",
+        "3:15"
+       ]
+      },
+      {
+       "id": "castle",
+       "mile": 5.85,
+       "arrive": [
+        "2:05",
+        "4:03"
+       ]
+      },
+      {
+       "id": "tatsu",
+       "mile": 6.18,
+       "arrive": [
+        "2:14",
+        "4:16"
+       ]
+      },
+      {
+       "id": "fillmore",
+       "mile": 6.66,
+       "arrive": [
+        "2:53",
+        "5:12"
+       ]
+      },
+      {
+       "id": "fop",
+       "mile": 8.0,
+       "arrive": [
+        "3:20",
+        "5:45"
+       ]
+      }
+     ],
+     "transit": null
+    },
+    {
+     "id": "cut",
+     "label": "Cut: A Line from Fillmore",
+     "note": "End at Fillmore station (mile ~6.7) and ride one stop back to South Pasadena.",
+     "miles": 6.75,
+     "gain_ft": 410,
+     "geometry": "routes/pasadena.geojson#cut",
+     "stops": [
+      {
+       "id": "meridian",
+       "mile": 0.05,
+       "arrive": [
+        "10:01",
+        "10:31"
+       ]
+      },
+      {
+       "id": "old-mill",
+       "mile": 1.09,
+       "arrive": [
+        "10:23",
+        "11:01"
+       ]
+      },
+      {
+       "id": "busch-marker",
+       "mile": 1.26,
+       "arrive": [
+        "10:32",
+        "11:13"
+       ]
+      },
+      {
+       "id": "casting",
+       "mile": 2.7,
+       "arrive": [
+        "11:04",
+        "11:52"
+       ]
+      },
+      {
+       "id": "casita",
+       "mile": 3.21,
+       "arrive": [
+        "11:19",
+        "12:15"
+       ]
+      },
+      {
+       "id": "bridge",
+       "mile": 3.43,
+       "arrive": [
+        "11:28",
+        "12:30"
+       ]
+      },
+      {
+       "id": "nsm",
+       "mile": 4.07,
+       "arrive": [
+        "12:00",
+        "12:55"
+       ]
+      },
+      {
+       "id": "pmh",
+       "mile": 4.54,
+       "arrive": [
+        "1:09",
+        "2:36"
+       ]
+      },
+      {
+       "id": "gamble",
+       "mile": 4.69,
+       "arrive": [
+        "1:32",
+        "3:15"
+       ]
+      },
+      {
+       "id": "castle",
+       "mile": 5.85,
+       "arrive": [
+        "2:05",
+        "4:03"
+       ]
+      },
+      {
+       "id": "tatsu",
+       "mile": 6.18,
+       "arrive": [
+        "2:14",
+        "4:16"
+       ]
+      },
+      {
+       "id": "fillmore",
+       "mile": 6.74,
+       "arrive": [
+        "2:55",
+        "5:14"
+       ]
+      }
+     ],
+     "transit": "metro-a"
+    }
+   ],
+   "legs": [
+    {
+     "from": "meridian",
+     "to": "old-mill",
+     "from_mile": 0.05,
+     "to_mile": 1.09,
+     "directions": "Meridian Ave north, Oliver St, then Orange Grove Ave and S Orange Grove Blvd up to Madeline Dr."
+    },
+    {
+     "from": "old-mill",
+     "to": "busch-marker",
+     "from_mile": 1.09,
+     "to_mile": 1.26,
+     "directions": "Madeline Dr to Arroyo Blvd, then Busch Garden Dr."
+    },
+    {
+     "from": "busch-marker",
+     "to": "casting",
+     "from_mile": 1.26,
+     "to_mile": 2.7,
+     "directions": "Down Busch Garden Ct to the Lower Arroyo trailhead."
+    },
+    {
+     "from": "casting",
+     "to": "casita",
+     "from_mile": 2.7,
+     "to_mile": 3.21,
+     "directions": "Trail north past the archery range to La Casita."
+    },
+    {
+     "from": "casita",
+     "to": "bridge",
+     "from_mile": 3.21,
+     "to_mile": 3.43,
+     "directions": "Arroyo Blvd and Arroyo Dr to the east end of the bridge."
+    },
+    {
+     "from": "bridge",
+     "to": "nsm",
+     "from_mile": 3.43,
+     "to_mile": 4.07,
+     "directions": "Holly St and Orange Grove Blvd, then a short spur west on Colorado Blvd."
+    },
+    {
+     "from": "nsm",
+     "to": "pmh",
+     "from_mile": 4.07,
+     "to_mile": 4.54,
+     "directions": "Orange Grove Blvd north to Walnut St."
+    },
+    {
+     "from": "pmh",
+     "to": "gamble",
+     "from_mile": 4.54,
+     "to_mile": 4.69,
+     "directions": "One block north on Orange Grove; the Gamble House drive is just past."
+    },
+    {
+     "from": "gamble",
+     "to": "castle",
+     "from_mile": 4.69,
+     "to_mile": 5.85,
+     "directions": "East on Walnut St, Union St, Fair Oaks Ave, Mercantile Pl and Green St into Old Pasadena."
+    },
+    {
+     "from": "castle",
+     "to": "tatsu",
+     "from_mile": 5.85,
+     "to_mile": 6.18,
+     "directions": "South on Raymond Ave."
+    },
+    {
+     "from": "tatsu",
+     "to": "fillmore",
+     "from_mile": 6.18,
+     "to_mile": 6.66,
+     "directions": "Raymond Ave and Bellevue Dr to Fillmore station."
+    },
+    {
+     "from": "fillmore",
+     "to": "fop",
+     "from_mile": 6.66,
+     "to_mile": 8.0,
+     "directions": "Fair Oaks Ave south to Mission St."
+    },
+    {
+     "from": "fop",
+     "to": "finish",
+     "from_mile": 8.0,
+     "to_mile": 8.42,
+     "directions": "West on Mission St to the station."
+    }
+   ],
+   "stops": [
+    {
+     "id": "meridian",
+     "name": "Meridian Iron Works (South Pasadena Historical Museum)",
+     "kind": "oddity",
+     "coord": [
+      -118.157387,
+      34.115162
+     ],
+     "dwell": [
+      2,
+      5
+     ],
+     "what": "An 1886 building that has been a general store and hotel, a railroad ticket office, a church, a bike shop, a Red Cross post, a Japanese school and an iron works. The city bought it in 1982; it has been a museum since 1987, with Cawston ostrich eggs inside.",
+     "look_for": "How close it sits to the A Line tracks.",
+     "photo": "From Meridian Ave with the tracks behind.",
+     "sat": "Exterior; inside Thu 4-8 only",
+     "sun": "Exterior; inside Thu 4-8 only",
+     "badges": [
+      "outdoor",
+      "always visible"
+     ],
+     "if_closed": "Weekend visits are exterior-only.",
+     "src": [
+      "meridian-ao"
+     ]
+    },
+    {
+     "id": "old-mill",
+     "name": "Busch Gardens: the Old Mill gate on Madeline Dr",
+     "kind": "anchor",
+     "coord": [
+      -118.161145,
+      34.126877
+     ],
+     "dwell": [
+      5,
+      8
+     ],
+     "what": "Adolphus Busch opened his gardens just after 1900. The Lower Gardens were free to the public from 1905 to 1920; the land later became houses. The Old Mill is now a private house, barely visible, but its whimsical entrance gate faces the Madeline Dr sidewalk. Original stone pillars stand uphill on Stoneridge Dr, just past the gate.",
+     "look_for": "The gate, then the stone pillars a few steps up Stoneridge Dr.",
+     "photo": "From the street, never from the driveway.",
+     "sat": "Street view only",
+     "sun": "Street view only",
+     "badges": [
+      "anchor",
+      "outdoor",
+      "always visible",
+      "private property"
+     ],
+     "if_closed": "It's a street view. Stay on the public sidewalk.",
+     "src": [
+      "busch-pbs"
+     ]
+    },
+    {
+     "id": "busch-marker",
+     "name": "Lower Gardens entrance marker",
+     "kind": "oddity",
+     "coord": [
+      -118.162564,
+      34.127667
+     ],
+     "dwell": [
+      3,
+      5
+     ],
+     "what": "Where the Lower Gardens ticket booth stood, at S Arroyo Blvd and Busch Garden Dr: an Arroyo-rock marker and rusted V-mesh fencing, with original paths beyond. The Busch Garden Dr, Place, Court and Lane signs and carved curbs mark the old grounds.",
+     "look_for": "The rock marker and the old fencing.",
+     "photo": "Pillar with the street sign.",
+     "sat": "Street view",
+     "sun": "Street view",
+     "badges": [
+      "outdoor",
+      "always visible"
+     ],
+     "if_closed": "Nothing to close.",
+     "src": [
+      "busch-pbs"
+     ]
+    },
+    {
+     "id": "casting",
+     "name": "Lower Arroyo casting pond",
+     "kind": "oddity",
+     "coord": [
+      -118.166649,
+      34.14002
+     ],
+     "dwell": [
+      5,
+      10
+     ],
+     "what": "A lighted fly-casting pond run by the Pasadena Casting Club, in use for more than 50 years. There's a restroom near the pond and drinking fountains in the park.",
+     "look_for": "Casters practicing at floating rings, if anyone's out.",
+     "photo": "Across the pond to the Colorado Street Bridge.",
+     "sat": "Park dawn to dusk",
+     "sun": "Park dawn to dusk",
+     "badges": [
+      "outdoor",
+      "restrooms",
+      "water"
+     ],
+     "if_closed": "If the trail is muddy or closed, walk Arroyo Blvd above it.",
+     "src": [
+      "la-city",
+      "la-asf"
+     ]
+    },
+    {
+     "id": "casita",
+     "name": "La Casita del Arroyo",
+     "kind": "oddity",
+     "coord": [
+      -118.166443,
+      34.142466
+     ],
+     "dwell": [
+      5,
+      10
+     ],
+     "what": "A 1933 Pasadena Garden Club project by Myron Hunt, built from Arroyo boulders and lumber from the 1932 Olympics bicycle track. The garden, redone in 1988, includes a butterfly sanctuary.",
+     "look_for": "The boulder walls.",
+     "photo": "Garden path toward the cottage.",
+     "sat": "Garden, often open; building for events",
+     "sun": "Garden, often open; building for events",
+     "badges": [
+      "outdoor",
+      "free"
+     ],
+     "if_closed": "See the building from Arroyo Blvd.",
+     "src": [
+      "casita"
+     ]
+    },
+    {
+     "id": "bridge",
+     "name": "Colorado Street Bridge",
+     "kind": "oddity",
+     "coord": [
+      -118.164581,
+      34.144556
+     ],
+     "dwell": [
+      5,
+      10
+     ],
+     "what": "Opened with a parade Dec 13, 1913. 1,467 feet long, 11 arches, nearly 150 feet high, with a 52-degree curve. Closed for seismic work from 1989 to 1993.",
+     "look_for": "The curve from the east end.",
+     "photo": "From below in the Arroyo earlier, or along the deck from the east end.",
+     "sat": "Open",
+     "sun": "Open",
+     "badges": [
+      "outdoor",
+      "always visible"
+     ],
+     "if_closed": "View it from the casting pond.",
+     "src": [
+      "csb-pbs",
+      "csb-w"
+     ]
+    },
+    {
+     "id": "nsm",
+     "name": "Norton Simon Museum",
+     "kind": "popin",
+     "coord": [
+      -118.159149,
+      34.14625
+     ],
+     "dwell": [
+      60,
+      90
+     ],
+     "not_before": "12:00",
+     "what": "Major European and South Asian art collection, with a sculpture garden.",
+     "look_for": "The garden pond out back.",
+     "photo": "Rodin sculptures out front.",
+     "sat": "12-7 (last entry 6:15)",
+     "sun": "12-5 (last entry 4:15)",
+     "holiday": "Closed Dec 25, Dec 31, Jan 1. Closed Tue-Wed.",
+     "badges": [
+      "ticket $20",
+      "indoor"
+     ],
+     "if_closed": "Pasadena Museum of History is a few minutes ahead.",
+     "src": [
+      "nsm"
+     ]
+    },
+    {
+     "id": "pmh",
+     "name": "Pasadena Museum of History",
+     "kind": "popin",
+     "coord": [
+      -118.160965,
+      34.149424
+     ],
+     "dwell": [
+      20,
+      35
+     ],
+     "not_before": "12:00",
+     "what": "Galleries of local history next to the F\u00e9nyes Mansion.",
+     "look_for": "The mansion's porch.",
+     "photo": "Mansion from the drive.",
+     "sat": "Galleries 12-5",
+     "sun": "Galleries 12-5",
+     "badges": [
+      "ticket $9",
+      "indoor"
+     ],
+     "if_closed": "Gamble House grounds are next.",
+     "src": [
+      "pmh"
+     ]
+    },
+    {
+     "id": "gamble",
+     "name": "The Gamble House",
+     "kind": "popin",
+     "coord": [
+      -118.160751,
+      34.151678
+     ],
+     "dwell": [
+      10,
+      20
+     ],
+     "what": "A 1908 Greene and Greene Craftsman house. Tours by advance ticket, with a bookstore open on touring days.",
+     "look_for": "The front door's stained glass tree.",
+     "photo": "From the lawn, the whole low roofline.",
+     "sat": "Tours; grounds open",
+     "sun": "Tours; grounds open",
+     "holiday": "Closed Dec 25. Closed Mon and Wed.",
+     "badges": [
+      "ticket",
+      "indoor",
+      "advance tickets"
+     ],
+     "if_closed": "Grounds and exterior are open on touring days.",
+     "src": [
+      "gamble"
+     ]
+    },
+    {
+     "id": "castle",
+     "name": "Castle Green",
+     "kind": "oddity",
+     "coord": [
+      -118.149429,
+      34.143946
+     ],
+     "dwell": [
+      2,
+      5
+     ],
+     "what": "A Moorish-style former hotel building in Old Pasadena. Exterior only; tours run on announced days.",
+     "look_for": "The towers and the long verandas.",
+     "photo": "From Raymond Ave, looking north.",
+     "sat": "Exterior",
+     "sun": "Exterior",
+     "badges": [
+      "outdoor",
+      "always visible"
+     ],
+     "if_closed": "It's a facade stop.",
+     "src": []
+    },
+    {
+     "id": "tatsu",
+     "name": "Tatsu Ramen",
+     "kind": "food",
+     "coord": [
+      -118.147865,
+      34.139975
+     ],
+     "dwell": [
+      30,
+      45
+     ],
+     "what": "Ramen counter with a vegan bowl, the Hippie Ramen: vegan broth, curly noodles, spinach and tofu.",
+     "look_for": "Order at the kiosk.",
+     "photo": "Bowl-level.",
+     "sat": "From 11",
+     "sun": "From 11",
+     "badges": [
+      "vegan main",
+      "food"
+     ],
+     "vegan": "Hippie Ramen",
+     "if_closed": "Silverlake Ramen at 1105 Fair Oaks Ave lists a Veggie Ramen. Ask about the broth.",
+     "src": [
+      "tatsu",
+      "tatsu-toast"
+     ]
+    },
+    {
+     "id": "fillmore",
+     "name": "Fillmore station",
+     "kind": "transit",
+     "coord": [
+      -118.147995,
+      34.133101
+     ],
+     "dwell": [
+      0,
+      0
+     ],
+     "what": "A Line station. The cut ends here.",
+     "look_for": "",
+     "photo": "",
+     "sat": "Trains",
+     "sun": "Trains",
+     "badges": [
+      "transit"
+     ],
+     "if_closed": "Del Mar station is one stop north.",
+     "src": [
+      "metro-a"
+     ]
+    },
+    {
+     "id": "fop",
+     "name": "Fair Oaks Pharmacy",
+     "kind": "popin",
+     "coord": [
+      -118.150536,
+      34.116053
+     ],
+     "dwell": [
+      15,
+      25
+     ],
+     "what": "Founded in 1915 as South Pasadena Pharmacy, with a soda fountain from the Route 66 era.",
+     "look_for": "The fountain counter.",
+     "photo": "The storefront on Mission St.",
+     "sat": "Unverified",
+     "sun": "Unverified",
+     "badges": [
+      "indoor",
+      "hours unverified"
+     ],
+     "if_closed": "Finish at the station two blocks west.",
+     "src": [
+      "fop-w",
+      "fop-lac"
+     ]
+    }
+   ],
+   "food": [
+    {
+     "name": "Tatsu Ramen",
+     "where": "319 S Arroyo Pkwy, mile ~6.2",
+     "main": "Hippie Ramen (vegan broth)",
+     "hours": "Daily from 11",
+     "src": [
+      "tatsu",
+      "tatsu-toast"
+     ],
+     "note": "Confirm noodles and toppings when ordering."
+    },
+    {
+     "name": "Silverlake Ramen",
+     "where": "1105 Fair Oaks Ave, near the finish",
+     "main": "Veggie Ramen",
+     "hours": "Not checked",
+     "src": [],
+     "note": "Fallback; ask for miso and seasoning without animal products."
+    }
+   ],
+   "water": [
+    {
+     "mile_hint": 2.7,
+     "text": "Drinking fountains in the Lower Arroyo and a restroom near the casting pond."
+    },
+    {
+     "mile_hint": 4.07,
+     "text": "Norton Simon restrooms (ticketed)."
+    },
+    {
+     "mile_hint": 6.16,
+     "text": "Old Pasadena restaurants."
+    }
+   ],
+   "recheck": [
+    "Gamble House tour tickets for your day.",
+    "Norton Simon hours (closed Tue-Wed, holidays).",
+    "Fair Oaks Pharmacy weekend hours.",
+    "Lower Arroyo trail conditions after rain."
+   ]
+  }
+ ],
+ "sources": {
+  "cma": {
+   "title": "Cabrillo Marine Aquarium: admission and open hours",
+   "url": "https://cma.recreation.parks.lacity.gov/plan-your-visit/admission-open-hours",
+   "publisher": "City of LA",
+   "checked": "2026-12-21"
+  },
+  "pflh": {
+   "title": "Point Fermin Lighthouse",
+   "url": "https://recreation.parks.lacity.gov/pflighthouse",
+   "publisher": "City of LA Rec & Parks",
+   "checked": "2026-12-21"
+  },
+  "pflh-w": {
+   "title": "Point Fermin Light",
+   "url": "https://en.wikipedia.org/wiki/Point_Fermin_Light",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "lamm": {
+   "title": "Los Angeles Maritime Museum: visit",
+   "url": "https://lamaritimemuseum.org/",
+   "publisher": "LA Maritime Museum",
+   "checked": "2026-12-21"
+  },
+  "lamm-w": {
+   "title": "Los Angeles Maritime Museum",
+   "url": "https://en.wikipedia.org/wiki/Los_Angeles_Maritime_Museum",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "fm-laist": {
+   "title": "The Fort MacArthur bunkers (Oct 2010)",
+   "url": "https://laist.com/news/the-fort-macarthur-bunkers",
+   "publisher": "LAist",
+   "checked": "2026-12-21"
+  },
+  "fm-rap": {
+   "title": "Fort MacArthur Museum",
+   "url": "https://recreation.parks.lacity.gov/node/922",
+   "publisher": "City of LA Rec & Parks",
+   "checked": "2026-12-21"
+  },
+  "fm-dla": {
+   "title": "Fort MacArthur Museum",
+   "url": "https://www.discoverlosangeles.com/things-to-do/fort-macarthur-museum",
+   "publisher": "Discover Los Angeles",
+   "checked": "2026-12-21"
+  },
+  "fm-w": {
+   "title": "Fort MacArthur",
+   "url": "https://en.wikipedia.org/wiki/Fort_MacArthur",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "fm-ao": {
+   "title": "Fort MacArthur Museum",
+   "url": "https://www.atlasobscura.com/places/fort-macarthur-museum",
+   "publisher": "Atlas Obscura",
+   "checked": "2026-12-21"
+  },
+  "bsmrr": {
+   "title": "Belmont Shore Model Railroad Club",
+   "url": "https://belmontshorerr.com/?p=94",
+   "publisher": "Belmont Shore RR Club",
+   "checked": "2026-12-21"
+  },
+  "bsmrr-spt": {
+   "title": "Belmont Shore Model Railroad Club (event listing)",
+   "url": "https://sanpedrotoday.com/event/belmont-shore-model-railroad-club-11/",
+   "publisher": "San Pedro Today",
+   "checked": "2026-12-21"
+  },
+  "bell-w": {
+   "title": "Korean Bell of Friendship",
+   "url": "https://en.wikipedia.org/wiki/Korean_Bell_of_Friendship",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "wp-rap": {
+   "title": "White Point Park (Nature Preserve)",
+   "url": "https://recreation.parks.lacity.gov/park/white-point",
+   "publisher": "City of LA Rec & Parks",
+   "checked": "2026-12-21"
+  },
+  "wp-pvplc": {
+   "title": "Educational activities, White Point Nature Education Center",
+   "url": "https://pvplc.org/?p=226",
+   "publisher": "Palos Verdes Peninsula Land Conservancy",
+   "checked": "2026-12-21"
+  },
+  "pdm-boe": {
+   "title": "Paseo del Mar Permanent Restoration Project",
+   "url": "https://engineering.lacity.gov/about-us/divisions/environmental-management/projects/paseo-del-mar-permanent-restoration-project-e1907791",
+   "publisher": "LA Bureau of Engineering",
+   "checked": "2026-12-21"
+  },
+  "pdm-boe2": {
+   "title": "White Point landslide project summary",
+   "url": "https://engineering.lacity.gov/about-us/divisions/geotechnical-engineering/white-point-landslide-project-summaryArchived",
+   "publisher": "LA Bureau of Engineering",
+   "checked": "2026-12-21"
+  },
+  "sc-boe": {
+   "title": "Sunken City Safety Fencing",
+   "url": "https://engineering.lacity.gov/about-us/divisions/environmental-management/projects/sunken-city-safety-fencing",
+   "publisher": "LA Bureau of Engineering",
+   "checked": "2026-12-21"
+  },
+  "sc-laist": {
+   "title": "Sunken City could reopen",
+   "url": "https://laist.com/news/la-history/san-pedro-sunken-city-reopen-landslide-point-fermin",
+   "publisher": "LAist",
+   "checked": "2026-12-21"
+  },
+  "sc-w": {
+   "title": "The Sunken City",
+   "url": "https://en.wikipedia.org/wiki/The_Sunken_City",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "wg-w": {
+   "title": "Warner Grand Theatre",
+   "url": "https://en.wikipedia.org/wiki/Warner_Grand_Theatre",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "chori": {
+   "title": "The Chori-Man online menu",
+   "url": "https://order.online/store/-457422/",
+   "publisher": "The Chori-Man (ordering page)",
+   "checked": "2026-12-21"
+  },
+  "chori-dla": {
+   "title": "Get to know The Chori-Man",
+   "url": "https://discoverlosangeles.com/eat-drink/get-to-know-the-chori-man",
+   "publisher": "Discover Los Angeles",
+   "checked": "2026-12-21"
+  },
+  "koryu": {
+   "title": "Ko Ryu Ramen (San Pedro) menu",
+   "url": "https://order.online/store/-764536/",
+   "publisher": "Ko Ryu Ramen (ordering page)",
+   "checked": "2026-12-21"
+  },
+  "metro-246": {
+   "title": "Line 246 timetable, effective June 7, 2026",
+   "url": "https://mybus.metro.net/files/schedules/246_TT_06-7-26.pdf",
+   "publisher": "LA Metro",
+   "checked": "2026-12-21"
+  },
+  "metro-j": {
+   "title": "J Line",
+   "url": "https://www.metro.net/j-line/",
+   "publisher": "LA Metro",
+   "checked": "2026-12-21"
+  },
+  "mjt": {
+   "title": "Hours",
+   "url": "https://www.mjt.org/pages/vistinfo/hours.html",
+   "publisher": "Museum of Jurassic Technology",
+   "checked": "2026-12-21"
+  },
+  "mjt-w": {
+   "title": "Museum of Jurassic Technology",
+   "url": "https://en.wikipedia.org/wiki/Museum_of_Jurassic_Technology",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "clui": {
+   "title": "Main office exhibit space",
+   "url": "https://www.clui.org/clui-locations/main-office-exhibit-space",
+   "publisher": "Center for Land Use Interpretation",
+   "checked": "2026-12-21"
+  },
+  "wende": {
+   "title": "Visit the Wende",
+   "url": "https://www.wendemuseum.org/visit-the-wende",
+   "publisher": "Wende Museum",
+   "checked": "2026-12-21"
+  },
+  "wende-w": {
+   "title": "Wende Museum",
+   "url": "https://en.wikipedia.org/wiki/Wende_Museum",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "bhso": {
+   "title": "Baldwin Hills Scenic Overlook",
+   "url": "https://www.parks.ca.gov/?page_id=22790",
+   "publisher": "California State Parks",
+   "checked": "2026-12-21"
+  },
+  "bhso-w": {
+   "title": "Baldwin Hills Scenic Overlook",
+   "url": "https://en.wikipedia.org/wiki/Baldwin_Hills_Scenic_Overlook",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "hayden-lamag": {
+   "title": "10 great walks: architecture tour (June 2011)",
+   "url": "https://www.lamag.com/features/2011/06/01/10-great-walks-architecture-tour",
+   "publisher": "Los Angeles Magazine",
+   "checked": "2026-12-21"
+  },
+  "samitaur-an": {
+   "title": "Moss' new Samitaur Tower looms over Culver City (Nov 2010)",
+   "url": "https://www.archpaper.com/2010/11/moss-new-samitaur-tower-looms-over-culver-city/",
+   "publisher": "The Architect's Newspaper",
+   "checked": "2026-12-21"
+  },
+  "cc-park": {
+   "title": "Downtown parking",
+   "url": "https://www.culvercity.gov/Services/Parking-Streets-Transportation/Downtown-Parking",
+   "publisher": "City of Culver City",
+   "checked": "2026-12-21"
+  },
+  "mensho": {
+   "title": "Mensho Tokyo",
+   "url": "https://spinach.guide/venues/mensho-tokyo-124416/",
+   "publisher": "spinach.guide (aggregator)",
+   "checked": "2026-12-21"
+  },
+  "mensho-to": {
+   "title": "Mensho Tokyo",
+   "url": "https://www.timeout.com/los-angeles/restaurants/mensho-tokyo",
+   "publisher": "Time Out",
+   "checked": "2026-12-21"
+  },
+  "afuri": {
+   "title": "AFURI (Culver City)",
+   "url": "https://spinach.guide/venues/afuri-123220/",
+   "publisher": "spinach.guide (aggregator)",
+   "checked": "2026-12-21"
+  },
+  "metro-e": {
+   "title": "E Line",
+   "url": "https://www.metro.net/e-line/",
+   "publisher": "LA Metro",
+   "checked": "2026-12-21"
+  },
+  "nsm": {
+   "title": "Visiting the museum",
+   "url": "https://www.nortonsimon.org/visit",
+   "publisher": "Norton Simon Museum",
+   "checked": "2026-12-21"
+  },
+  "pmh": {
+   "title": "Visit",
+   "url": "https://pasadenahistory.org/visit",
+   "publisher": "Pasadena Museum of History",
+   "checked": "2026-12-21"
+  },
+  "gamble": {
+   "title": "Visitor information and ticketing",
+   "url": "https://gamblehouse.org/visit",
+   "publisher": "The Gamble House",
+   "checked": "2026-12-21"
+  },
+  "busch-pbs": {
+   "title": "Top ten places to trace the remains of Pasadena's Busch Gardens",
+   "url": "https://pbssocal.org/shows/socal-wanderer/top-ten-places-to-trace-the-remains-of-pasadenas-busch-gardens",
+   "publisher": "PBS SoCal",
+   "checked": "2026-12-21"
+  },
+  "la-city": {
+   "title": "Lower Arroyo Park area",
+   "url": "https://www.cityofpasadena.net/parks-and-rec/parks/lower-arroyo-park-area/",
+   "publisher": "City of Pasadena",
+   "checked": "2026-12-21"
+  },
+  "la-asf": {
+   "title": "The Lower Arroyo Seco in Pasadena",
+   "url": "https://www.arroyoseco.org/lowerarroyoguide.htm",
+   "publisher": "Arroyo Seco Foundation",
+   "checked": "2026-12-21"
+  },
+  "casita": {
+   "title": "La Casita del Arroyo",
+   "url": "https://tclf.org/landscapes/la-casita-del-arroyo",
+   "publisher": "The Cultural Landscape Foundation",
+   "checked": "2026-12-21"
+  },
+  "csb-pbs": {
+   "title": "Colorado Street Bridge: the birth of a Pasadena landmark",
+   "url": "https://pbssocal.org/shows/lost-la/colorado-street-bridge-the-birth-of-a-pasadena-landmark",
+   "publisher": "PBS SoCal, Lost LA",
+   "checked": "2026-12-21"
+  },
+  "csb-w": {
+   "title": "Colorado Street Bridge (Pasadena, California)",
+   "url": "https://en.wikipedia.org/wiki/Colorado_Street_Bridge_(Pasadena,_California)",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "meridian-ao": {
+   "title": "South Pasadena Historical Museum",
+   "url": "https://www.atlasobscura.com/places/south-pasadena-historical-museum",
+   "publisher": "Atlas Obscura",
+   "checked": "2026-12-21"
+  },
+  "fop-w": {
+   "title": "Fair Oaks Pharmacy",
+   "url": "https://en.wikipedia.org/wiki/Fair_Oaks_Pharmacy",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "fop-lac": {
+   "title": "Fair Oaks Pharmacy & Soda Fountain",
+   "url": "https://www.laconservancy.org/learn/historic-places/fair-oaks-pharmacy-soda-fountain/",
+   "publisher": "LA Conservancy",
+   "checked": "2026-12-21"
+  },
+  "tatsu": {
+   "title": "Tatsu Ramen, Pasadena",
+   "url": "https://www.whatsvegan.com/restaurant/tatsu-ramen-62018",
+   "publisher": "whatsvegan (aggregator)",
+   "checked": "2026-12-21"
+  },
+  "tatsu-toast": {
+   "title": "Tatsu Ramen Pasadena ordering",
+   "url": "https://www.toasttab.com/tatsu-pasadena-319-s-arroyo-pkwy-9",
+   "publisher": "Tatsu Ramen (ordering page)",
+   "checked": "2026-12-21"
+  },
+  "metro-a": {
+   "title": "A Line",
+   "url": "https://www.metro.net/a-line/",
+   "publisher": "LA Metro",
+   "checked": "2026-12-21"
+  }
+ }
+}

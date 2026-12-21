@@ -99,6 +99,9 @@ def stage(out_dir: Path, reviews, brands, posts) -> None:
     # Nate's Dec 19 walk guide at /dec19 (noindex, not linked, not in the sitemap).
     if (ROOT / "dec19").exists():
         shutil.copytree(ROOT / "dec19", out_dir / "dec19")
+    # Three weekend walk guides at /walks (noindex, not linked, not in the sitemap).
+    if (ROOT / "walks").exists():
+        shutil.copytree(ROOT / "walks", out_dir / "walks")
 
 
 def main() -> int:
