@@ -2,158 +2,242 @@
  "generated": "2026-12-21",
  "routes": [
   {
-   "id": "pasadena",
-   "name": "Pasadena: a beer baron's lost gardens, a casting pond and the 1913 bridge",
-   "headline": "The ruins of Adolphus Busch's gardens hidden in a hillside neighborhood, a lighted fly-casting pond in the Arroyo, a cottage built from 1932 Olympic lumber, the curving Colorado Street Bridge, and a 1915 soda fountain to end.",
-   "pick_if": "you want trail in the Arroyo, Craftsman houses, a world-class art museum, and the easiest transit start (A Line).",
+   "id": "pasadena-dense",
+   "name": "Pasadena: a vanished church college, Robin Hood's archery range, a CD-ROM inside a bronze head, and Caltech's turtles",
+   "headline": "A Moorish hotel, what's left of a church college that booked Pavarotti, three miles of trail through the Lower Arroyo past the range where Errol Flynn's Robin Hood was shot, a wartime army hospital turned federal court, an alley named for a sitcom, ten-foot bronze heads with CD-ROMs inside, a Chinese palace museum, and Caltech's seismology lab and Franco-Prussian cannon to finish.",
+   "pick_if": "you want something at every turn: trail in the middle, dense old streets on both ends, and no stop you've already done.",
    "best_day": "sat",
    "day_note": {
-    "sat": "Best day. The Norton Simon stays open to 7, so the timing is loose. On Sat Dec 26 the Gamble House has a holiday open house, 11-3.",
-    "sun": "Same walk. The Norton Simon closes at 5 (last entry 4:15), so go there before lunch."
+    "sat": "Best day. Everything on the list is open, and Caltech's campus is quiet.",
+    "sun": "Same walk. On the second Sunday of the month the Pacific Asia Museum is free. The Lower Arroyo trail is busier."
    },
    "start": {
-    "name": "South Pasadena A Line station, Mission St at Meridian Ave",
+    "name": "Del Mar A Line station, Raymond Ave at Del Mar Blvd",
     "coord": [
-     -118.157265,
-     34.115743
+     -118.14836,
+     34.14167
     ],
-    "transit": "Metro A Line to South Pasadena station. The walk starts on the platform.",
-    "parking": "Paid station lot next to the tracks.",
+    "transit": "Metro A Line to Del Mar station. The walk starts on the platform; Castle Green is across the street.",
+    "parking": "Paid garage under the station.",
     "src": [
      "metro-a"
     ]
    },
+   "finish": {
+    "name": "The Athenaeum, Caltech (Hill Ave at California Blvd)",
+    "ride": "Walk 1.5 miles north to Allen station and take the A Line three stops back to Del Mar, or get a ride back to Del Mar station (about 2.5 miles)."
+   },
    "start_window": [
-    "09:45",
-    "10:15"
+    "08:30",
+    "09:00"
    ],
    "cutoffs": [
-    "Lunch lands around 1:30 to 3, after the museums. Eat a real breakfast or carry a snack for the trail (no outside food inside the Norton Simon).",
-    "Be on the Lower Arroyo trail before about 2:00 in December; it's dawn to dusk.",
-    "Norton Simon last entry is 4:15 on Sunday, 6:15 on Saturday.",
-    "Gamble House tours need advance tickets; grounds and exterior are open on touring days."
+    "The Lower Arroyo is open dawn to dusk. On this plan you're off the trail by about noon.",
+    "The Pacific Asia Museum is open Wed-Sun 11-5. You reach it around 1:00 to 3:00.",
+    "Sunset in late December is around 4:50. Caltech is the last stop; it's fine in the dark, but the turtle pond and cannon are better in daylight.",
+    "Late December to early January, Rose Parade bleachers go up along Orange Grove Blvd and Colorado Blvd. Sidewalks can be narrow or blocked; use the next street over."
    ],
-   "bailout": "Memorial Park, Del Mar and Fillmore stations on the A Line are each within a few blocks of the return leg.",
+   "bailout": "The A Line has stations at Del Mar (start), Memorial Park (half a mile from Old Pasadena) and Lake (half a mile north of Vroman's). From the trail, the quickest exit is back up to Arroyo Blvd at the casting pond.",
    "original_ideas": [],
    "variants": [
     {
      "id": "main",
-     "label": "Main loop",
-     "note": "Arroyo trail out, Old Pasadena back, finish on the Mission St soda fountain.",
-     "miles": 8.4,
-     "gain_ft": 420,
-     "geometry": "routes/pasadena.geojson#main",
+     "label": "Main: Del Mar station to Caltech",
+     "note": "Old Pasadena, the Lower Arroyo trail loop, Orange Grove Blvd, Old Pasadena again, the Playhouse district, and Caltech.",
+     "miles": 9.56,
+     "gain_ft": 380,
+     "geometry": "routes/pasadena-dense.geojson#main",
      "stops": [
       {
-       "id": "meridian",
-       "mile": 0.05,
+       "id": "castle",
+       "mile": 0.19,
        "arrive": [
-        "9:46",
-        "10:16"
+        "8:33",
+        "9:04"
        ]
       },
       {
-       "id": "old-mill",
-       "mile": 1.09,
+       "id": "ambassador",
+       "mile": 0.74,
        "arrive": [
-        "10:08",
-        "10:46"
+        "8:47",
+        "9:22"
        ]
       },
       {
-       "id": "busch-marker",
-       "mile": 1.26,
+       "id": "tournament",
+       "mile": 1.2,
        "arrive": [
-        "10:17",
-        "10:58"
-       ]
-      },
-      {
-       "id": "casting",
-       "mile": 2.7,
-       "arrive": [
-        "10:49",
-        "11:37"
+        "9:02",
+        "9:43"
        ]
       },
       {
        "id": "casita",
-       "mile": 3.21,
+       "mile": 1.77,
        "arrive": [
-        "11:04",
-        "12:00"
+        "9:18",
+        "10:07"
+       ]
+      },
+      {
+       "id": "casting",
+       "mile": 1.91,
+       "arrive": [
+        "9:26",
+        "10:18"
+       ]
+      },
+      {
+       "id": "archers",
+       "mile": 2.23,
+       "arrive": [
+        "9:37",
+        "10:34"
+       ]
+      },
+      {
+       "id": "laloma",
+       "mile": 2.48,
+       "arrive": [
+        "9:45",
+        "10:48"
+       ]
+      },
+      {
+       "id": "south",
+       "mile": 3.08,
+       "arrive": [
+        "9:59",
+        "11:06"
        ]
       },
       {
        "id": "bridge",
-       "mile": 3.43,
+       "mile": 4.87,
        "arrive": [
-        "11:13",
-        "12:15"
+        "10:38",
+        "11:54"
        ]
       },
       {
-       "id": "nsm",
-       "mile": 4.07,
+       "id": "vista",
+       "mile": 4.95,
        "arrive": [
-        "12:00",
-        "12:40"
+        "10:45",
+        "12:04"
        ]
       },
       {
-       "id": "pmh",
-       "mile": 4.54,
+       "id": "fenyes",
+       "mile": 5.39,
        "arrive": [
-        "12:54",
-        "2:06"
+        "10:56",
+        "12:20"
        ]
       },
       {
        "id": "gamble",
-       "mile": 4.69,
+       "mile": 5.66,
        "arrive": [
-        "1:12",
-        "2:40"
+        "11:07",
+        "12:41"
        ]
       },
       {
-       "id": "tfk",
-       "mile": 5.49,
+       "id": "oldpas",
+       "mile": 6.76,
        "arrive": [
-        "1:38",
-        "3:14"
+        "11:34",
+        "1:18"
        ]
       },
       {
-       "id": "castle",
-       "mile": 5.83,
+       "id": "lunch",
+       "mile": 6.77,
        "arrive": [
-        "2:20",
-        "4:12"
+        "11:39",
+        "1:28"
        ]
       },
       {
-       "id": "tatsu",
-       "mile": 6.16,
+       "id": "bbt",
+       "mile": 7.02,
        "arrive": [
-        "2:28",
-        "4:25"
+        "12:19",
+        "2:19"
        ]
       },
       {
-       "id": "fillmore",
-       "mile": 6.64,
+       "id": "cityhall",
+       "mile": 7.31,
        "arrive": [
-        "2:38",
-        "4:37"
+        "12:27",
+        "2:29"
        ]
       },
       {
-       "id": "fop",
-       "mile": 7.99,
+       "id": "pam",
+       "mile": 7.58,
        "arrive": [
-        "3:05",
-        "5:09"
+        "12:42",
+        "2:50"
+       ]
+      },
+      {
+       "id": "playhouse",
+       "mile": 7.92,
+       "arrive": [
+        "1:19",
+        "3:39"
+       ]
+      },
+      {
+       "id": "vromans",
+       "mile": 8.03,
+       "arrive": [
+        "1:24",
+        "3:46"
+       ]
+      },
+      {
+       "id": "bullocks",
+       "mile": 8.63,
+       "arrive": [
+        "1:46",
+        "4:16"
+       ]
+      },
+      {
+       "id": "beckman",
+       "mile": 9.13,
+       "arrive": [
+        "1:59",
+        "4:33"
+       ]
+      },
+      {
+       "id": "seismo",
+       "mile": 9.2,
+       "arrive": [
+        "2:04",
+        "4:39"
+       ]
+      },
+      {
+       "id": "turtle",
+       "mile": 9.38,
+       "arrive": [
+        "2:10",
+        "4:49"
+       ]
+      },
+      {
+       "id": "cannon",
+       "mile": 9.5,
+       "arrive": [
+        "2:18",
+        "5:00"
        ]
       }
      ],
@@ -161,493 +245,510 @@
     },
     {
      "id": "cut",
-     "label": "Cut: A Line from Fillmore",
-     "note": "End at Fillmore station (mile ~6.7) and ride one stop back to South Pasadena.",
-     "miles": 6.73,
-     "gain_ft": 410,
-     "geometry": "routes/pasadena.geojson#cut",
+     "label": "Cut: A Line from Memorial Park",
+     "note": "Skip the Gamble House spur, the Playhouse district and Caltech. After Big Bang Theory Way, walk two blocks north to Memorial Park station (mile 6.9) and ride one stop back to Del Mar.",
+     "miles": 6.91,
+     "gain_ft": 380,
+     "geometry": "routes/pasadena-dense.geojson#cut",
      "stops": [
       {
-       "id": "meridian",
-       "mile": 0.05,
+       "id": "castle",
+       "mile": 0.19,
        "arrive": [
-        "9:46",
-        "10:16"
+        "8:33",
+        "9:04"
        ]
       },
       {
-       "id": "old-mill",
-       "mile": 1.09,
+       "id": "ambassador",
+       "mile": 0.74,
        "arrive": [
-        "10:08",
-        "10:46"
+        "8:47",
+        "9:22"
        ]
       },
       {
-       "id": "busch-marker",
-       "mile": 1.26,
+       "id": "tournament",
+       "mile": 1.2,
        "arrive": [
-        "10:17",
-        "10:58"
-       ]
-      },
-      {
-       "id": "casting",
-       "mile": 2.7,
-       "arrive": [
-        "10:49",
-        "11:37"
+        "9:02",
+        "9:43"
        ]
       },
       {
        "id": "casita",
-       "mile": 3.21,
+       "mile": 1.77,
        "arrive": [
-        "11:04",
-        "12:00"
+        "9:18",
+        "10:07"
+       ]
+      },
+      {
+       "id": "casting",
+       "mile": 1.91,
+       "arrive": [
+        "9:26",
+        "10:18"
+       ]
+      },
+      {
+       "id": "archers",
+       "mile": 2.23,
+       "arrive": [
+        "9:37",
+        "10:34"
+       ]
+      },
+      {
+       "id": "laloma",
+       "mile": 2.48,
+       "arrive": [
+        "9:45",
+        "10:48"
+       ]
+      },
+      {
+       "id": "south",
+       "mile": 3.08,
+       "arrive": [
+        "9:59",
+        "11:06"
        ]
       },
       {
        "id": "bridge",
-       "mile": 3.43,
+       "mile": 4.87,
        "arrive": [
-        "11:13",
-        "12:15"
+        "10:38",
+        "11:54"
        ]
       },
       {
-       "id": "nsm",
-       "mile": 4.07,
+       "id": "vista",
+       "mile": 4.95,
        "arrive": [
-        "12:00",
-        "12:40"
+        "10:45",
+        "12:04"
        ]
       },
       {
-       "id": "pmh",
-       "mile": 4.54,
+       "id": "fenyes",
+       "mile": 5.39,
        "arrive": [
-        "12:54",
-        "2:06"
+        "10:56",
+        "12:20"
        ]
       },
       {
-       "id": "gamble",
-       "mile": 4.69,
+       "id": "oldpas",
+       "mile": 6.47,
        "arrive": [
-        "1:12",
-        "2:40"
+        "11:23",
+        "1:01"
        ]
       },
       {
-       "id": "tfk",
-       "mile": 5.49,
+       "id": "lunch",
+       "mile": 6.48,
        "arrive": [
-        "1:38",
-        "3:14"
+        "11:28",
+        "1:11"
        ]
       },
       {
-       "id": "castle",
-       "mile": 5.83,
+       "id": "bbt",
+       "mile": 6.73,
        "arrive": [
-        "2:20",
-        "4:12"
-       ]
-      },
-      {
-       "id": "tatsu",
-       "mile": 6.16,
-       "arrive": [
-        "2:28",
-        "4:25"
-       ]
-      },
-      {
-       "id": "fillmore",
-       "mile": 6.72,
-       "arrive": [
-        "2:40",
-        "4:39"
+        "12:08",
+        "2:02"
        ]
       }
      ],
      "transit": "metro-a"
+    },
+    {
+     "id": "ext",
+     "label": "Extension: the Busch Gardens remnants",
+     "note": "At the south end of the trail loop, climb out to Busch Garden Dr for the Lower Gardens marker and the Old Mill gate, then drop back to the east-bank trail. About a mile more, with one climb.",
+     "miles": 10.63,
+     "gain_ft": 470,
+     "geometry": "routes/pasadena-dense.geojson#ext",
+     "stops": [
+      {
+       "id": "castle",
+       "mile": 0.19,
+       "arrive": [
+        "8:33",
+        "9:04"
+       ]
+      },
+      {
+       "id": "ambassador",
+       "mile": 0.74,
+       "arrive": [
+        "8:47",
+        "9:22"
+       ]
+      },
+      {
+       "id": "tournament",
+       "mile": 1.2,
+       "arrive": [
+        "9:02",
+        "9:43"
+       ]
+      },
+      {
+       "id": "casita",
+       "mile": 1.77,
+       "arrive": [
+        "9:18",
+        "10:07"
+       ]
+      },
+      {
+       "id": "casting",
+       "mile": 1.91,
+       "arrive": [
+        "9:26",
+        "10:18"
+       ]
+      },
+      {
+       "id": "archers",
+       "mile": 2.23,
+       "arrive": [
+        "9:37",
+        "10:34"
+       ]
+      },
+      {
+       "id": "laloma",
+       "mile": 2.48,
+       "arrive": [
+        "9:45",
+        "10:48"
+       ]
+      },
+      {
+       "id": "south",
+       "mile": 3.08,
+       "arrive": [
+        "9:59",
+        "11:06"
+       ]
+      },
+      {
+       "id": "busch",
+       "mile": 3.49,
+       "arrive": [
+        "10:10",
+        "11:21"
+       ]
+      },
+      {
+       "id": "bridge",
+       "mile": 5.94,
+       "arrive": [
+        "11:07",
+        "12:32"
+       ]
+      },
+      {
+       "id": "vista",
+       "mile": 6.02,
+       "arrive": [
+        "11:14",
+        "12:42"
+       ]
+      },
+      {
+       "id": "fenyes",
+       "mile": 6.46,
+       "arrive": [
+        "11:26",
+        "12:58"
+       ]
+      },
+      {
+       "id": "gamble",
+       "mile": 6.73,
+       "arrive": [
+        "11:36",
+        "1:19"
+       ]
+      },
+      {
+       "id": "oldpas",
+       "mile": 7.83,
+       "arrive": [
+        "12:03",
+        "1:55"
+       ]
+      },
+      {
+       "id": "lunch",
+       "mile": 7.84,
+       "arrive": [
+        "12:08",
+        "2:06"
+       ]
+      },
+      {
+       "id": "bbt",
+       "mile": 8.09,
+       "arrive": [
+        "12:48",
+        "2:57"
+       ]
+      },
+      {
+       "id": "cityhall",
+       "mile": 8.38,
+       "arrive": [
+        "12:56",
+        "3:07"
+       ]
+      },
+      {
+       "id": "pam",
+       "mile": 8.65,
+       "arrive": [
+        "1:12",
+        "3:28"
+       ]
+      },
+      {
+       "id": "playhouse",
+       "mile": 8.99,
+       "arrive": [
+        "1:48",
+        "4:16"
+       ]
+      },
+      {
+       "id": "vromans",
+       "mile": 9.1,
+       "arrive": [
+        "1:54",
+        "4:24"
+       ]
+      },
+      {
+       "id": "bullocks",
+       "mile": 9.7,
+       "arrive": [
+        "2:16",
+        "4:53"
+       ]
+      },
+      {
+       "id": "beckman",
+       "mile": 10.2,
+       "arrive": [
+        "2:29",
+        "5:10"
+       ]
+      },
+      {
+       "id": "seismo",
+       "mile": 10.27,
+       "arrive": [
+        "2:33",
+        "5:17"
+       ]
+      },
+      {
+       "id": "turtle",
+       "mile": 10.45,
+       "arrive": [
+        "2:40",
+        "5:26"
+       ]
+      },
+      {
+       "id": "cannon",
+       "mile": 10.57,
+       "arrive": [
+        "2:47",
+        "5:37"
+       ]
+      }
+     ],
+     "transit": null
     }
    ],
    "legs": [
     {
-     "from": "meridian",
-     "to": "old-mill",
-     "from_mile": 0.05,
-     "to_mile": 1.09,
-     "directions": "Meridian Ave north, Oliver St, then Orange Grove Ave and S Orange Grove Blvd up to Madeline Dr."
+     "from": "castle",
+     "to": "ambassador",
+     "from_mile": 0.19,
+     "to_mile": 0.74,
+     "directions": "West on Green St through Old Pasadena, then St John Ave to the old campus."
     },
     {
-     "from": "old-mill",
-     "to": "busch-marker",
-     "from_mile": 1.09,
-     "to_mile": 1.26,
-     "directions": "Madeline Dr to Arroyo Blvd, then Busch Garden Dr."
+     "from": "ambassador",
+     "to": "tournament",
+     "from_mile": 0.74,
+     "to_mile": 1.2,
+     "directions": "South on St John Ave and Orange Grove Blvd to Arbor St."
     },
     {
-     "from": "busch-marker",
-     "to": "casting",
-     "from_mile": 1.26,
-     "to_mile": 2.7,
-     "directions": "Down Busch Garden Ct to the Lower Arroyo trailhead."
-    },
-    {
-     "from": "casting",
+     "from": "tournament",
      "to": "casita",
-     "from_mile": 2.7,
-     "to_mile": 3.21,
-     "directions": "Trail north past the archery range to La Casita."
+     "from_mile": 1.2,
+     "to_mile": 1.77,
+     "directions": "West on Arbor St and down Arroyo Blvd into the Arroyo."
     },
     {
      "from": "casita",
+     "to": "casting",
+     "from_mile": 1.77,
+     "to_mile": 1.91,
+     "directions": "Down the path to the casting pond."
+    },
+    {
+     "from": "casting",
+     "to": "archers",
+     "from_mile": 1.91,
+     "to_mile": 2.23,
+     "directions": "South on the west-bank trail. Stay on the trail past the archery range."
+    },
+    {
+     "from": "archers",
+     "to": "laloma",
+     "from_mile": 2.23,
+     "to_mile": 2.48,
+     "directions": "Keep south. The trail runs under La Loma Bridge."
+    },
+    {
+     "from": "laloma",
+     "to": "south",
+     "from_mile": 2.48,
+     "to_mile": 3.08,
+     "directions": "South on the trail to the footbridge at the bottom of the Lower Arroyo."
+    },
+    {
+     "from": "south",
      "to": "bridge",
-     "from_mile": 3.21,
-     "to_mile": 3.43,
-     "directions": "Arroyo Blvd and Arroyo Dr to the east end of the bridge."
+     "from_mile": 3.08,
+     "to_mile": 4.87,
+     "directions": "Cross and head back north on the east-bank trail. It's a different path from the one you came down, with the channel between them."
     },
     {
      "from": "bridge",
-     "to": "nsm",
-     "from_mile": 3.43,
-     "to_mile": 4.07,
-     "directions": "Holly St and Orange Grove Blvd, then a short spur west on Colorado Blvd."
+     "to": "vista",
+     "from_mile": 4.87,
+     "to_mile": 4.95,
+     "directions": "Up Arroyo Dr past the Vista del Arroyo bungalows."
     },
     {
-     "from": "nsm",
-     "to": "pmh",
-     "from_mile": 4.07,
-     "to_mile": 4.54,
-     "directions": "Orange Grove Blvd north to Walnut St."
+     "from": "vista",
+     "to": "fenyes",
+     "from_mile": 4.95,
+     "to_mile": 5.39,
+     "directions": "Holly St east, then the path to the Pasadena Museum of History."
     },
     {
-     "from": "pmh",
+     "from": "fenyes",
      "to": "gamble",
-     "from_mile": 4.54,
-     "to_mile": 4.69,
-     "directions": "One block north on Orange Grove; the Gamble House drive is just past."
+     "from_mile": 5.39,
+     "to_mile": 5.66,
+     "directions": "North on Orange Grove Blvd to the Gamble House drive."
     },
     {
      "from": "gamble",
-     "to": "tfk",
-     "from_mile": 4.69,
-     "to_mile": 5.49,
-     "directions": "East on Walnut St, south on St John Ave, then east on Colorado Blvd into Old Pasadena."
+     "to": "oldpas",
+     "from_mile": 5.66,
+     "to_mile": 6.76,
+     "directions": "Back south on Orange Grove Blvd (the old Millionaires' Row), past the Norton Simon's Rodins, then east on Colorado Blvd into Old Pasadena."
     },
     {
-     "from": "tfk",
-     "to": "castle",
-     "from_mile": 5.49,
-     "to_mile": 5.83,
-     "directions": "Colorado Blvd to Fair Oaks Ave, through Mercantile Place to Green St, then east to Raymond Ave."
+     "from": "oldpas",
+     "to": "lunch",
+     "from_mile": 6.76,
+     "to_mile": 6.77,
+     "directions": "Lunch is on Fair Oaks Ave half a block south."
     },
     {
-     "from": "castle",
-     "to": "tatsu",
-     "from_mile": 5.83,
-     "to_mile": 6.16,
-     "directions": "South on Raymond Ave. Tatsu is half a block east on Arroyo Pkwy if you'd rather eat here."
+     "from": "lunch",
+     "to": "bbt",
+     "from_mile": 6.77,
+     "to_mile": 7.02,
+     "directions": "Back up to Colorado Blvd and east to the alley behind the shops."
     },
     {
-     "from": "tatsu",
-     "to": "fillmore",
-     "from_mile": 6.16,
-     "to_mile": 6.64,
-     "directions": "Raymond Ave and Bellevue Dr to Fillmore station."
+     "from": "bbt",
+     "to": "cityhall",
+     "from_mile": 7.02,
+     "to_mile": 7.31,
+     "directions": "East on Union St and the paseo to Garfield Ave."
     },
     {
-     "from": "fillmore",
-     "to": "fop",
-     "from_mile": 6.64,
-     "to_mile": 7.99,
-     "directions": "Fair Oaks Ave south to Mission St."
+     "from": "cityhall",
+     "to": "pam",
+     "from_mile": 7.31,
+     "to_mile": 7.58,
+     "directions": "East along the Civic Center to Los Robles Ave."
     },
     {
-     "from": "fop",
+     "from": "pam",
+     "to": "playhouse",
+     "from_mile": 7.58,
+     "to_mile": 7.92,
+     "directions": "East on Colorado Blvd to El Molino Ave."
+    },
+    {
+     "from": "playhouse",
+     "to": "vromans",
+     "from_mile": 7.92,
+     "to_mile": 8.03,
+     "directions": "East on Colorado Blvd."
+    },
+    {
+     "from": "vromans",
+     "to": "bullocks",
+     "from_mile": 8.03,
+     "to_mile": 8.63,
+     "directions": "Colorado Blvd to Lake Ave, then south."
+    },
+    {
+     "from": "bullocks",
+     "to": "beckman",
+     "from_mile": 8.63,
+     "to_mile": 9.13,
+     "directions": "South on Lake Ave, east on Del Mar Blvd into Caltech's north end."
+    },
+    {
+     "from": "beckman",
+     "to": "seismo",
+     "from_mile": 9.13,
+     "to_mile": 9.2,
+     "directions": "West along the lawn to the Gene Pool's tiles."
+    },
+    {
+     "from": "seismo",
+     "to": "turtle",
+     "from_mile": 9.2,
+     "to_mile": 9.38,
+     "directions": "South through the Olive Walk area to the Throop garden."
+    },
+    {
+     "from": "turtle",
+     "to": "cannon",
+     "from_mile": 9.38,
+     "to_mile": 9.5,
+     "directions": "East along the Olive Walk."
+    },
+    {
+     "from": "cannon",
      "to": "finish",
-     "from_mile": 7.99,
-     "to_mile": 8.4,
-     "directions": "West on Mission St to the station."
+     "from_mile": 9.5,
+     "to_mile": 9.56,
+     "directions": "A few steps east to the Athenaeum."
     }
    ],
    "stops": [
-    {
-     "id": "meridian",
-     "name": "Meridian Iron Works (South Pasadena Historical Museum)",
-     "kind": "oddity",
-     "coord": [
-      -118.157387,
-      34.115162
-     ],
-     "dwell": [
-      2,
-      5
-     ],
-     "what": "An 1886 building that has been a general store and hotel, a railroad ticket office, a church, a bike shop, a Red Cross post, a Japanese school and an iron works. The city bought it in 1982; it has been a museum since 1987, with Cawston ostrich eggs inside.",
-     "look_for": "How close it sits to the A Line tracks.",
-     "photo": "From Meridian Ave with the tracks behind.",
-     "sat": "Exterior; inside Thu 4-8 only",
-     "sun": "Exterior; inside Thu 4-8 only",
-     "badges": [
-      "outdoor",
-      "always visible"
-     ],
-     "if_closed": "Weekend visits are exterior-only.",
-     "src": [
-      "meridian-ao"
-     ]
-    },
-    {
-     "id": "old-mill",
-     "name": "Busch Gardens: the Old Mill gate on Madeline Dr",
-     "kind": "anchor",
-     "coord": [
-      -118.161145,
-      34.126877
-     ],
-     "dwell": [
-      5,
-      8
-     ],
-     "what": "Adolphus Busch opened his gardens just after 1900. The Lower Gardens were free to the public from 1905 to 1920; the land later became houses. The Old Mill is now a private house, barely visible, but its whimsical entrance gate faces the Madeline Dr sidewalk. Original stone pillars stand uphill on Stoneridge Dr, just past the gate.",
-     "look_for": "The gate, then the stone pillars a few steps up Stoneridge Dr.",
-     "photo": "From the street, never from the driveway.",
-     "sat": "Street view only",
-     "sun": "Street view only",
-     "badges": [
-      "anchor",
-      "outdoor",
-      "always visible",
-      "private property"
-     ],
-     "if_closed": "It's a street view. Stay on the public sidewalk.",
-     "src": [
-      "busch-pbs"
-     ]
-    },
-    {
-     "id": "busch-marker",
-     "name": "Lower Gardens entrance marker",
-     "kind": "oddity",
-     "coord": [
-      -118.162564,
-      34.127667
-     ],
-     "dwell": [
-      3,
-      5
-     ],
-     "what": "Where the Lower Gardens ticket booth stood, at S Arroyo Blvd and Busch Garden Dr: an Arroyo-rock marker and rusted V-mesh fencing, with original paths beyond. The Busch Garden Dr, Place, Court and Lane signs and carved curbs mark the old grounds.",
-     "look_for": "The rock marker and the old fencing.",
-     "photo": "Pillar with the street sign.",
-     "sat": "Street view",
-     "sun": "Street view",
-     "badges": [
-      "outdoor",
-      "always visible"
-     ],
-     "if_closed": "Nothing to close.",
-     "src": [
-      "busch-pbs"
-     ]
-    },
-    {
-     "id": "casting",
-     "name": "Lower Arroyo casting pond",
-     "kind": "oddity",
-     "coord": [
-      -118.166649,
-      34.14002
-     ],
-     "dwell": [
-      5,
-      10
-     ],
-     "what": "A lighted fly-casting pond run by the Pasadena Casting Club, in use for more than 50 years. The Pasadena Roving Archers run the archery range just north, so stay on the trail there. There's a restroom near the pond and drinking fountains in the park.",
-     "look_for": "Casters practicing at floating rings, if anyone's out.",
-     "photo": "Across the pond to the Colorado Street Bridge.",
-     "sat": "Park dawn to dusk",
-     "sun": "Park dawn to dusk",
-     "badges": [
-      "outdoor",
-      "restrooms",
-      "water"
-     ],
-     "if_closed": "If the trail is muddy or closed, walk Arroyo Blvd above it.",
-     "src": [
-      "la-city",
-      "la-asf"
-     ]
-    },
-    {
-     "id": "casita",
-     "name": "La Casita del Arroyo",
-     "kind": "oddity",
-     "coord": [
-      -118.166443,
-      34.142466
-     ],
-     "dwell": [
-      5,
-      10
-     ],
-     "what": "A 1933 Pasadena Garden Club project by Myron Hunt, built from Arroyo boulders and lumber from the 1932 Olympics bicycle track. The garden, redone in 1988, includes a butterfly sanctuary.",
-     "look_for": "The boulder walls.",
-     "photo": "Garden path toward the cottage.",
-     "sat": "Garden, often open; building for events",
-     "sun": "Garden, often open; building for events",
-     "badges": [
-      "outdoor",
-      "free"
-     ],
-     "if_closed": "See the building from Arroyo Blvd.",
-     "src": [
-      "casita"
-     ]
-    },
-    {
-     "id": "bridge",
-     "name": "Colorado Street Bridge",
-     "kind": "oddity",
-     "coord": [
-      -118.164581,
-      34.144556
-     ],
-     "dwell": [
-      5,
-      10
-     ],
-     "what": "Opened with a parade Dec 13, 1913. 1,467 feet long, 11 arches, nearly 150 feet high, with a 52-degree curve. Closed for seismic work from 1989 to 1993.",
-     "look_for": "The curve from the east end.",
-     "photo": "From below in the Arroyo earlier, or along the deck from the east end.",
-     "sat": "Open",
-     "sun": "Open",
-     "badges": [
-      "outdoor",
-      "always visible"
-     ],
-     "if_closed": "View it from the casting pond.",
-     "src": [
-      "csb-pbs",
-      "csb-w"
-     ]
-    },
-    {
-     "id": "nsm",
-     "name": "Norton Simon Museum",
-     "kind": "popin",
-     "coord": [
-      -118.159149,
-      34.14625
-     ],
-     "dwell": [
-      45,
-      75
-     ],
-     "not_before": "12:00",
-     "what": "Major European and South Asian art collection, with a sculpture garden. Adults $20, seniors $15, 18 and under and students free. Free lot.",
-     "look_for": "The garden pond out back.",
-     "photo": "Rodin sculptures out front.",
-     "sat": "12-7 (last entry 6:15)",
-     "sun": "12-5 (last entry 4:15)",
-     "holiday": "Closed Tue-Wed, plus Dec 25, Dec 31 and Jan 1. Open Tue Dec 29 and Wed Dec 30, 12-5. The Garden Cafe inside closes 15 minutes before the museum.",
-     "badges": [
-      "ticket $20",
-      "indoor"
-     ],
-     "if_closed": "Pasadena Museum of History is a few minutes ahead.",
-     "src": [
-      "nsm"
-     ]
-    },
-    {
-     "id": "pmh",
-     "name": "Pasadena Museum of History",
-     "kind": "popin",
-     "coord": [
-      -118.160965,
-      34.149424
-     ],
-     "dwell": [
-      15,
-      30
-     ],
-     "not_before": "12:00",
-     "what": "Galleries of local history next to the 1906 F\u00e9nyes Mansion. Galleries $9 (seniors $7). Mansion tours are $22 by advance registration.",
-     "look_for": "The mansion's porch.",
-     "photo": "Mansion from the drive.",
-     "sat": "Galleries 12-5",
-     "sun": "Galleries 12-5",
-     "holiday": "Closed Dec 24-25 and major holidays. Rose Bowl events can change hours.",
-     "badges": [
-      "ticket $9",
-      "indoor"
-     ],
-     "if_closed": "Gamble House grounds are next.",
-     "src": [
-      "pmh"
-     ]
-    },
-    {
-     "id": "gamble",
-     "name": "The Gamble House",
-     "kind": "popin",
-     "coord": [
-      -118.160751,
-      34.151678
-     ],
-     "dwell": [
-      10,
-      15
-     ],
-     "what": "A 1908 Greene and Greene Craftsman house. The inside is by guided tour only; buy ahead, or try for walk-up seats at the bookstore. The grounds and exterior are open to wander.",
-     "look_for": "The front door's stained glass tree.",
-     "photo": "From the lawn, the whole low roofline.",
-     "sat": "Tours; bookstore 10-4",
-     "sun": "Tours; bookstore 10-4",
-     "holiday": "Closed Mon and Wed, Thanksgiving, Christmas and New Year's Day. Holiday open house Sat Dec 26, 11-3.",
-     "badges": [
-      "ticket",
-      "indoor",
-      "advance tickets"
-     ],
-     "if_closed": "Grounds and exterior are open on touring days.",
-     "src": [
-      "gamble"
-     ]
-    },
-    {
-     "id": "tfk",
-     "name": "True Food Kitchen (lunch)",
-     "kind": "food",
-     "coord": [
-      -118.153893,
-      34.145603
-     ],
-     "dwell": [
-      35,
-      50
-     ],
-     "what": "Lunch on Colorado Blvd in Old Pasadena, at 168 W Colorado. The restaurant's own page marks the Ancient Grain Bowl vegan. It's open straight through the afternoon, so a late lunch is fine.",
-     "look_for": "One Colorado's courtyard and alleys a block east.",
-     "photo": "Colorado Blvd storefronts looking east.",
-     "sat": "10 am-10 pm",
-     "sun": "10 am-9 pm",
-     "badges": [
-      "vegan main",
-      "food"
-     ],
-     "vegan": "Ancient Grain Bowl",
-     "if_closed": "Tatsu Ramen on Arroyo Pkwy is half a mile on (confirm the vegan bowl).",
-     "src": [
-      "tfk"
-     ]
-    },
     {
      "id": "castle",
      "name": "Castle Green",
@@ -657,10 +758,10 @@
       34.143946
      ],
      "dwell": [
-      2,
+      3,
       5
      ],
-     "what": "A Moorish-style former hotel building at 99 S Raymond Ave, now private residences. Exterior only; it opens for a holiday tour (Dec 13 this year) and a spring tour.",
+     "what": "A Moorish-style former hotel at 99 S Raymond Ave, now private residences. It opens to visitors only for a holiday tour and a spring tour.",
      "look_for": "The towers and the long verandas.",
      "photo": "From Raymond Ave, looking north.",
      "sat": "Exterior",
@@ -675,141 +776,683 @@
      ]
     },
     {
-     "id": "tatsu",
-     "name": "Tatsu Ramen (fallback)",
-     "kind": "food",
+     "id": "ambassador",
+     "name": "Ambassador College, the Worldwide Church of God's old campus",
+     "kind": "oddity",
      "coord": [
-      -118.147865,
-      34.139975
+      -118.156478,
+      34.14328
      ],
      "dwell": [
-      0,
-      0
+      5,
+      10
      ],
-     "what": "Fallback lunch. The Hippie Ramen (tofu, spinach, green onion) is described as vegan by one guide; another says to check the ingredients. Ask before ordering.",
-     "look_for": "",
-     "photo": "",
-     "sat": "11 am-2 am",
-     "sun": "11 am-midnight",
+     "what": "Herbert W. Armstrong moved his Worldwide Church of God here in 1947 and built a college to train ministers. Ambassador Auditorium, from the 1970s, hosted Pavarotti and Ella Fitzgerald; it now belongs to Harvest Rock Church. Most of the campus was torn down for apartments, but the auditorium, its reflecting pool and the Merritt mansion remain, with parts of Garrett Eckbo's landscape.",
+     "look_for": "The auditorium's columns over the reflecting pool.",
+     "photo": "The auditorium across the pool.",
+     "sat": "Grounds from the street",
+     "sun": "Grounds from the street",
      "badges": [
-      "food",
-      "fallback",
-      "confirm vegan"
+      "outdoor",
+      "private property"
      ],
-     "if_closed": "Walk on; the route passes more restaurants on Fair Oaks Ave.",
+     "if_closed": "Stay on the public sidewalk if the gates are closed.",
      "src": [
-      "tatsu-sg",
-      "tatsu"
+      "ambassador-ao",
+      "ambassador-tclf",
+      "ambassador-w"
      ]
     },
     {
-     "id": "fillmore",
-     "name": "Fillmore station",
-     "kind": "transit",
+     "id": "tournament",
+     "name": "Tournament House and Wrigley Gardens",
+     "kind": "outdoor",
      "coord": [
-      -118.147995,
-      34.133101
+      -118.16,
+      34.1396
      ],
      "dwell": [
-      0,
-      0
+      5,
+      10
      ],
-     "what": "A Line station. The cut ends here.",
-     "look_for": "",
-     "photo": "",
-     "sat": "Trains",
-     "sun": "Trains",
+     "what": "William Wrigley Jr.'s mansion, now the Tournament of Roses headquarters. The gardens are a city park, open sunrise to sunset every day. The house is tour-only, on Thursdays in season.",
+     "look_for": "The rose garden and fountain on the Orange Grove side.",
+     "photo": "The pink mansion from the fountain.",
+     "sat": "Gardens sunrise-sunset",
+     "sun": "Gardens sunrise-sunset",
      "badges": [
-      "transit"
+      "outdoor",
+      "free"
      ],
-     "if_closed": "Del Mar station is one stop north.",
+     "if_closed": "If parade setup closes the gardens, see the house from Orange Grove Blvd.",
      "src": [
-      "metro-a"
+      "wrigley",
+      "th-tours"
      ]
     },
     {
-     "id": "fop",
-     "name": "Fair Oaks Pharmacy",
+     "id": "casita",
+     "name": "La Casita del Arroyo",
+     "kind": "oddity",
+     "coord": [
+      -118.166443,
+      34.142466
+     ],
+     "dwell": [
+      5,
+      8
+     ],
+     "what": "A 1933 Pasadena Garden Club cottage by Myron Hunt, built from Arroyo boulders and lumber from the 1932 Olympics bicycle track. The garden includes a butterfly sanctuary.",
+     "look_for": "The boulder walls.",
+     "photo": "Garden path toward the cottage.",
+     "sat": "Garden, often open",
+     "sun": "Garden, often open",
+     "badges": [
+      "outdoor",
+      "free"
+     ],
+     "if_closed": "See the building from Arroyo Blvd.",
+     "src": [
+      "casita"
+     ]
+    },
+    {
+     "id": "casting",
+     "name": "Lower Arroyo casting pond",
+     "kind": "oddity",
+     "coord": [
+      -118.166649,
+      34.14002
+     ],
+     "dwell": [
+      5,
+      8
+     ],
+     "what": "A lighted fly-casting pond run by the Pasadena Casting Club. Casters practice by dropping lines into floating rings. Restroom near the pond.",
+     "look_for": "Casters at the rings, if anyone's out.",
+     "photo": "Across the pond to the Colorado Street Bridge.",
+     "sat": "Dawn to dusk",
+     "sun": "Dawn to dusk",
+     "badges": [
+      "outdoor",
+      "restrooms",
+      "water"
+     ],
+     "if_closed": "If the trail is muddy, walk Arroyo Blvd above it.",
+     "src": [
+      "la-city",
+      "la-asf"
+     ]
+    },
+    {
+     "id": "archers",
+     "name": "Pasadena Roving Archers range",
+     "kind": "oddity",
+     "coord": [
+      -118.1679,
+      34.137
+     ],
+     "dwell": [
+      3,
+      8
+     ],
+     "what": "The club has shot here since 1935. Member Howard Hill was the archery coach and trick shooter for Errol Flynn's The Adventures of Robin Hood (1938), filmed partly in the Lower Arroyo. The range is on the National Register. Saturday-morning classes run on the range.",
+     "look_for": "Target butts and archers in the trees. Stay on the trail.",
+     "photo": "None while people are shooting.",
+     "sat": "Range active",
+     "sun": "Range active",
+     "badges": [
+      "outdoor",
+      "stay on trail"
+     ],
+     "if_closed": "Nothing to close; keep to the trail.",
+     "src": [
+      "pra",
+      "pra-nr"
+     ]
+    },
+    {
+     "id": "laloma",
+     "name": "Under La Loma Bridge",
+     "kind": "outdoor",
+     "coord": [
+      -118.1668,
+      34.1335
+     ],
+     "dwell": [
+      2,
+      4
+     ],
+     "what": "A 1914 concrete arch bridge, the Colorado Street Bridge's \"little sister\", renovated 2015-17. The trail runs beneath it.",
+     "look_for": "The open spandrels from below.",
+     "photo": "Up through the arches.",
+     "sat": "Trail",
+     "sun": "Trail",
+     "badges": [
+      "outdoor"
+     ],
+     "if_closed": "Nothing to close.",
+     "src": [
+      "laloma"
+     ]
+    },
+    {
+     "id": "south",
+     "name": "South end of the Lower Arroyo",
+     "kind": "outdoor",
+     "coord": [
+      -118.1664,
+      34.1252
+     ],
+     "dwell": [
+      3,
+      5
+     ],
+     "what": "The bottom of the loop, below the hillside that was Adolphus Busch's gardens from about 1905 to 1920. The two trails meet at the footbridge here.",
+     "look_for": "The wooded slope on the east side: that was the Lower Gardens.",
+     "photo": "North up the channel.",
+     "sat": "Trail",
+     "sun": "Trail",
+     "badges": [
+      "outdoor"
+     ],
+     "if_closed": "Turn around and take the same trail back.",
+     "src": [
+      "busch-pbs",
+      "la-asf"
+     ]
+    },
+    {
+     "id": "bridge",
+     "name": "Colorado Street Bridge, from below",
+     "kind": "oddity",
+     "coord": [
+      -118.164581,
+      34.144556
+     ],
+     "dwell": [
+      5,
+      8
+     ],
+     "what": "Opened Dec 13, 1913: 1,467 feet long, 11 arches, nearly 150 feet high, with a 52-degree curve. You walk under it on Arroyo Blvd.",
+     "look_for": "The curve.",
+     "photo": "Straight up from Arroyo Blvd.",
+     "sat": "Open",
+     "sun": "Open",
+     "badges": [
+      "outdoor",
+      "always visible"
+     ],
+     "if_closed": "Nothing to close.",
+     "src": [
+      "csb-pbs"
+     ]
+    },
+    {
+     "id": "vista",
+     "name": "Vista del Arroyo: hotel, army hospital, federal court",
+     "kind": "oddity",
+     "coord": [
+      -118.1638,
+      34.1452
+     ],
+     "dwell": [
+      3,
+      5
+     ],
+     "what": "A hotel since 1882, rebuilt in the 1920s with a six-story bell tower in 1931. The Army made it McCornack General Hospital from 1943 to 1949; since 1985 it's the Ninth Circuit's courthouse. Myron Hunt designed some of the bungalows along Arroyo Dr.",
+     "look_for": "The tiled dome on the tower.",
+     "photo": "The tower over the bridge.",
+     "sat": "Exterior",
+     "sun": "Exterior",
+     "badges": [
+      "outdoor",
+      "always visible"
+     ],
+     "if_closed": "It's a street view.",
+     "src": [
+      "vista-w",
+      "vista-gsa"
+     ]
+    },
+    {
+     "id": "fenyes",
+     "name": "Fenyes Mansion (Pasadena Museum of History)",
      "kind": "popin",
      "coord": [
-      -118.150536,
-      34.116053
+      -118.160965,
+      34.149424
      ],
      "dwell": [
-      15,
-      25
+      5,
+      15
      ],
-     "what": "Founded in 1915 as South Pasadena Pharmacy, with a soda fountain from the Route 66 era. 1526 Mission St.",
-     "look_for": "The fountain counter.",
-     "photo": "The storefront on Mission St.",
-     "sat": "9-9 (2017 listing)",
-     "sun": "10-7 (2017 listing)",
+     "what": "A 1906 mansion on Orange Grove Blvd's old Millionaires' Row, now the history museum. Galleries $9. Mansion tours are $22, booked ahead.",
+     "look_for": "The porch.",
+     "photo": "The mansion from the drive.",
+     "sat": "Galleries 12-5",
+     "sun": "Galleries 12-5",
+     "badges": [
+      "ticket $9",
+      "indoor"
+     ],
+     "if_closed": "Before noon it's a grounds stop.",
+     "src": [
+      "pmh"
+     ],
+     "holiday": "Closed Dec 24-25 and major holidays."
+    },
+    {
+     "id": "gamble",
+     "name": "The Gamble House",
+     "kind": "popin",
+     "coord": [
+      -118.160751,
+      34.151678
+     ],
+     "dwell": [
+      5,
+      10
+     ],
+     "what": "A 1908 Greene and Greene Craftsman house. Inside by guided tour only (buy ahead); the grounds are open to wander.",
+     "look_for": "The front door's stained-glass tree.",
+     "photo": "The low roofline from the lawn.",
+     "sat": "Tours; bookstore 10-4",
+     "sun": "Tours; bookstore 10-4",
+     "badges": [
+      "ticket",
+      "advance tickets"
+     ],
+     "if_closed": "Grounds and exterior are open on touring days.",
+     "src": [
+      "gamble"
+     ],
+     "holiday": "Closed Mon and Wed, Christmas and New Year's Day."
+    },
+    {
+     "id": "oldpas",
+     "name": "Old Pasadena: Mercantile Place and the alleys",
+     "kind": "outdoor",
+     "coord": [
+      -118.15072,
+      34.14466
+     ],
+     "dwell": [
+      5,
+      10
+     ],
+     "what": "Old Pasadena's brick blocks with a network of named alleys and courtyards behind them. Cut through rather than walking Colorado Blvd.",
+     "look_for": "The named alleys behind the storefronts.",
+     "photo": "Down Mercantile Place.",
+     "sat": "Street",
+     "sun": "Street",
+     "badges": [
+      "outdoor"
+     ],
+     "if_closed": "Nothing to close.",
+     "src": []
+    },
+    {
+     "id": "lunch",
+     "name": "All India Cafe (lunch)",
+     "kind": "food",
+     "coord": [
+      -118.1503,
+      34.1446
+     ],
+     "dwell": [
+      35,
+      45
+     ],
+     "what": "Family-run Indian restaurant at 39 S Fair Oaks Ave, serving lunch and dinner. Visit Pasadena lists naturally vegan dishes such as aloo gobi and Nirvana Tofu.",
+     "look_for": "",
+     "photo": "",
+     "sat": "Lunch and dinner",
+     "sun": "Lunch and dinner",
+     "badges": [
+      "food",
+      "local"
+     ],
+     "if_closed": "Father Nature Lavash Bistro, 17 N De Lacey Ave, a block away (second-generation, vegan options).",
+     "src": [
+      "allindia",
+      "vegan-pas"
+     ],
+     "vegan": "Aloo gobi or Nirvana Tofu"
+    },
+    {
+     "id": "bbt",
+     "name": "Big Bang Theory Way",
+     "kind": "oddity",
+     "coord": [
+      -118.1482,
+      34.1462
+     ],
+     "dwell": [
+      2,
+      3
+     ],
+     "what": "An Old Pasadena alley that the city named for the show in 2017, for its 200th episode. The show was set in Pasadena.",
+     "look_for": "The street sign.",
+     "photo": "The sign, with the alley behind.",
+     "sat": "Alley",
+     "sun": "Alley",
+     "badges": [
+      "outdoor",
+      "always visible"
+     ],
+     "if_closed": "Nothing to close.",
+     "src": [
+      "bbt-wb",
+      "bbt-cbs"
+     ]
+    },
+    {
+     "id": "cityhall",
+     "name": "City Hall and the Robinson heads",
+     "kind": "oddity",
+     "coord": [
+      -118.1443,
+      34.1476
+     ],
+     "dwell": [
+      10,
+      15
+     ],
+     "what": "City Hall (1927) by Bakewell and Brown, who designed San Francisco's, is built around a courtyard with a Baroque fountain. Across Garfield Ave, ten-foot bronze heads of Jackie Robinson and his brother Mack (1997). Mack's faces City Hall, since he stayed in Pasadena; Jackie's faces east, toward Brooklyn. A CD-ROM about the brothers hangs inside each head.",
+     "look_for": "The hair: runners in Mack's, \"UCLA\" in Jackie's.",
+     "photo": "The heads with the dome behind.",
+     "sat": "Heads always; courtyard if open",
+     "sun": "Heads always; courtyard if open",
+     "badges": [
+      "outdoor",
+      "free"
+     ],
+     "if_closed": "If the courtyard is gated, the dome and heads are from the street.",
+     "src": [
+      "cityhall",
+      "robinson"
+     ]
+    },
+    {
+     "id": "pam",
+     "name": "USC Pacific Asia Museum",
+     "kind": "popin",
+     "coord": [
+      -118.14122,
+      34.1467
+     ],
+     "dwell": [
+      30,
+      40
+     ],
+     "what": "Grace Nicholson's 1920s gallery, built in the style of a Chinese imperial palace around a courtyard garden with a pool. Asian and Pacific art inside. $15; second Sunday free.",
+     "look_for": "The courtyard and the roof ornaments.",
+     "photo": "The courtyard from the gallery doors.",
+     "sat": "11-5",
+     "sun": "11-5",
+     "badges": [
+      "ticket $15",
+      "indoor"
+     ],
+     "if_closed": "See the facade and courtyard gate from Los Robles Ave.",
+     "src": [
+      "pam",
+      "pam-w"
+     ],
+     "not_before": "11:00",
+     "holiday": "Closed Mon-Tue, Christmas Day, New Year's Eve and New Year's Day."
+    },
+    {
+     "id": "playhouse",
+     "name": "Pasadena Playhouse",
+     "kind": "oddity",
+     "coord": [
+      -118.13728,
+      34.14513
+     ],
+     "dwell": [
+      3,
+      5
+     ],
+     "what": "A Spanish Colonial Revival theater from 1925, the official State Theatre of California since 1937. Dustin Hoffman, Gene Hackman and Raymond Burr trained here.",
+     "look_for": "The courtyard off El Molino Ave.",
+     "photo": "The tower from the courtyard.",
+     "sat": "Courtyard",
+     "sun": "Courtyard",
+     "badges": [
+      "outdoor"
+     ],
+     "if_closed": "It's a facade stop.",
+     "src": [
+      "playhouse-w"
+     ]
+    },
+    {
+     "id": "vromans",
+     "name": "Vroman's Bookstore",
+     "kind": "popin",
+     "coord": [
+      -118.13615,
+      34.14621
+     ],
+     "dwell": [
+      10,
+      15
+     ],
+     "what": "Opened in 1894 by Adam Clark Vroman, also a photographer of the American West and Native Americans. After a two-year search for a buyer, the longtime owner announced its sale to a Pasadena native.",
+     "look_for": "",
+     "photo": "",
+     "sat": "Open",
+     "sun": "Open",
      "badges": [
       "indoor",
-      "hours to recheck"
+      "free"
      ],
-     "if_closed": "Finish at the station two blocks west. Call (626) 799-1414 to check hours.",
+     "if_closed": "Keep walking east.",
      "src": [
-      "fop-w",
-      "fop-lac",
-      "fop-dv",
-      "fop-sp"
+      "vromans-w"
+     ]
+    },
+    {
+     "id": "bullocks",
+     "name": "Bullock's Pasadena",
+     "kind": "oddity",
+     "coord": [
+      -118.1323,
+      34.1403
+     ],
+     "dwell": [
+      3,
+      5
+     ],
+     "what": "A 1947 Late Moderne department store by Wurdeman and Becket, one of the first built for shoppers who drove, with a conveyor that carried purchases out to the parking lot. Still a Macy's; not on the 2026 closing list.",
+     "look_for": "The long curved corners on Lake Ave.",
+     "photo": "From across Lake Ave.",
+     "sat": "Store hours",
+     "sun": "Store hours",
+     "badges": [
+      "outdoor",
+      "always visible"
+     ],
+     "if_closed": "It's a facade stop.",
+     "src": [
+      "bullocks-w",
+      "bullocks-lac",
+      "macys-2026"
+     ]
+    },
+    {
+     "id": "beckman",
+     "name": "Beckman Auditorium",
+     "kind": "oddity",
+     "coord": [
+      -118.12553,
+      34.13918
+     ],
+     "dwell": [
+      3,
+      5
+     ],
+     "what": "Caltech's round, white \"wedding cake\" auditorium. The campus is open to walk; Caltech publishes a self-guided tour, and the rest of the stops follow it.",
+     "look_for": "The round, tiered shape.",
+     "photo": "From the lawn to the north.",
+     "sat": "Campus",
+     "sun": "Campus",
+     "badges": [
+      "outdoor"
+     ],
+     "if_closed": "Nothing to close.",
+     "src": [
+      "caltech-tour",
+      "caltech-visit"
+     ]
+    },
+    {
+     "id": "seismo",
+     "name": "The Gene Pool and the Seismo Lab",
+     "kind": "oddity",
+     "coord": [
+      -118.12666,
+      34.1388
+     ],
+     "dwell": [
+      3,
+      5
+     ],
+     "what": "Tiles in the pool outside the biology building form a double helix. Nearby, the Seismological Laboratory, where the earthquake magnitude scale was invented, and where Clair Patterson's lead measurements exposed leaded gasoline.",
+     "look_for": "The helix in the tiles.",
+     "photo": "Over the pool.",
+     "sat": "Campus",
+     "sun": "Campus",
+     "badges": [
+      "outdoor"
+     ],
+     "if_closed": "Nothing to close.",
+     "src": [
+      "caltech-tour"
+     ]
+    },
+    {
+     "id": "turtle",
+     "name": "Throop garden turtle pond",
+     "kind": "outdoor",
+     "coord": [
+      -118.12486,
+      34.13702
+     ],
+     "dwell": [
+      5,
+      8
+     ],
+     "what": "A shady garden pond with turtles and boulders.",
+     "look_for": "Turtles on the rocks.",
+     "photo": "Turtles on the rocks.",
+     "sat": "Campus",
+     "sun": "Campus",
+     "badges": [
+      "outdoor"
+     ],
+     "if_closed": "Nothing to close.",
+     "src": [
+      "caltech-tour"
+     ]
+    },
+    {
+     "id": "cannon",
+     "name": "Fleming Cannon",
+     "kind": "oddity",
+     "coord": [
+      -118.12312,
+      34.13681
+     ],
+     "dwell": [
+      2,
+      3
+     ],
+     "what": "A 1.3-ton Franco-Prussian War cannon on the Olive Walk.",
+     "look_for": "The inscriptions.",
+     "photo": "Down the barrel along the Olive Walk.",
+     "sat": "Campus",
+     "sun": "Campus",
+     "badges": [
+      "outdoor"
+     ],
+     "if_closed": "Nothing to close.",
+     "src": [
+      "caltech-tour"
+     ]
+    },
+    {
+     "id": "busch",
+     "name": "Busch Gardens: the Lower Gardens marker and the Old Mill gate",
+     "kind": "oddity",
+     "coord": [
+      -118.162564,
+      34.127667
+     ],
+     "dwell": [
+      8,
+      12
+     ],
+     "what": "Adolphus Busch's gardens were free to the public from 1905 to 1920 and later became houses. An Arroyo-rock marker and rusted fencing stand where the ticket booth was, at Arroyo Blvd and Busch Garden Dr. A block east on Madeline Dr, the Old Mill's gate faces the sidewalk.",
+     "look_for": "The rock marker, then the gate.",
+     "photo": "From the street, never the driveway.",
+     "sat": "Street view",
+     "sun": "Street view",
+     "badges": [
+      "outdoor",
+      "private property"
+     ],
+     "if_closed": "It's a street view.",
+     "src": [
+      "busch-pbs"
      ]
     }
    ],
    "food": [
     {
-     "name": "True Food Kitchen",
-     "where": "168 W Colorado Blvd, mile ~5.6",
-     "main": "Ancient Grain Bowl (marked vegan by the restaurant)",
-     "hours": "Sat 10-10, Sun 10-9",
+     "name": "All India Cafe",
+     "where": "39 S Fair Oaks Ave, Old Pasadena, mile 6.8",
+     "main": "Aloo gobi or Nirvana Tofu",
+     "hours": "Lunch and dinner",
      "src": [
-      "tfk"
+      "allindia",
+      "vegan-pas"
      ],
-     "note": "Main lunch stop. Weekend brunch rush is 10:30-12:30, before you arrive."
+     "note": "Family-run."
     },
     {
-     "name": "Tatsu Ramen",
-     "where": "319 S Arroyo Pkwy, mile ~6.2",
-     "main": "Hippie Ramen (ask; sources disagree on whether it's fully vegan)",
-     "hours": "Sat 11 am-2 am, Sun 11 am-midnight",
+     "name": "Father Nature Lavash Bistro",
+     "where": "17 N De Lacey Ave, a block from the route",
+     "main": "Falafel wraps and other vegan options",
+     "hours": "Check hours",
      "src": [
-      "tatsu-sg",
-      "tatsu"
+      "fathernature",
+      "vegan-pas"
      ],
-     "note": "Fallback."
-    },
-    {
-     "name": "Norton Simon Garden Cafe",
-     "where": "Inside the museum, mile ~4.1",
-     "main": "Menu not checked; snack stop only",
-     "hours": "Closes 15 min before the museum",
-     "src": [
-      "nsm"
-     ],
-     "note": "Outside food isn't allowed in the museum."
+     "note": "Second-generation, quick-serve."
     }
    ],
    "water": [
     {
-     "mile_hint": 2.7,
-     "text": "Drinking fountains in the Lower Arroyo and a restroom near the casting pond."
+     "mile_hint": 0.0,
+     "text": "Use a restroom before you start; the next sure one is at the casting pond."
     },
     {
-     "mile_hint": 4.07,
-     "text": "Norton Simon restrooms (ticketed)."
+     "mile_hint": 2.0,
+     "text": "Restroom and fountains by the casting pond. Nothing else on the trail loop."
     },
     {
-     "mile_hint": 5.55,
-     "text": "True Food Kitchen and the rest of Old Pasadena (customers)."
+     "mile_hint": 6.8,
+     "text": "Restrooms at lunch, for customers."
     }
    ],
    "recheck": [
-    "Gamble House tour tickets for your day.",
-    "Norton Simon hours (closed Tue-Wed, holidays).",
-    "Fair Oaks Pharmacy weekend hours (newest listing found is from 2017): (626) 799-1414.",
-    "Tatsu's Hippie Ramen ingredients if you plan to eat there.",
-    "Lower Arroyo trail conditions after rain."
+    "All India Cafe's hours for your day.",
+    "Rose Parade bleacher closures on Orange Grove and Colorado if you go between Christmas and early January.",
+    "The Lower Arroyo after heavy rain: the trail gets muddy and the channel crossings can flood.",
+    "Gamble House tour tickets if you want to go inside."
    ]
   }
  ],
@@ -1172,6 +1815,282 @@
    "title": "A Line",
    "url": "https://www.metro.net/a-line/",
    "publisher": "LA Metro",
+   "checked": "2026-12-21"
+  },
+  "whittier-hist": {
+   "title": "A Brief History of Whittier to 1970",
+   "url": "https://www.cityofwhittier.org/government/community-development/planning-services/historic-preservation/a-brief-history-of-whittier-to-1970",
+   "publisher": "City of Whittier",
+   "checked": "2026-12-21"
+  },
+  "hellman": {
+   "title": "Hellman Park",
+   "url": "https://www.habitatauthority.org/trails/hellman-park/",
+   "publisher": "Puente Hills Habitat Preservation Authority",
+   "checked": "2026-12-21"
+  },
+  "ph-hours": {
+   "title": "Trail Hours & Maps",
+   "url": "https://www.habitatauthority.org/explore/trail-hours-maps/",
+   "publisher": "Puente Hills Habitat Preservation Authority",
+   "checked": "2026-12-21"
+  },
+  "turnbull-hm": {
+   "title": "Robert Turnbull, the namesake of Turnbull Canyon (Mar 2022)",
+   "url": "https://homesteadmuseum.blog/2022/03/23/a-well-known-character-about-town-robert-turnbull-the-namesake-of-turnbull-canyon-puente-hills/",
+   "publisher": "Homestead Museum blog",
+   "checked": "2026-12-21"
+  },
+  "turnbull-sb": {
+   "title": "SGV Hikes and Bikes: Turnbull Canyon (May 2024)",
+   "url": "https://la.streetsblog.org/2024/05/31/sgv-hikes-and-bikes-turnbull-canyon",
+   "publisher": "Streetsblog LA",
+   "checked": "2026-12-21"
+  },
+  "turnbull-w": {
+   "title": "Turnbull Canyon",
+   "url": "https://en.wikipedia.org/wiki/Turnbull_Canyon",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "rosehills-w": {
+   "title": "Rose Hills Memorial Park",
+   "url": "https://en.wikipedia.org/wiki/Rose_Hills_Memorial_Park",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "skyline": {
+   "title": "Schabarum-Skyline Trail quick guide",
+   "url": "https://trails.lacounty.gov/Files/QuickGuide/SchabarumSkyline.pdf",
+   "publisher": "LA County Trails",
+   "checked": "2026-12-21"
+  },
+  "nike-conn": {
+   "title": "Schabarum-Skyline Nike Missile Site Connector",
+   "url": "https://trails.lacounty.gov/Trail/269/schabarum-skyline-nike-missile-site-connector",
+   "publisher": "LA County Trails",
+   "checked": "2026-12-21"
+  },
+  "nike-ed": {
+   "title": "Nike missile locations: California (LA-14)",
+   "url": "https://ed-thelen.org/loc-c.html",
+   "publisher": "Ed Thelen's Nike Missile site",
+   "checked": "2026-12-21"
+  },
+  "landfill": {
+   "title": "Puente Hills Landfill Park",
+   "url": "https://parks.lacounty.gov/?p=30176",
+   "publisher": "LA County Parks",
+   "checked": "2026-12-21"
+  },
+  "landfill-npr": {
+   "title": "Closing America's largest landfill (Feb 2014)",
+   "url": "https://www.npr.org/2014/02/22/280750148/closing-americas-largest-landfill-without-taking-out-the-trash",
+   "publisher": "NPR",
+   "checked": "2026-12-21"
+  },
+  "hsilai": {
+   "title": "Hsi Lai Temple: Visiting Us",
+   "url": "https://hsilai-website-en.vercel.app/visit/home",
+   "publisher": "Hsi Lai Temple",
+   "checked": "2026-12-21"
+  },
+  "hsilai-w": {
+   "title": "Hsi Lai Temple",
+   "url": "https://en.wikipedia.org/wiki/Hsi_Lai_Temple",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "hsilai-ao": {
+   "title": "Hsi Lai Temple",
+   "url": "https://atlasobscura.com/places/hsi-lai-buddhist-temple",
+   "publisher": "Atlas Obscura",
+   "checked": "2026-12-21"
+  },
+  "hsilai-pbs": {
+   "title": "The best vegetarian Chinese food in LA County is at a Buddhist monastery (2017)",
+   "url": "https://www.pbssocal.org/shows/the-migrant-kitchen/the-best-vegetarian-chinese-food-in-los-angeles-county-is-at-a-buddhist-monastery",
+   "publisher": "PBS SoCal",
+   "checked": "2026-12-21"
+  },
+  "hsilai-laist": {
+   "title": "How Hsi Lai Temple became a community (Jul 2018)",
+   "url": "https://laist.com/news/food/hsi-lai-temple-buddhist-site-became-a-community",
+   "publisher": "LAist",
+   "checked": "2026-12-21"
+  },
+  "meetup-hl": {
+   "title": "Skyline Trail / Buddhist Temple hike (Mar 2026)",
+   "url": "https://www.meetup.com/ieadventurers/events/311127822",
+   "publisher": "Meetup event listing",
+   "checked": "2026-12-21"
+  },
+  "shaman": {
+   "title": "Modern Shaman, Uptown Whittier: menu and hours",
+   "url": "https://www.toasttab.com/local/order/modern-shaman/r-96ed646d-39d0-437c-898a-4b5f3c5abc34",
+   "publisher": "Modern Shaman (ordering page)",
+   "checked": "2026-12-21"
+  },
+  "gardenfresh": {
+   "title": "Garden Fresh Vegan",
+   "url": "https://vegoutmag.com/food-and-drink/garden-fresh-vegan/",
+   "publisher": "VegOut",
+   "checked": "2026-12-21"
+  },
+  "ambassador-ao": {
+   "title": "Worldwide Church of God Historical Site",
+   "url": "https://atlasobscura.com/places/worldwide-church-of-god-historical-site",
+   "publisher": "Atlas Obscura",
+   "checked": "2026-12-21"
+  },
+  "ambassador-tclf": {
+   "title": "Ambassador College",
+   "url": "https://www.tclf.org/landscapes/ambassador-college",
+   "publisher": "The Cultural Landscape Foundation",
+   "checked": "2026-12-21"
+  },
+  "ambassador-w": {
+   "title": "Ambassador Auditorium",
+   "url": "https://en.wikipedia.org/wiki/Ambassador_Auditorium",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "wrigley": {
+   "title": "Wrigley Gardens",
+   "url": "https://www.cityofpasadena.net/parks-and-rec/parks/wrigley-gardens/",
+   "publisher": "City of Pasadena",
+   "checked": "2026-12-21"
+  },
+  "th-tours": {
+   "title": "Free public tours of the Tournament House (2026)",
+   "url": "https://tournamentofroses.com/2026housetours/",
+   "publisher": "Tournament of Roses",
+   "checked": "2026-12-21"
+  },
+  "pra": {
+   "title": "Archery in the Lower Arroyo",
+   "url": "https://rovingarchers.com/history",
+   "publisher": "Pasadena Roving Archers",
+   "checked": "2026-12-21"
+  },
+  "pra-nr": {
+   "title": "Pasadena Roving Archers to celebrate addition to National Register of Historic Places (Oct 2021)",
+   "url": "https://heysocal.com/2021/10/21/pasadena-roving-archers-to-celebrate-addition-to-national-register-of-historic-places",
+   "publisher": "Pasadena Now / HeySoCal",
+   "checked": "2026-12-21"
+  },
+  "laloma": {
+   "title": "La Loma Bridge",
+   "url": "https://en.wikipedia.org/wiki/La_Loma_Bridge",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "vista-w": {
+   "title": "Richard H. Chambers United States Court of Appeals",
+   "url": "https://en.wikipedia.org/wiki/Richard_H._Chambers_United_States_Court_of_Appeals",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "vista-gsa": {
+   "title": "Richard H. Chambers U.S. Court of Appeals, Pasadena",
+   "url": "https://gsa.gov/node/161422",
+   "publisher": "U.S. General Services Administration",
+   "checked": "2026-12-21"
+  },
+  "bbt-wb": {
+   "title": "The City of Pasadena honors The Big Bang Theory with its very own street",
+   "url": "https://www.warnerbros.com/studio/news/city-pasadena-honors-big-bang-theory-its-very-own-street-celebration-hit-comedy-series",
+   "publisher": "Warner Bros.",
+   "checked": "2026-12-21"
+  },
+  "bbt-cbs": {
+   "title": "Big Bang Theory gets street named after show",
+   "url": "https://www.cbsnews.com/news/big-bang-theory-gets-street-named-after-show/",
+   "publisher": "CBS News",
+   "checked": "2026-12-21"
+  },
+  "cityhall": {
+   "title": "Pasadena City Hall",
+   "url": "https://www.laconservancy.org/locations/pasadena-city-hall",
+   "publisher": "Los Angeles Conservancy",
+   "checked": "2026-12-21"
+  },
+  "robinson": {
+   "title": "Pasadena Robinson Memorial",
+   "url": "https://www.cityofpasadena.net/public-art/artwork/pasadena-robinson-memorial/",
+   "publisher": "City of Pasadena",
+   "checked": "2026-12-21"
+  },
+  "pam": {
+   "title": "Visit",
+   "url": "https://pacificasiamuseum.usc.edu/visit/",
+   "publisher": "USC Pacific Asia Museum",
+   "checked": "2026-12-21"
+  },
+  "pam-w": {
+   "title": "USC Pacific Asia Museum",
+   "url": "https://en.wikipedia.org/wiki/USC_Pacific_Asia_Museum",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "playhouse-w": {
+   "title": "Pasadena Playhouse",
+   "url": "https://en.wikipedia.org/wiki/Pasadena_Playhouse",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "vromans-w": {
+   "title": "Vroman's Bookstore",
+   "url": "https://en.wikipedia.org/wiki/Vroman%27s_Bookstore",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "bullocks-w": {
+   "title": "Bullock's Pasadena",
+   "url": "https://en.wikipedia.org/wiki/Bullock%27s_Pasadena",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "bullocks-lac": {
+   "title": "Macy's (Bullock's Pasadena)",
+   "url": "https://laconservancy.org/locations/macys",
+   "publisher": "Los Angeles Conservancy",
+   "checked": "2026-12-21"
+  },
+  "macys-2026": {
+   "title": "California Macy's closures in 2026",
+   "url": "https://patch.com/california/across-ca/ca-macys-closures-2026",
+   "publisher": "Patch",
+   "checked": "2026-12-21"
+  },
+  "caltech-tour": {
+   "title": "Caltech: a self-guided walking tour",
+   "url": "https://campuspubs.library.caltech.edu/3402",
+   "publisher": "Caltech Library",
+   "checked": "2026-12-21"
+  },
+  "caltech-visit": {
+   "title": "Campus tours",
+   "url": "https://caltech.edu/about/visit/tours",
+   "publisher": "Caltech",
+   "checked": "2026-12-21"
+  },
+  "allindia": {
+   "title": "All India Cafe",
+   "url": "https://visitpasadena.com/directory/all-india-cafe",
+   "publisher": "Visit Pasadena",
+   "checked": "2026-12-21"
+  },
+  "vegan-pas": {
+   "title": "Top vegan restaurants in Pasadena",
+   "url": "https://www.visitpasadena.com/food/top-15-vegan-restaurants-in-pasadena",
+   "publisher": "Visit Pasadena",
+   "checked": "2026-12-21"
+  },
+  "fathernature": {
+   "title": "Father Nature Lavash Bistro",
+   "url": "https://visitpasadena.com/directory/father-nature-lavash-bistro",
+   "publisher": "Visit Pasadena",
    "checked": "2026-12-21"
   }
  }
