@@ -1,13 +1,13 @@
-# Three weird weekend walks in Los Angeles
+# Weird weekend walks in Los Angeles
 
-A static, phone-first guide to three loops: San Pedro, Culver City and Pasadena. It has no build step at view time, no analytics, no external scripts, and no cookies or storage.
+A static, phone-first walking guide. It has no build step at view time, no analytics, no external scripts, and no cookies or storage.
 
 ## Files
 
 | Path | What it is |
 |---|---|
-| `index.html` | Landing page with "Pick this one if…" cards |
-| `san-pedro.html`, `culver-city.html`, `pasadena.html` | Route pages. Each embeds its own route data, so a page works when opened by itself |
+| `index.html` | Landing page with "Pick this one if…" cards, or the route page itself when the bundle has one route |
+| `<id>.html` | Route pages (multi-route bundle). Each embeds its own route data, so a page works when opened by itself |
 | `styles.css` | Mobile-first styles, plus print styles |
 | `app.js` | Map, day switch, route switch, mile strip and opt-in live progress. Also exports the tracker core for Node tests |
 | `data/routes.json` | Full data model: Route → Variants (cut/ext) → Legs → Stops, plus Transit and Sources |
@@ -56,11 +56,11 @@ node tests/run.js
 
 ## What was checked (Dec 21, 2026)
 
-* **Geometry and exports:** `node tests/run.js` runs 93 checks, all passing.
+* **Geometry and exports:** `node tests/run.js` runs checks, all passing (93 for the three-route bundle, 37 for Pasadena alone).
   * Each variant's GeoJSON and GPX length matches the data file to 0.01 mi.
   * Coordinates are `[lon, lat]`, no gap is over 400 m, and the loops close.
   * Mains fall in 8–10 mi, cuts in 6–7 mi, and the extension is about 12.5 mi.
-* **Synthetic GPS** (6 m noise, 10 s fixes, walking pace): ground error stays at 30 m or less on all 7 lines. Also covered:
+* **Synthetic GPS** (6 m noise, 10 s fixes, walking pace): ground error stays at 30 m or less on every line. Also covered:
   * backtracking, an out-and-back first fix (asks which pass), and a jump held until confirmed;
   * a low-accuracy fix ignored, a stale state after 60 s, and off route then rejoin;
   * a loop that ends in "near finish" and never auto-completes, and a route switch.
