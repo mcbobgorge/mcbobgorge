@@ -20,7 +20,7 @@ scores = { taste = 2, sweetness = 6, body = 4, refreshment = 5, ethics = 1, over
 
 ## Notes
 
-This is technically a Thai water, but grown in Nakhon Phanom, a province up near the Laotian border- closer to Vietnam than to where most Nam Hom coconuts are grown. This is a no-sugar added option with a seal on the front: 'Superior Taste Award' from the 'International Taste Institute' in Brussels. I did some digging and you can pay these guys a few grand to put this seal on your packaging.
+This is technically a Thai water, but grown in Nakhon Pathom, a province up near the Laotian border- closer to Vietnam than to where most Nam Hom coconuts are grown. This is a no-sugar added option with a seal on the front: 'Superior Taste Award' from the 'International Taste Institute' in Brussels. I did some digging and you can pay these guys a few grand to put this seal on your packaging.
 
 ## Verdict
 
