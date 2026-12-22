@@ -3,9 +3,9 @@
  "routes": [
   {
    "id": "dec21",
-   "name": "Dec 21 night loop: the LAX fence, LMU and the Playa Vista bluff",
-   "headline": "A night loop from Ayara Thai: along the LAX fence on Westchester Pkwy with the runways lit up, north past Westchester Park to Loyola Marymount on the bluff, along the bluff edge above the old Hughes Aircraft site where the Spruce Goose was built, and back through Kentwood to dinner's parking lot.",
-   "pick_if": "you want an easy night walk from the car with lights the whole way.",
+   "name": "Dec 21 night walk: the LAX fence, LMU, down the bluff to the Spruce Goose hangar",
+   "headline": "A night walk from Ayara Thai: along the LAX fence on Westchester Pkwy with the runways lit up, north to Loyola Marymount on the bluff, along the bluff edge over Playa Vista, down the LMU Trail to the hangar where the Spruce Goose was built, and on to the Runway at Playa Vista. Keep going past the Ballona marsh and along Ballona Creek to Fisherman's Village if you've got legs.",
+   "pick_if": "you want a night walk with lights the whole way and a one-way finish.",
    "best_day": "sat",
    "day_note": {
     "sat": "Tonight.",
@@ -21,56 +21,76 @@
     "parking": "",
     "src": []
    },
-   "finish": null,
+   "finish": {
+    "name": "The Runway at Playa Vista (or Fisherman's Village, Marina del Rey)",
+    "ride": "Rideshare back to Ayara is about 3 miles from the Runway, about 5 from Fisherman's Village."
+   },
    "start_window": [
-    "18:20",
-    "18:30"
+    "18:30",
+    "18:45"
    ],
    "cutoffs": [
     "It's dark the whole way: wear something light and carry a phone light.",
-    "If LMU's campus is closed to walkers, stay on Loyola Blvd."
+    "If LMU's campus is closed to walkers, stay on Loyola Blvd.",
+    "The Ballona Creek path on the long version is a bike path and isn't lit; skip it if it feels wrong."
    ],
-   "bailout": "You're never more than about two miles from the car; Manchester Ave and Lincoln Blvd have buses back toward Sepulveda.",
+   "bailout": "Any point is a short rideshare back to Ayara.",
    "original_ideas": [],
    "variants": [
     {
      "id": "main",
-     "label": "Main loop",
-     "note": "LAX fence, LMU, the bluff edge, back through Kentwood.",
-     "miles": 6.32,
-     "gain_ft": 80,
+     "label": "Main: Ayara to the Runway",
+     "note": "LAX fence, LMU, the bluff, down the LMU Trail, the Spruce Goose hangar, the Runway.",
+     "miles": 6.48,
+     "gain_ft": 60,
      "geometry": "routes/dec21.geojson#main",
      "stops": [
       {
        "id": "lax",
        "mile": 1.09,
        "arrive": [
-        "6:41",
-        "6:56"
+        "6:51",
+        "7:11"
        ]
       },
       {
        "id": "park",
        "mile": 2.17,
        "arrive": [
-        "7:13",
-        "7:37"
+        "7:23",
+        "7:52"
        ]
       },
       {
        "id": "lmu",
        "mile": 3.06,
        "arrive": [
-        "7:34",
-        "8:03"
+        "7:44",
+        "8:18"
        ]
       },
       {
        "id": "bluff",
        "mile": 4.38,
        "arrive": [
-        "8:10",
-        "8:50"
+        "8:20",
+        "9:05"
+       ]
+      },
+      {
+       "id": "hangar",
+       "mile": 5.68,
+       "arrive": [
+        "8:56",
+        "9:51"
+       ]
+      },
+      {
+       "id": "runway",
+       "mile": 6.47,
+       "arrive": [
+        "9:17",
+        "10:20"
        ]
       }
      ],
@@ -78,26 +98,50 @@
     },
     {
      "id": "cut",
-     "label": "Short loop",
-     "note": "LAX fence and Westchester Park, then straight back east, skipping LMU and the bluff.",
-     "miles": 4.33,
-     "gain_ft": 50,
+     "label": "Shorter: skip the LMU campus",
+     "note": "Go straight up Loyola Blvd to the bluff instead of through campus.",
+     "miles": 5.83,
+     "gain_ft": 60,
      "geometry": "routes/dec21.geojson#cut",
      "stops": [
       {
        "id": "lax",
        "mile": 1.09,
        "arrive": [
-        "6:41",
-        "6:56"
+        "6:51",
+        "7:11"
        ]
       },
       {
        "id": "park",
        "mile": 2.17,
        "arrive": [
-        "7:13",
-        "7:37"
+        "7:23",
+        "7:52"
+       ]
+      },
+      {
+       "id": "bluff",
+       "mile": 3.74,
+       "arrive": [
+        "7:57",
+        "8:34"
+       ]
+      },
+      {
+       "id": "hangar",
+       "mile": 5.04,
+       "arrive": [
+        "8:33",
+        "9:20"
+       ]
+      },
+      {
+       "id": "runway",
+       "mile": 5.82,
+       "arrive": [
+        "8:54",
+        "9:49"
        ]
       }
      ],
@@ -105,42 +149,74 @@
     },
     {
      "id": "ext",
-     "label": "Longer loop",
-     "note": "Keep west on Westchester Pkwy to Pershing Dr before turning north to LMU.",
-     "miles": 8.41,
-     "gain_ft": 160,
+     "label": "Longer: on to Marina del Rey",
+     "note": "From the Runway, west past the Ballona Freshwater Marsh and along Ballona Creek to Fisherman's Village.",
+     "miles": 9.24,
+     "gain_ft": 60,
      "geometry": "routes/dec21.geojson#ext",
      "stops": [
       {
        "id": "lax",
        "mile": 1.09,
        "arrive": [
-        "6:41",
-        "6:56"
+        "6:51",
+        "7:11"
        ]
       },
       {
-       "id": "pershing",
-       "mile": 2.34,
+       "id": "park",
+       "mile": 2.17,
        "arrive": [
-        "7:16",
-        "7:41"
+        "7:23",
+        "7:52"
        ]
       },
       {
        "id": "lmu",
-       "mile": 5.16,
+       "mile": 3.06,
        "arrive": [
-        "8:16",
-        "8:53"
+        "7:44",
+        "8:18"
        ]
       },
       {
        "id": "bluff",
+       "mile": 4.38,
+       "arrive": [
+        "8:20",
+        "9:05"
+       ]
+      },
+      {
+       "id": "hangar",
+       "mile": 5.68,
+       "arrive": [
+        "8:56",
+        "9:51"
+       ]
+      },
+      {
+       "id": "runway",
        "mile": 6.47,
        "arrive": [
-        "8:52",
-        "9:40"
+        "9:17",
+        "10:20"
+       ]
+      },
+      {
+       "id": "marsh",
+       "mile": 7.57,
+       "arrive": [
+        "9:49",
+        "11:16"
+       ]
+      },
+      {
+       "id": "fv",
+       "mile": 9.23,
+       "arrive": [
+        "10:27",
+        "12:06"
        ]
       }
      ],
@@ -167,14 +243,28 @@
      "to": "bluff",
      "from_mile": 3.06,
      "to_mile": 4.38,
-     "directions": "East across campus and along the bluff-top streets."
+     "directions": "East along the bluff-top streets."
     },
     {
      "from": "bluff",
-     "to": "finish",
+     "to": "hangar",
      "from_mile": 4.38,
-     "to_mile": 6.32,
-     "directions": "South and east through Kentwood back to Ayara."
+     "to_mile": 5.68,
+     "directions": "Down the LMU Trail to Bluff Creek Dr."
+    },
+    {
+     "from": "hangar",
+     "to": "runway",
+     "from_mile": 5.68,
+     "to_mile": 6.47,
+     "directions": "West to the Runway."
+    },
+    {
+     "from": "runway",
+     "to": "finish",
+     "from_mile": 6.47,
+     "to_mile": 6.48,
+     "directions": "You're done."
     }
    ],
    "stops": [
@@ -281,19 +371,70 @@
      ]
     },
     {
-     "id": "pershing",
-     "name": "Westchester Pkwy to Pershing Dr",
-     "kind": "outdoor",
+     "id": "hangar",
+     "name": "The Spruce Goose hangar",
+     "kind": "anchor",
      "coord": [
-      -118.425,
-      33.9525
+      -118.40827,
+      33.97757
      ],
      "dwell": [
-      3,
-      5
+      5,
+      10
      ],
-     "what": "More of the airport fence, farther west toward the ocean end of the runways.",
-     "look_for": "Planes lifting off over the dunes.",
+     "what": "Down the LMU Trail off the bluff, you're on the old Hughes Aircraft grounds. The giant wooden hangar where Hughes's crews built the H-4 Hercules still stands here, next to Spruce Park.",
+     "look_for": "The hangar's long curved roofline.",
+     "photo": "",
+     "sat": "Exterior",
+     "sun": "Exterior",
+     "badges": [
+      "outdoor",
+      "night"
+     ],
+     "if_closed": "Look from the street.",
+     "src": [
+      "pv-w"
+     ]
+    },
+    {
+     "id": "runway",
+     "name": "The Runway at Playa Vista",
+     "kind": "food",
+     "coord": [
+      -118.41703,
+      33.97671
+     ],
+     "dwell": [
+      10,
+      30
+     ],
+     "what": "Playa Vista's shopping street, built where Hughes Airport's runway was. Food and drinks to end on.",
+     "look_for": "",
+     "photo": "",
+     "sat": "Shops and restaurants",
+     "sun": "Shops and restaurants",
+     "badges": [
+      "food"
+     ],
+     "if_closed": "",
+     "src": [
+      "pv-w"
+     ]
+    },
+    {
+     "id": "marsh",
+     "name": "Ballona Freshwater Marsh",
+     "kind": "outdoor",
+     "coord": [
+      -118.4308,
+      33.9706
+     ],
+     "dwell": [
+      5,
+      10
+     ],
+     "what": "The marsh Bluff Creek feeds, part of the Ballona Wetlands restoration.",
+     "look_for": "",
      "photo": "",
      "sat": "Open",
      "sun": "Open",
@@ -301,26 +442,54 @@
       "outdoor",
       "night"
      ],
-     "if_closed": "Nothing to close.",
+     "if_closed": "Stay on the path.",
      "src": [
-      "lax-w"
+      "pv-w"
      ]
+    },
+    {
+     "id": "fv",
+     "name": "Fisherman's Village, Marina del Rey",
+     "kind": "food",
+     "coord": [
+      -118.446,
+      33.9729
+     ],
+     "dwell": [
+      10,
+      30
+     ],
+     "what": "The end of the long version, on the marina channel, after a mile along Ballona Creek.",
+     "look_for": "Boats in the channel.",
+     "photo": "",
+     "sat": "Open",
+     "sun": "Open",
+     "badges": [
+      "food",
+      "night"
+     ],
+     "if_closed": "",
+     "src": []
     }
    ],
    "food": [
     {
-     "name": "Ayara Thai",
-     "where": "6245 W 87th St, start and finish",
-     "main": "Dinner after",
-     "hours": "Check hours",
+     "name": "The Runway at Playa Vista",
+     "where": "Main finish",
+     "main": "Food and drinks",
+     "hours": "Evening",
      "src": [],
-     "note": "Where you parked."
+     "note": "Shopping street."
     }
    ],
    "water": [
     {
      "mile_hint": 0.0,
      "text": "Fill up at the restaurant."
+    },
+    {
+     "mile_hint": 6.45,
+     "text": "The Runway."
     }
    ],
    "recheck": [
