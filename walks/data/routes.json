@@ -2,14 +2,14 @@
  "generated": "2026-12-21",
  "routes": [
   {
-   "id": "pasadena-cross",
-   "name": "Pasadena, across the grain: JPL's first rocket, Devil's Gate, Jackie Robinson's street, and Bungalow Heaven",
-   "headline": "Ride the bus to the top of the Arroyo, walk the wash where JPL fired its first rocket and down the creek to the Rose Bowl, then leave the creek and cross the city east: Prospect Park's 1908 bridge, over the 210, the block where Jackie Robinson grew up, a hotel site turned park, the bungalow courts and craft-reuse shops of Washington Blvd, a whole-grain bakery for lunch, Bungalow Heaven, and Roma Market's nameless sandwich at the bus stop.",
-   "pick_if": "you want the Arroyo and the neighborhoods north of downtown that tourists skip, on trail first and local streets second.",
+   "id": "pasadena-arroyo",
+   "name": "The whole Arroyo Seco: from JPL's rocket wash to a 1915 soda fountain",
+   "headline": "Ride the bus to where the Arroyo Seco leaves the mountains and walk it all the way down: the wash where JPL fired its first rocket, Devil's Gate Dam, the creek trail to the Rose Bowl, Greene and Greene's Arroyo Terrace and the Gamble House, under the Colorado Street Bridge, the Lower Arroyo's casting pond and archery range, under La Loma Bridge, then out into South Pasadena for a burger and a sundae at a 1915 pharmacy counter and the train back.",
+   "pick_if": "you want one long, mostly downhill walk that follows a single thread from the mountains to an old small-town main street, more trail than sidewalk.",
    "best_day": "sat",
    "day_note": {
-    "sat": "Best day. The Devil's Gate trails are open, La Pintoresca Library is open 10-6, and Seed Bakery is open to 3.",
-    "sun": "Works too: the library is closed, Seed closes at 2:30, and Remainders opens at 11."
+    "sat": "Best day. The Devil's Gate trails are open on weekends, and the archers often shoot on Saturday mornings.",
+    "sun": "Same walk."
    },
    "start": {
     "name": "Lincoln Ave at Altadena Dr (Metro 662 stop)",
@@ -24,29 +24,29 @@
     ]
    },
    "finish": {
-    "name": "Lake Ave at Mountain St (Metro 662 stop), outside Roma Market",
-    "ride": "Metro 662 southbound from Lake / Mountain runs about every 30 minutes on weekends: four minutes to Lake A Line station, about 14 to Raymond / Del Mar by Del Mar station, where you started."
+    "name": "South Pasadena A Line station, Mission St at Meridian Ave",
+    "ride": "The A Line runs from South Pasadena to Del Mar in about seven minutes, two stops north. If you parked at Del Mar, you're back at your car."
    },
    "start_window": [
     "08:13",
     "08:45"
    ],
    "cutoffs": [
-    "Arroyo trails are open dawn to dusk. You're off the dirt by about 10:30 to 11:30.",
-    "Seed Bakery closes at 3 pm (2:30 Sunday). Leave the Rose Bowl by about 11:30 to make it.",
+    "Arroyo trails are open dawn to dusk.",
+    "Food comes late, at mile 10. Bring breakfast and snacks; the 7:50 bus gets you to the pharmacy around lunchtime.",
     "Check the Rose Bowl calendar: on game and concert days the area around it is parking.",
-    "Late December to early January, Rose Parade setup can crowd the Rose Bowl area."
+    "Late December to early January, Rose Parade bleachers go up along Orange Grove Blvd. Sidewalks can be narrow; use the next street over."
    ],
-   "bailout": "Metro 662 runs on Lincoln Ave, half a mile east of the Arroyo, from Altadena Dr down to Washington Blvd, then east on Washington Blvd past Fair Oaks to Los Robles. From Pepper St on, you're never more than a few blocks from it.",
+   "bailout": "Metro 662 runs on Lincoln Ave, half a mile east of the upper Arroyo. From the Colorado Street Bridge, Memorial Park and Del Mar stations are each about a mile east; from the bottom of the Lower Arroyo, South Pasadena station is about a mile and a half.",
    "original_ideas": [],
    "variants": [
     {
      "id": "main",
-     "label": "Main: Altadena Dr to Lake Ave",
-     "note": "Hahamongna, Devil's Gate, the Arroyo trails, the Rose Bowl, Prospect Park, Pepper St, La Pintoresca, Washington Blvd, Bungalow Heaven and Roma Market.",
-     "miles": 9.79,
-     "gain_ft": 360,
-     "geometry": "routes/pasadena-cross.geojson#main",
+     "label": "Main: Altadena Dr to South Pasadena station",
+     "note": "The whole Arroyo, top to bottom, then Mission St.",
+     "miles": 10.83,
+     "gain_ft": 390,
+     "geometry": "routes/pasadena-arroyo.geojson#main",
      "stops": [
       {
        "id": "hahamongna",
@@ -97,75 +97,107 @@
        ]
       },
       {
-       "id": "prospect",
-       "mile": 5.82,
+       "id": "terrace",
+       "mile": 5.96,
        "arrive": [
-        "10:37",
-        "11:59"
+        "10:40",
+        "12:03"
        ]
       },
       {
-       "id": "freeway",
+       "id": "gamble",
+       "mile": 6.15,
+       "arrive": [
+        "10:54",
+        "12:22"
+       ]
+      },
+      {
+       "id": "fenyes",
        "mile": 6.32,
        "arrive": [
-        "10:52",
-        "12:21"
+        "11:02",
+        "12:36"
        ]
       },
       {
-       "id": "robinson",
-       "mile": 6.97,
+       "id": "vista",
+       "mile": 6.75,
        "arrive": [
-        "11:08",
-        "12:42"
+        "11:16",
+        "1:02"
        ]
       },
       {
-       "id": "lapintoresca",
-       "mile": 7.46,
+       "id": "bridge",
+       "mile": 6.83,
        "arrive": [
-        "11:28",
-        "1:09"
+        "11:20",
+        "1:08"
        ]
       },
       {
-       "id": "washcourt",
-       "mile": 7.97,
+       "id": "casita",
+       "mile": 7.06,
        "arrive": [
-        "11:43",
-        "1:31"
+        "11:30",
+        "1:22"
        ]
       },
       {
-       "id": "remainders",
-       "mile": 8.36,
+       "id": "casting",
+       "mile": 7.2,
        "arrive": [
-        "11:54",
-        "1:45"
+        "11:38",
+        "1:33"
        ]
       },
       {
-       "id": "lunch",
-       "mile": 8.57,
+       "id": "archers",
+       "mile": 7.52,
        "arrive": [
-        "12:08",
-        "2:10"
+        "11:49",
+        "1:49"
        ]
       },
       {
-       "id": "bungalow",
-       "mile": 9.25,
+       "id": "laloma",
+       "mile": 8.01,
        "arrive": [
-        "12:52",
-        "3:07"
+        "12:02",
+        "2:09"
        ]
       },
       {
-       "id": "roma",
-       "mile": 9.78,
+       "id": "south",
+       "mile": 8.6,
        "arrive": [
-        "1:12",
-        "3:34"
+        "12:16",
+        "2:27"
+       ]
+      },
+      {
+       "id": "pharmacy",
+       "mile": 10.18,
+       "arrive": [
+        "12:50",
+        "3:10"
+       ]
+      },
+      {
+       "id": "rialto",
+       "mile": 10.35,
+       "arrive": [
+        "1:34",
+        "4:04"
+       ]
+      },
+      {
+       "id": "museum",
+       "mile": 10.82,
+       "arrive": [
+        "1:46",
+        "4:20"
        ]
       }
      ],
@@ -173,94 +205,118 @@
     },
     {
      "id": "cut",
-     "label": "Cut: skip Hahamongna and Bungalow Heaven",
-     "note": "Ride the 662 to Lincoln / Woodbury and walk Woodbury Rd straight to Devil's Gate Dam. End on Washington Blvd at Lake Ave, at the 662 stop, after Remainders.",
-     "miles": 6.47,
-     "gain_ft": 250,
-     "geometry": "routes/pasadena-cross.geojson#cut",
+     "label": "Cut: the lower half only",
+     "note": "Skip the bus. Ride the A Line to Memorial Park station, walk west on Holly St to Orange Grove, then the Gamble House, the bridge, the Lower Arroyo and South Pasadena.",
+     "miles": 5.6,
+     "gain_ft": 200,
+     "geometry": "routes/pasadena-arroyo.geojson#cut",
      "stops": [
       {
-       "id": "arroyo-trail",
-       "mile": 1.27,
+       "id": "gamble",
+       "mile": 0.95,
        "arrive": [
-        "8:38",
-        "9:15"
+        "8:32",
+        "9:07"
        ]
       },
       {
-       "id": "rosebowl",
-       "mile": 3.06,
+       "id": "fenyes",
+       "mile": 1.09,
        "arrive": [
-        "9:14",
-        "10:03"
+        "8:39",
+        "9:21"
        ]
       },
       {
-       "id": "prospect",
-       "mile": 3.8,
+       "id": "vista",
+       "mile": 1.52,
+       "arrive": [
+        "8:53",
+        "9:46"
+       ]
+      },
+      {
+       "id": "bridge",
+       "mile": 1.6,
+       "arrive": [
+        "8:58",
+        "9:53"
+       ]
+      },
+      {
+       "id": "casita",
+       "mile": 1.83,
+       "arrive": [
+        "9:07",
+        "10:06"
+       ]
+      },
+      {
+       "id": "casting",
+       "mile": 1.96,
+       "arrive": [
+        "9:15",
+        "10:18"
+       ]
+      },
+      {
+       "id": "archers",
+       "mile": 2.29,
+       "arrive": [
+        "9:26",
+        "10:33"
+       ]
+      },
+      {
+       "id": "laloma",
+       "mile": 2.77,
        "arrive": [
         "9:39",
-        "10:36"
+        "10:53"
        ]
       },
       {
-       "id": "freeway",
-       "mile": 4.3,
+       "id": "south",
+       "mile": 3.37,
        "arrive": [
-        "9:54",
-        "10:58"
+        "9:53",
+        "11:11"
        ]
       },
       {
-       "id": "robinson",
+       "id": "pharmacy",
        "mile": 4.95,
        "arrive": [
-        "10:10",
-        "11:18"
+        "10:28",
+        "11:54"
        ]
       },
       {
-       "id": "lapintoresca",
-       "mile": 5.44,
+       "id": "rialto",
+       "mile": 5.11,
        "arrive": [
-        "10:29",
-        "11:45"
+        "11:11",
+        "12:48"
        ]
       },
       {
-       "id": "washcourt",
-       "mile": 5.95,
+       "id": "museum",
+       "mile": 5.59,
        "arrive": [
-        "10:45",
-        "12:07"
-       ]
-      },
-      {
-       "id": "remainders",
-       "mile": 6.34,
-       "arrive": [
-        "10:55",
-        "12:22"
-       ]
-      },
-      {
-       "id": "lunch",
-       "mile": 6.47,
-       "arrive": [
-        "11:08",
-        "12:45"
+        "11:23",
+        "1:05"
        ]
       }
      ],
-     "transit": "metro-662"
+     "transit": "metro-a"
     },
     {
      "id": "ext",
-     "label": "Extension: the Millard House, and walk to the train",
-     "note": "After the Rose Bowl, loop south on Rosemont Ave and Prospect Crescent past Frank Lloyd Wright's Millard House before the bridge, and at the end walk Lake Ave down to Lake A Line station instead of taking the bus.",
-     "miles": 11.77,
-     "gain_ft": 440,
-     "geometry": "routes/pasadena-cross.geojson#ext",
+     "label": "Extension: Wrigley Gardens",
+     "note": "After the bridge, go up to Orange Grove Blvd and south to the Tournament House and Wrigley Gardens, then west on Arbor St into the Lower Arroyo.",
+     "miles": 12.16,
+     "gain_ft": 490,
+     "geometry": "routes/pasadena-arroyo.geojson#ext",
      "stops": [
       {
        "id": "hahamongna",
@@ -311,83 +367,115 @@
        ]
       },
       {
-       "id": "millard",
-       "mile": 5.87,
+       "id": "terrace",
+       "mile": 5.96,
        "arrive": [
-        "10:38",
-        "12:00"
+        "10:40",
+        "12:03"
        ]
       },
       {
-       "id": "prospect",
-       "mile": 7.14,
+       "id": "gamble",
+       "mile": 6.15,
        "arrive": [
-        "11:08",
-        "12:41"
+        "10:54",
+        "12:22"
        ]
       },
       {
-       "id": "freeway",
-       "mile": 7.64,
+       "id": "fenyes",
+       "mile": 6.32,
        "arrive": [
-        "11:23",
-        "1:03"
+        "11:02",
+        "12:36"
        ]
       },
       {
-       "id": "robinson",
-       "mile": 8.28,
+       "id": "vista",
+       "mile": 6.75,
        "arrive": [
-        "11:39",
-        "1:23"
+        "11:16",
+        "1:02"
        ]
       },
       {
-       "id": "lapintoresca",
-       "mile": 8.77,
+       "id": "bridge",
+       "mile": 6.8,
        "arrive": [
-        "11:59",
-        "1:50"
+        "11:20",
+        "1:08"
        ]
       },
       {
-       "id": "washcourt",
-       "mile": 9.28,
+       "id": "tournament",
+       "mile": 7.82,
+       "arrive": [
+        "11:45",
+        "1:40"
+       ]
+      },
+      {
+       "id": "casita",
+       "mile": 8.39,
+       "arrive": [
+        "12:06",
+        "2:09"
+       ]
+      },
+      {
+       "id": "casting",
+       "mile": 8.53,
        "arrive": [
         "12:14",
-        "2:12"
+        "2:20"
        ]
       },
       {
-       "id": "remainders",
-       "mile": 9.67,
+       "id": "archers",
+       "mile": 8.85,
        "arrive": [
-        "12:25",
-        "2:27"
+        "12:26",
+        "2:36"
        ]
       },
       {
-       "id": "lunch",
-       "mile": 9.89,
+       "id": "laloma",
+       "mile": 9.34,
        "arrive": [
-        "12:39",
-        "2:52"
+        "12:38",
+        "2:56"
        ]
       },
       {
-       "id": "bungalow",
-       "mile": 10.56,
+       "id": "south",
+       "mile": 9.94,
        "arrive": [
-        "1:23",
-        "3:48"
+        "12:52",
+        "3:14"
        ]
       },
       {
-       "id": "roma",
-       "mile": 11.09,
+       "id": "pharmacy",
+       "mile": 11.51,
        "arrive": [
-        "1:43",
-        "4:16"
+        "1:27",
+        "3:57"
+       ]
+      },
+      {
+       "id": "rialto",
+       "mile": 11.68,
+       "arrive": [
+        "2:10",
+        "4:51"
+       ]
+      },
+      {
+       "id": "museum",
+       "mile": 12.16,
+       "arrive": [
+        "2:23",
+        "5:07"
        ]
       }
      ],
@@ -432,73 +520,101 @@
     },
     {
      "from": "rosebowl",
-     "to": "prospect",
+     "to": "terrace",
      "from_mile": 5.08,
-     "to_mile": 5.82,
-     "directions": "South on Arroyo Blvd, then east on Seco St to the bridge."
+     "to_mile": 5.96,
+     "directions": "South on Arroyo Blvd, Seco St and Rosemont Ave to Arroyo Terrace."
     },
     {
-     "from": "prospect",
-     "to": "freeway",
-     "from_mile": 5.82,
+     "from": "terrace",
+     "to": "gamble",
+     "from_mile": 5.96,
+     "to_mile": 6.15,
+     "directions": "Around the corner on Orange Grove Blvd."
+    },
+    {
+     "from": "gamble",
+     "to": "fenyes",
+     "from_mile": 6.15,
      "to_mile": 6.32,
-     "directions": "Over the bridge and up Prospect Blvd to Orange Grove, then east on Mountain St."
+     "directions": "South on Orange Grove Blvd."
     },
     {
-     "from": "freeway",
-     "to": "robinson",
+     "from": "fenyes",
+     "to": "vista",
      "from_mile": 6.32,
-     "to_mile": 6.97,
-     "directions": "East on Mountain St, then north on Glen Ave and across on Claremont St to Pepper St."
+     "to_mile": 6.75,
+     "directions": "Holly St west and down Arroyo Dr."
     },
     {
-     "from": "robinson",
-     "to": "lapintoresca",
-     "from_mile": 6.97,
-     "to_mile": 7.46,
-     "directions": "East on Pepper St, then Sunset Ave to Washington Blvd and east to Fair Oaks Ave."
+     "from": "vista",
+     "to": "bridge",
+     "from_mile": 6.75,
+     "to_mile": 6.83,
+     "directions": "Down to Arroyo Blvd, under the bridge."
     },
     {
-     "from": "lapintoresca",
-     "to": "washcourt",
-     "from_mile": 7.46,
-     "to_mile": 7.97,
-     "directions": "East on Washington Blvd."
+     "from": "bridge",
+     "to": "casita",
+     "from_mile": 6.83,
+     "to_mile": 7.06,
+     "directions": "South to the start of the Lower Arroyo trail."
     },
     {
-     "from": "washcourt",
-     "to": "remainders",
-     "from_mile": 7.97,
-     "to_mile": 8.36,
-     "directions": "East on Washington Blvd past Lake Ave."
+     "from": "casita",
+     "to": "casting",
+     "from_mile": 7.06,
+     "to_mile": 7.2,
+     "directions": "Down into the Lower Arroyo."
     },
     {
-     "from": "remainders",
-     "to": "lunch",
-     "from_mile": 8.36,
-     "to_mile": 8.57,
-     "directions": "A block and a half east."
+     "from": "casting",
+     "to": "archers",
+     "from_mile": 7.2,
+     "to_mile": 7.52,
+     "directions": "South on the trail past the range."
     },
     {
-     "from": "lunch",
-     "to": "bungalow",
-     "from_mile": 8.57,
-     "to_mile": 9.25,
-     "directions": "South on Mentor Ave into Bungalow Heaven, then Claremont St, Catalina Ave, Bell St and Mar Vista Ave to the park."
+     "from": "archers",
+     "to": "laloma",
+     "from_mile": 7.52,
+     "to_mile": 8.01,
+     "directions": "South on the trail."
     },
     {
-     "from": "bungalow",
-     "to": "roma",
-     "from_mile": 9.25,
-     "to_mile": 9.78,
-     "directions": "Through the park to Mountain St and west to Lake Ave."
+     "from": "laloma",
+     "to": "south",
+     "from_mile": 8.01,
+     "to_mile": 8.6,
+     "directions": "South on the trail to the bottom."
     },
     {
-     "from": "roma",
+     "from": "south",
+     "to": "pharmacy",
+     "from_mile": 8.6,
+     "to_mile": 10.18,
+     "directions": "Up Columbia St and south on Grand Ave through South Pasadena, then east on Mission St."
+    },
+    {
+     "from": "pharmacy",
+     "to": "rialto",
+     "from_mile": 10.18,
+     "to_mile": 10.35,
+     "directions": "South on Fair Oaks Ave a block and a half."
+    },
+    {
+     "from": "rialto",
+     "to": "museum",
+     "from_mile": 10.35,
+     "to_mile": 10.82,
+     "directions": "West on El Centro St past the library to Meridian Ave."
+    },
+    {
+     "from": "museum",
      "to": "finish",
-     "from_mile": 9.78,
-     "to_mile": 9.79,
-     "directions": "The 662 stop is at the corner."
+     "from_mile": 10.82,
+     "to_mile": 10.83,
+     "directions": "The platform is next door."
     }
    ],
    "stops": [
@@ -662,299 +778,399 @@
      ]
     },
     {
-     "id": "prospect",
-     "name": "Prospect Park and the 1908 bridge",
-     "kind": "outdoor",
+     "id": "terrace",
+     "name": "Arroyo Terrace: seven Greene and Greene houses",
+     "kind": "oddity",
      "coord": [
-      -118.1621,
-      34.1587
+      -118.1615,
+      34.154
      ],
      "dwell": [
-      5,
-      10
+      10,
+      15
      ],
-     "what": "Leave the Arroyo here. The Prospect Park tract started in 1904; in 1908 the Prospect Blvd bridge went across the ravine to tie it to the Arroyo Park tract. The curving streets are lined with camphor trees and palms, and the district holds work by Frank Lloyd Wright, Greene and Greene, the Heineman brothers and Myron Hunt. National Register, 1983.",
-     "look_for": "The bridge's railings, and the ravine below it.",
-     "photo": "Up Prospect Blvd under the camphors.",
+     "what": "The densest cluster of Greene and Greene work anywhere: of eleven houses built here from 1902 to 1912 on Arroyo Terrace, N Grand Ave and Orange Grove, the brothers designed seven. Myron Hunt's own house is here too. On the National Register since 2007.",
+     "look_for": "Shingles, clinker brick and Arroyo stone.",
+     "photo": "Down Arroyo Terrace.",
      "sat": "Street",
      "sun": "Street",
      "badges": [
       "outdoor",
       "private homes"
      ],
-     "if_closed": "Private homes: sidewalk only.",
+     "if_closed": "They're private homes: sidewalk only.",
      "src": [
-      "prospect-w"
+      "arroyo-terrace"
      ]
     },
     {
-     "id": "freeway",
-     "name": "Over the Foothill Freeway",
+     "id": "gamble",
+     "name": "The Gamble House",
+     "kind": "popin",
+     "coord": [
+      -118.160751,
+      34.151678
+     ],
+     "dwell": [
+      5,
+      10
+     ],
+     "what": "A 1908 Greene and Greene Craftsman house. Inside by guided tour only (buy ahead); the grounds are open to wander.",
+     "look_for": "The front door's stained-glass tree.",
+     "photo": "The low roofline from the lawn.",
+     "sat": "Tours; bookstore 10-4",
+     "sun": "Tours; bookstore 10-4",
+     "badges": [
+      "ticket",
+      "advance tickets"
+     ],
+     "if_closed": "Grounds and exterior are open on touring days.",
+     "src": [
+      "gamble"
+     ],
+     "holiday": "Closed Mon and Wed, Christmas and New Year's Day."
+    },
+    {
+     "id": "fenyes",
+     "name": "Fenyes Mansion (Pasadena Museum of History)",
+     "kind": "popin",
+     "coord": [
+      -118.160965,
+      34.149424
+     ],
+     "dwell": [
+      5,
+      15
+     ],
+     "what": "A 1906 mansion on Orange Grove Blvd's old Millionaires' Row, now the history museum. Galleries $9. Mansion tours are $22, booked ahead.",
+     "look_for": "The porch.",
+     "photo": "The mansion from the drive.",
+     "sat": "Galleries 12-5",
+     "sun": "Galleries 12-5",
+     "badges": [
+      "ticket $9",
+      "indoor"
+     ],
+     "if_closed": "Before noon it's a grounds stop.",
+     "src": [
+      "pmh"
+     ],
+     "holiday": "Closed Dec 24-25 and major holidays."
+    },
+    {
+     "id": "vista",
+     "name": "Colorado Street Bridge and Vista del Arroyo",
      "kind": "oddity",
      "coord": [
-      -118.1585,
-      34.1621
+      -118.1638,
+      34.1452
      ],
      "dwell": [
       3,
       5
      ],
-     "what": "Mountain St crosses the 210 here. A 2024 UCLA study for the city found that the 210 and 710, built between 1950 and 1980, along with urban renewal and housing discrimination, left the neighborhoods around them more segregated, even as Pasadena as a whole became less so. The blocks you're about to walk into are the ones north of the interchange.",
-     "look_for": "Look south down the trench toward downtown.",
-     "photo": "The freeway trench from the bridge rail.",
-     "sat": "Street",
-     "sun": "Street",
+     "what": "A short spur down Arroyo Dr for the bridge (1913: 1,467 feet long, 11 arches, a 52-degree curve) and the Vista del Arroyo, a hotel since 1882, the Army's McCornack General Hospital from 1943 to 1949, and the Ninth Circuit's courthouse since 1985.",
+     "look_for": "The tower's tiled dome above the bridge.",
+     "photo": "The tower over the bridge.",
+     "sat": "Exterior",
+     "sun": "Exterior",
+     "badges": [
+      "outdoor",
+      "always visible"
+     ],
+     "if_closed": "It's a street view.",
+     "src": [
+      "csb-pbs",
+      "vista-w",
+      "vista-gsa"
+     ]
+    },
+    {
+     "id": "bridge",
+     "name": "Colorado Street Bridge, from below",
+     "kind": "oddity",
+     "coord": [
+      -118.164581,
+      34.144556
+     ],
+     "dwell": [
+      5,
+      8
+     ],
+     "what": "Opened Dec 13, 1913: 1,467 feet long, 11 arches, nearly 150 feet high, with a 52-degree curve. You walk under it on Arroyo Blvd.",
+     "look_for": "The curve.",
+     "photo": "Straight up from Arroyo Blvd.",
+     "sat": "Open",
+     "sun": "Open",
+     "badges": [
+      "outdoor",
+      "always visible"
+     ],
+     "if_closed": "Nothing to close.",
+     "src": [
+      "csb-pbs"
+     ]
+    },
+    {
+     "id": "casita",
+     "name": "La Casita del Arroyo",
+     "kind": "oddity",
+     "coord": [
+      -118.166443,
+      34.142466
+     ],
+     "dwell": [
+      5,
+      8
+     ],
+     "what": "A 1933 Pasadena Garden Club cottage by Myron Hunt, built from Arroyo boulders and lumber from the 1932 Olympics bicycle track. The garden includes a butterfly sanctuary.",
+     "look_for": "The boulder walls.",
+     "photo": "Garden path toward the cottage.",
+     "sat": "Garden, often open",
+     "sun": "Garden, often open",
+     "badges": [
+      "outdoor",
+      "free"
+     ],
+     "if_closed": "See the building from Arroyo Blvd.",
+     "src": [
+      "casita"
+     ]
+    },
+    {
+     "id": "casting",
+     "name": "Lower Arroyo casting pond",
+     "kind": "oddity",
+     "coord": [
+      -118.166649,
+      34.14002
+     ],
+     "dwell": [
+      5,
+      8
+     ],
+     "what": "A lighted fly-casting pond run by the Pasadena Casting Club. Casters practice by dropping lines into floating rings. Restroom near the pond.",
+     "look_for": "Casters at the rings, if anyone's out.",
+     "photo": "Across the pond to the Colorado Street Bridge.",
+     "sat": "Dawn to dusk",
+     "sun": "Dawn to dusk",
+     "badges": [
+      "outdoor",
+      "restrooms",
+      "water"
+     ],
+     "if_closed": "If the trail is muddy, walk Arroyo Blvd above it.",
+     "src": [
+      "la-city",
+      "la-asf"
+     ]
+    },
+    {
+     "id": "archers",
+     "name": "Pasadena Roving Archers range",
+     "kind": "oddity",
+     "coord": [
+      -118.1679,
+      34.137
+     ],
+     "dwell": [
+      3,
+      8
+     ],
+     "what": "The club has shot here since 1935. Member Howard Hill was the archery coach and trick shooter for Errol Flynn's The Adventures of Robin Hood (1938), filmed partly in the Lower Arroyo. The range is on the National Register. Saturday-morning classes run on the range.",
+     "look_for": "Target butts and archers in the trees. Stay on the trail.",
+     "photo": "None while people are shooting.",
+     "sat": "Range active",
+     "sun": "Range active",
+     "badges": [
+      "outdoor",
+      "stay on trail"
+     ],
+     "if_closed": "Nothing to close; keep to the trail.",
+     "src": [
+      "pra",
+      "pra-nr"
+     ]
+    },
+    {
+     "id": "laloma",
+     "name": "Under La Loma Bridge",
+     "kind": "outdoor",
+     "coord": [
+      -118.1668,
+      34.1335
+     ],
+     "dwell": [
+      2,
+      4
+     ],
+     "what": "A 1914 concrete arch bridge, the Colorado Street Bridge's \"little sister\", renovated 2015-17. The trail runs beneath it.",
+     "look_for": "The open spandrels from below.",
+     "photo": "Up through the arches.",
+     "sat": "Trail",
+     "sun": "Trail",
      "badges": [
       "outdoor"
      ],
      "if_closed": "Nothing to close.",
      "src": [
-      "freeway-ucla"
+      "laloma"
      ]
     },
     {
-     "id": "robinson",
-     "name": "Jackie Robinson's home site, 121 Pepper St",
-     "kind": "anchor",
-     "coord": [
-      -118.15316,
-      34.16777
-     ],
-     "dwell": [
-      10,
-      15
-     ],
-     "what": "The Robinson family lived here from 1922 to 1946: Mallie Robinson and her children, including Jackie and Mack, who won silver in the 200 m at the 1936 Olympics. The house was torn down in the 1970s and replaced in 1977. For years the only sign was a flat plaque in the sidewalk; a local historian pushed from 2020 for something more visible, and the city now has a full marker here. Jackie starred in four sports at John Muir High before UCLA.",
-     "look_for": "The marker and the sidewalk plaque at the curb.",
-     "photo": "The marker with Pepper St behind it.",
-     "sat": "Street",
-     "sun": "Street",
-     "badges": [
-      "outdoor",
-      "free"
-     ],
-     "if_closed": "Private home behind it: sidewalk only.",
-     "src": [
-      "robinson-hmdb",
-      "robinson-cbs",
-      "robinson-pn"
-     ]
-    },
-    {
-     "id": "lapintoresca",
-     "name": "La Pintoresca Park and Library",
+     "id": "south",
+     "name": "South end of the Lower Arroyo",
      "kind": "outdoor",
      "coord": [
-      -118.1499,
-      34.169
-     ],
-     "dwell": [
-      5,
-      10
-     ],
-     "what": "A whole block that was the Painter Hotel, built in 1888 by a Quaker, John Hunt Painter, renamed La Pintoresca (\"the picturesque\") after he died, and burned in 1912. The city bought it for a park in 1915; Ralph Cornell and Theodore Payne laid it out in 1924. The Spanish Revival library came in 1930 and still keeps the hotel's name.",
-     "look_for": "The arroyo-stone fountains, the old pergola and the library's tile.",
-     "photo": "The library across the lawn.",
-     "sat": "Library 10-6; park open",
-     "sun": "Library closed; park open",
-     "badges": [
-      "outdoor",
-      "free",
-      "restrooms"
-     ],
-     "if_closed": "The park is open even when the library isn't.",
-     "src": [
-      "lapin-tclf",
-      "lapin-lib"
-     ]
-    },
-    {
-     "id": "washcourt",
-     "name": "Washington Court",
-     "kind": "oddity",
-     "coord": [
-      -118.14095,
-      34.16903
+      -118.1664,
+      34.1252
      ],
      "dwell": [
       3,
       5
      ],
-     "what": "Six English Cottage Revival bungalows around a shared court, built in 1924 and on the National Register since 1994. The city calls Pasadena the birthplace of the bungalow court: small houses around a garden instead of an apartment block.",
-     "look_for": "The steep cottage roofs around the center walk.",
-     "photo": "Straight down the court from the sidewalk.",
-     "sat": "Street",
-     "sun": "Street",
+     "what": "The bottom of the loop, below the hillside that was Adolphus Busch's gardens from about 1905 to 1920. The two trails meet at the footbridge here.",
+     "look_for": "The wooded slope on the east side: that was the Lower Gardens.",
+     "photo": "North up the channel.",
+     "sat": "Trail",
+     "sun": "Trail",
      "badges": [
-      "outdoor",
-      "private homes"
+      "outdoor"
      ],
-     "if_closed": "Private homes: look from the sidewalk.",
+     "if_closed": "Turn around and take the same trail back.",
      "src": [
-      "washcourt-w",
-      "courts-tour"
+      "busch-pbs",
+      "la-asf"
      ]
     },
     {
-     "id": "remainders",
-     "name": "Remainders Creative Reuse",
-     "kind": "popin",
-     "coord": [
-      -118.13447,
-      34.16903
-     ],
-     "dwell": [
-      10,
-      20
-     ],
-     "what": "A nonprofit thrift store for art and craft supplies in a 6,000 sq ft building at 787 E Washington Blvd: bins of donated fabric, paper, buttons and odd industrial leftovers, sold cheap, with open studio hours and classes.",
-     "look_for": "The bins by weight and the odd stuff by the register.",
-     "photo": "",
-     "sat": "10 am-6 pm",
-     "sun": "11 am-4 pm",
-     "badges": [
-      "indoor",
-      "local"
-     ],
-     "if_closed": "Closed Mondays.",
-     "src": [
-      "remainders",
-      "remainders-vp"
-     ]
-    },
-    {
-     "id": "lunch",
-     "name": "Seed Bakery (lunch)",
+     "id": "pharmacy",
+     "name": "Fair Oaks Pharmacy and soda fountain (late lunch)",
      "kind": "food",
      "coord": [
-      -118.13107,
-      34.1688
+      -118.15054,
+      34.11605
      ],
      "dwell": [
-      30,
-      40
+      40,
+      50
      ],
-     "what": "Joseph Abrakjian, a longtime farmers market baker, mills whole grains in-house (spelt, farro, dark rye, red Sonoran wheat) for long-fermented loaves. LA Weekly's 2016 review lists toasts, sandwiches and bowls along with the bread and pastries.",
-     "look_for": "The mill and the loaves.",
-     "photo": "",
-     "sat": "8 am-3 pm",
-     "sun": "8 am-2:30 pm",
-     "badges": [
-      "food",
-      "local"
-     ],
-     "if_closed": "Roma Market, at the finish 1.2 miles on, has sandwiches.",
-     "src": [
-      "seed-lw",
-      "seed-vp",
-      "seed-hours"
-     ],
-     "vegan": "Ask; avocado or carrot pesto toast on their bread"
-    },
-    {
-     "id": "bungalow",
-     "name": "Bungalow Heaven and McDonald Park",
-     "kind": "anchor",
-     "coord": [
-      -118.1273,
-      34.16256
-     ],
-     "dwell": [
-      10,
-      15
-     ],
-     "what": "Six blocks by six of mostly 1905-1920 Craftsman bungalows: about 50-foot lots, front porches, oaks, camphors and fan palms, and the mountains at the top of every north-south street. Pasadena's first local landmark district (1989), on the National Register since 2008. McDonald Park in the middle was a water reservoir.",
-     "look_for": "Porches, clinker brick, river rock, and the mountains up Catalina Ave.",
-     "photo": "Looking north up Catalina to the San Gabriels.",
-     "sat": "Street",
-     "sun": "Street",
-     "badges": [
-      "outdoor",
-      "private homes"
-     ],
-     "if_closed": "Private homes: sidewalk only.",
-     "src": [
-      "bh-apa"
-     ]
-    },
-    {
-     "id": "roma",
-     "name": "Roma Market",
-     "kind": "food",
-     "coord": [
-      -118.13232,
-      34.16182
-     ],
-     "dwell": [
-      10,
-      15
-     ],
-     "what": "An Italian grocery at 918 N Lake Ave, run by Rosario Mazzeo, who came from Sicily in 1950 to work for his uncle here. He has made one sandwich since 1975, with no name and no menu: mortadella, capicola, salami and provolone with olive oil on a roll, wrapped in pink paper and stacked on the counter. L.A. Taco put it at $6 in 2022.",
-     "look_for": "The stack of pink-wrapped subs at the back counter.",
-     "photo": "",
+     "what": "A pharmacy since 1915, opened by Gertrude Ozmun as the South Pasadena Pharmacy, and Fair Oaks Pharmacy since the early 1940s. It added a soda fountain in the Route 66 era; the current fountain was shipped from Joplin, Missouri, for a 1990 restoration. Burgers and sandwiches, then a sundae (the Raymond: hot fudge, chocolate ice cream, hot caramel). Owned by the Shahniani family since 2005.",
+     "look_for": "The fountain counter and the candy wall.",
+     "photo": "The corner storefront at Mission and Fair Oaks.",
      "sat": "Check hours",
      "sun": "Check hours",
      "badges": [
       "food",
       "local"
      ],
-     "if_closed": "If it's closed, the bus stop is right outside.",
+     "if_closed": "Nicole's Market and Cafe is by the station, three blocks west.",
      "src": [
-      "roma-lw",
-      "roma-lataco",
-      "roma-inf"
+      "fop-w",
+      "fop-pbs",
+      "fop-lac"
+     ],
+     "vegan": "Ask; mostly burgers and ice cream"
+    },
+    {
+     "id": "rialto",
+     "name": "The Rialto Theatre",
+     "kind": "oddity",
+     "coord": [
+      -118.15067,
+      34.11409
+     ],
+     "dwell": [
+      3,
+      5
+     ],
+     "what": "A 1925 movie palace by Lewis Arthur Smith, which the LA Times called \"an odd mashup of Spanish Baroque and Egyptian kitsch.\" It showed films until 2007 and is in the Thriller video, The Player, Scream 2 and La La Land.",
+     "look_for": "The marquee and the facade's ornament.",
+     "photo": "The marquee from across Fair Oaks Ave.",
+     "sat": "Exterior",
+     "sun": "Exterior",
+     "badges": [
+      "outdoor"
+     ],
+     "if_closed": "Look from the sidewalk.",
+     "src": [
+      "rialto-w"
      ]
     },
     {
-     "id": "millard",
-     "name": "Frank Lloyd Wright's Millard House (La Miniatura)",
-     "kind": "anchor",
+     "id": "museum",
+     "name": "South Pasadena Historical Museum (Meridian Iron Works)",
+     "kind": "oddity",
      "coord": [
-      -118.16174,
-      34.15543
+      -118.15739,
+      34.11516
      ],
      "dwell": [
-      5,
-      10
+      3,
+      5
      ],
-     "what": "Wright's first textile-block house, 1923, built for Alice Millard, a rare-book dealer, at 645 Prospect Crescent. The concrete blocks have a cruciform pattern and were cast with sand and gravel from the lot. It hangs over a wooded ravine; his son Lloyd added the studio in 1926. National Register, 1976.",
-     "look_for": "The patterned block walls through the trees.",
-     "photo": "From Prospect Crescent, or across the ravine from Rosemont Ave.",
-     "sat": "Street",
-     "sun": "Street",
+     "what": "An 1886 general store and small hotel that sold tickets for the first railroad through here before there was a station. It was later a church, a bike shop, a Japanese school and an iron works; now a local history museum, open Thursday evenings. The train you're about to catch runs on that same right-of-way.",
+     "look_for": "The old brick front beside the platform.",
+     "photo": "",
+     "sat": "Exterior (museum open Thu evenings)",
+     "sun": "Exterior",
+     "badges": [
+      "outdoor"
+     ],
+     "if_closed": "Look from outside.",
+     "src": [
+      "sphm-ao"
+     ]
+    },
+    {
+     "id": "tournament",
+     "name": "Tournament House and Wrigley Gardens",
+     "kind": "outdoor",
+     "coord": [
+      -118.16,
+      34.1396
+     ],
+     "dwell": [
+      10,
+      15
+     ],
+     "what": "William Wrigley Jr.'s mansion, now the Tournament of Roses headquarters. The gardens are a city park, open sunrise to sunset every day. The house is tour-only, on Thursdays in season.",
+     "look_for": "The rose garden and fountain on the Orange Grove side.",
+     "photo": "The pink mansion from the fountain.",
+     "sat": "Gardens sunrise-sunset",
+     "sun": "Gardens sunrise-sunset",
      "badges": [
       "outdoor",
-      "private home"
+      "free"
      ],
-     "if_closed": "Private home: look from the street.",
+     "if_closed": "If parade setup closes the gardens, see the house from Orange Grove Blvd.",
      "src": [
-      "millard-w",
-      "prospect-w"
+      "wrigley",
+      "th-tours"
      ]
     }
    ],
    "food": [
     {
-     "name": "Seed Bakery",
-     "where": "942 E Washington Blvd, mile 8.6",
-     "main": "Toasts, sandwiches and whole-grain bread milled in-house",
-     "hours": "Tue-Sat 8-3, Sun 8-2:30",
-     "src": [
-      "seed-lw",
-      "seed-hours"
-     ],
-     "note": "Locally owned."
-    },
-    {
-     "name": "Roma Market",
-     "where": "918 N Lake Ave, at the finish",
-     "main": "The nameless Italian sub",
+     "name": "Fair Oaks Pharmacy",
+     "where": "1526 Mission St, South Pasadena, mile 10.3",
+     "main": "Burgers, sandwiches, sundaes",
      "hours": "Check hours",
      "src": [
-      "roma-lw",
-      "roma-lataco"
+      "fop-w",
+      "fop-pbs"
      ],
-     "note": "Same family since at least 1950. Not vegan."
+     "note": "Family-owned since 2005; the pharmacy dates to 1915."
+    },
+    {
+     "name": "Nicole's Market and Cafe",
+     "where": "Meridian Ave by South Pasadena station",
+     "main": "French deli and cafe",
+     "hours": "Check hours",
+     "src": [
+      "nicoles"
+     ],
+     "note": "Backup at the finish."
     }
    ],
    "water": [
@@ -963,21 +1179,21 @@
      "text": "Use the restroom at Del Mar station area before the bus; there's nothing sure until Brookside Park."
     },
     {
-     "mile_hint": 4.5,
+     "mile_hint": 4.4,
      "text": "Brookside Park: the most likely restrooms on the walk's first half."
     },
     {
-     "mile_hint": 7.45,
-     "text": "La Pintoresca Park and Library."
+     "mile_hint": 8.3,
+     "text": "Restroom near the casting pond."
     },
     {
-     "mile_hint": 8.6,
-     "text": "Restrooms at lunch, for customers."
+     "mile_hint": 10.3,
+     "text": "Restrooms at the pharmacy, for customers."
     }
    ],
    "recheck": [
     "The Rose Bowl event calendar for your date.",
-    "Seed Bakery's and Roma Market's hours for your day.",
+    "Fair Oaks Pharmacy's hours for your day.",
     "Metro 662 times from Raymond / Del Mar (the Transit app or metro.net).",
     "The Arroyo trails after heavy rain."
    ]
@@ -1804,6 +2020,30 @@
    "title": "Roma Market",
    "url": "https://theinfatuation.com/los-angeles/reviews/roma-market-italian-deli",
    "publisher": "The Infatuation",
+   "checked": "2026-12-21"
+  },
+  "fop-pbs": {
+   "title": "Iconic neighborhood restaurants: South Pasadena",
+   "url": "https://www.pbssocal.org/food/iconic-neighborhood-restaurants-south-pasadena",
+   "publisher": "PBS SoCal",
+   "checked": "2026-12-21"
+  },
+  "rialto-w": {
+   "title": "Rialto Theatre (South Pasadena, California)",
+   "url": "https://en.wikipedia.org/wiki/Rialto_Theatre_(South_Pasadena,_California)",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "nicoles": {
+   "title": "Nicole's Market & Cafe",
+   "url": "https://southpasadena.net/eat/nicoles-market-cafe/",
+   "publisher": "South Pasadena Chamber",
+   "checked": "2026-12-21"
+  },
+  "sphm-ao": {
+   "title": "South Pasadena Historical Museum",
+   "url": "https://atlasobscura.com/places/south-pasadena-historical-museum",
+   "publisher": "Atlas Obscura",
    "checked": "2026-12-21"
   }
  }
