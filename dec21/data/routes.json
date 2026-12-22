@@ -21,10 +21,7 @@
     "parking": "",
     "src": []
    },
-   "finish": {
-    "name": "Ayara Thai, 6245 W 87th St",
-    "ride": "You finish where you started."
-   },
+   "finish": null,
    "start_window": [
     "18:20",
     "18:30"
