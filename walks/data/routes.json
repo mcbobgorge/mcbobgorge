@@ -1,0 +1,1810 @@
+{
+ "generated": "2026-12-21",
+ "routes": [
+  {
+   "id": "pasadena-cross",
+   "name": "Pasadena, across the grain: JPL's first rocket, Devil's Gate, Jackie Robinson's street, and Bungalow Heaven",
+   "headline": "Ride the bus to the top of the Arroyo, walk the wash where JPL fired its first rocket and down the creek to the Rose Bowl, then leave the creek and cross the city east: Prospect Park's 1908 bridge, over the 210, the block where Jackie Robinson grew up, a hotel site turned park, the bungalow courts and craft-reuse shops of Washington Blvd, a whole-grain bakery for lunch, Bungalow Heaven, and Roma Market's nameless sandwich at the bus stop.",
+   "pick_if": "you want the Arroyo and the neighborhoods north of downtown that tourists skip, on trail first and local streets second.",
+   "best_day": "sat",
+   "day_note": {
+    "sat": "Best day. The Devil's Gate trails are open, La Pintoresca Library is open 10-6, and Seed Bakery is open to 3.",
+    "sun": "Works too: the library is closed, Seed closes at 2:30, and Remainders opens at 11."
+   },
+   "start": {
+    "name": "Lincoln Ave at Altadena Dr (Metro 662 stop)",
+    "coord": [
+     -118.159137,
+     34.198008
+    ],
+    "transit": "Park in the Del Mar station garage (or ride the A Line there). Take Metro 662 from Raymond Ave at Del Mar Blvd, outside the station, toward Altadena; get off at Lincoln / Altadena. Weekend buses leave Raymond / Del Mar at 7:50, 8:21 and 8:52 and reach Lincoln / Altadena at 8:13, 8:45 and 9:16. The start is on the edge of Altadena, which the January 2025 Eaton Fire hit hard; expect rebuilding.",
+    "parking": "",
+    "src": [
+     "metro-662"
+    ]
+   },
+   "finish": {
+    "name": "Lake Ave at Mountain St (Metro 662 stop), outside Roma Market",
+    "ride": "Metro 662 southbound from Lake / Mountain runs about every 30 minutes on weekends: four minutes to Lake A Line station, about 14 to Raymond / Del Mar by Del Mar station, where you started."
+   },
+   "start_window": [
+    "08:13",
+    "08:45"
+   ],
+   "cutoffs": [
+    "Arroyo trails are open dawn to dusk. You're off the dirt by about 10:30 to 11:30.",
+    "Seed Bakery closes at 3 pm (2:30 Sunday). Leave the Rose Bowl by about 11:30 to make it.",
+    "Check the Rose Bowl calendar: on game and concert days the area around it is parking.",
+    "Late December to early January, Rose Parade setup can crowd the Rose Bowl area."
+   ],
+   "bailout": "Metro 662 runs on Lincoln Ave, half a mile east of the Arroyo, from Altadena Dr down to Washington Blvd, then east on Washington Blvd past Fair Oaks to Los Robles. From Pepper St on, you're never more than a few blocks from it.",
+   "original_ideas": [],
+   "variants": [
+    {
+     "id": "main",
+     "label": "Main: Altadena Dr to Lake Ave",
+     "note": "Hahamongna, Devil's Gate, the Arroyo trails, the Rose Bowl, Prospect Park, Pepper St, La Pintoresca, Washington Blvd, Bungalow Heaven and Roma Market.",
+     "miles": 9.79,
+     "gain_ft": 360,
+     "geometry": "routes/pasadena-cross.geojson#main",
+     "stops": [
+      {
+       "id": "hahamongna",
+       "mile": 1.19,
+       "arrive": [
+        "8:36",
+        "9:13"
+       ]
+      },
+      {
+       "id": "rocket",
+       "mile": 1.19,
+       "arrive": [
+        "8:41",
+        "9:23"
+       ]
+      },
+      {
+       "id": "devilsgate",
+       "mile": 2.63,
+       "arrive": [
+        "9:13",
+        "10:03"
+       ]
+      },
+      {
+       "id": "arroyo-trail",
+       "mile": 3.17,
+       "arrive": [
+        "9:29",
+        "10:26"
+       ]
+      },
+      {
+       "id": "brookside",
+       "mile": 4.47,
+       "arrive": [
+        "9:55",
+        "11:02"
+       ]
+      },
+      {
+       "id": "rosebowl",
+       "mile": 5.08,
+       "arrive": [
+        "10:12",
+        "11:26"
+       ]
+      },
+      {
+       "id": "prospect",
+       "mile": 5.82,
+       "arrive": [
+        "10:37",
+        "11:59"
+       ]
+      },
+      {
+       "id": "freeway",
+       "mile": 6.32,
+       "arrive": [
+        "10:52",
+        "12:21"
+       ]
+      },
+      {
+       "id": "robinson",
+       "mile": 6.97,
+       "arrive": [
+        "11:08",
+        "12:42"
+       ]
+      },
+      {
+       "id": "lapintoresca",
+       "mile": 7.46,
+       "arrive": [
+        "11:28",
+        "1:09"
+       ]
+      },
+      {
+       "id": "washcourt",
+       "mile": 7.97,
+       "arrive": [
+        "11:43",
+        "1:31"
+       ]
+      },
+      {
+       "id": "remainders",
+       "mile": 8.36,
+       "arrive": [
+        "11:54",
+        "1:45"
+       ]
+      },
+      {
+       "id": "lunch",
+       "mile": 8.57,
+       "arrive": [
+        "12:08",
+        "2:10"
+       ]
+      },
+      {
+       "id": "bungalow",
+       "mile": 9.25,
+       "arrive": [
+        "12:52",
+        "3:07"
+       ]
+      },
+      {
+       "id": "roma",
+       "mile": 9.78,
+       "arrive": [
+        "1:12",
+        "3:34"
+       ]
+      }
+     ],
+     "transit": null
+    },
+    {
+     "id": "cut",
+     "label": "Cut: skip Hahamongna and Bungalow Heaven",
+     "note": "Ride the 662 to Lincoln / Woodbury and walk Woodbury Rd straight to Devil's Gate Dam. End on Washington Blvd at Lake Ave, at the 662 stop, after Remainders.",
+     "miles": 6.47,
+     "gain_ft": 250,
+     "geometry": "routes/pasadena-cross.geojson#cut",
+     "stops": [
+      {
+       "id": "arroyo-trail",
+       "mile": 1.27,
+       "arrive": [
+        "8:38",
+        "9:15"
+       ]
+      },
+      {
+       "id": "rosebowl",
+       "mile": 3.06,
+       "arrive": [
+        "9:14",
+        "10:03"
+       ]
+      },
+      {
+       "id": "prospect",
+       "mile": 3.8,
+       "arrive": [
+        "9:39",
+        "10:36"
+       ]
+      },
+      {
+       "id": "freeway",
+       "mile": 4.3,
+       "arrive": [
+        "9:54",
+        "10:58"
+       ]
+      },
+      {
+       "id": "robinson",
+       "mile": 4.95,
+       "arrive": [
+        "10:10",
+        "11:18"
+       ]
+      },
+      {
+       "id": "lapintoresca",
+       "mile": 5.44,
+       "arrive": [
+        "10:29",
+        "11:45"
+       ]
+      },
+      {
+       "id": "washcourt",
+       "mile": 5.95,
+       "arrive": [
+        "10:45",
+        "12:07"
+       ]
+      },
+      {
+       "id": "remainders",
+       "mile": 6.34,
+       "arrive": [
+        "10:55",
+        "12:22"
+       ]
+      },
+      {
+       "id": "lunch",
+       "mile": 6.47,
+       "arrive": [
+        "11:08",
+        "12:45"
+       ]
+      }
+     ],
+     "transit": "metro-662"
+    },
+    {
+     "id": "ext",
+     "label": "Extension: the Millard House, and walk to the train",
+     "note": "After the Rose Bowl, loop south on Rosemont Ave and Prospect Crescent past Frank Lloyd Wright's Millard House before the bridge, and at the end walk Lake Ave down to Lake A Line station instead of taking the bus.",
+     "miles": 11.77,
+     "gain_ft": 440,
+     "geometry": "routes/pasadena-cross.geojson#ext",
+     "stops": [
+      {
+       "id": "hahamongna",
+       "mile": 1.19,
+       "arrive": [
+        "8:36",
+        "9:13"
+       ]
+      },
+      {
+       "id": "rocket",
+       "mile": 1.19,
+       "arrive": [
+        "8:41",
+        "9:23"
+       ]
+      },
+      {
+       "id": "devilsgate",
+       "mile": 2.63,
+       "arrive": [
+        "9:13",
+        "10:03"
+       ]
+      },
+      {
+       "id": "arroyo-trail",
+       "mile": 3.17,
+       "arrive": [
+        "9:29",
+        "10:26"
+       ]
+      },
+      {
+       "id": "brookside",
+       "mile": 4.47,
+       "arrive": [
+        "9:55",
+        "11:02"
+       ]
+      },
+      {
+       "id": "rosebowl",
+       "mile": 5.08,
+       "arrive": [
+        "10:12",
+        "11:26"
+       ]
+      },
+      {
+       "id": "millard",
+       "mile": 5.87,
+       "arrive": [
+        "10:38",
+        "12:00"
+       ]
+      },
+      {
+       "id": "prospect",
+       "mile": 7.14,
+       "arrive": [
+        "11:08",
+        "12:41"
+       ]
+      },
+      {
+       "id": "freeway",
+       "mile": 7.64,
+       "arrive": [
+        "11:23",
+        "1:03"
+       ]
+      },
+      {
+       "id": "robinson",
+       "mile": 8.28,
+       "arrive": [
+        "11:39",
+        "1:23"
+       ]
+      },
+      {
+       "id": "lapintoresca",
+       "mile": 8.77,
+       "arrive": [
+        "11:59",
+        "1:50"
+       ]
+      },
+      {
+       "id": "washcourt",
+       "mile": 9.28,
+       "arrive": [
+        "12:14",
+        "2:12"
+       ]
+      },
+      {
+       "id": "remainders",
+       "mile": 9.67,
+       "arrive": [
+        "12:25",
+        "2:27"
+       ]
+      },
+      {
+       "id": "lunch",
+       "mile": 9.89,
+       "arrive": [
+        "12:39",
+        "2:52"
+       ]
+      },
+      {
+       "id": "bungalow",
+       "mile": 10.56,
+       "arrive": [
+        "1:23",
+        "3:48"
+       ]
+      },
+      {
+       "id": "roma",
+       "mile": 11.09,
+       "arrive": [
+        "1:43",
+        "4:16"
+       ]
+      }
+     ],
+     "transit": null
+    }
+   ],
+   "legs": [
+    {
+     "from": "hahamongna",
+     "to": "rocket",
+     "from_mile": 1.19,
+     "to_mile": 1.19,
+     "directions": "A few steps on, at the bottom of the wash."
+    },
+    {
+     "from": "rocket",
+     "to": "devilsgate",
+     "from_mile": 1.19,
+     "to_mile": 2.63,
+     "directions": "South along the basin trails to the dam."
+    },
+    {
+     "from": "devilsgate",
+     "to": "arroyo-trail",
+     "from_mile": 2.63,
+     "to_mile": 3.17,
+     "directions": "Across the dam and down the path on the south side, under the 210."
+    },
+    {
+     "from": "arroyo-trail",
+     "to": "brookside",
+     "from_mile": 3.17,
+     "to_mile": 4.47,
+     "directions": "South on the trail along the stream to Brookside Park."
+    },
+    {
+     "from": "brookside",
+     "to": "rosebowl",
+     "from_mile": 4.47,
+     "to_mile": 5.08,
+     "directions": "Past the golf course to the stadium."
+    },
+    {
+     "from": "rosebowl",
+     "to": "prospect",
+     "from_mile": 5.08,
+     "to_mile": 5.82,
+     "directions": "South on Arroyo Blvd, then east on Seco St to the bridge."
+    },
+    {
+     "from": "prospect",
+     "to": "freeway",
+     "from_mile": 5.82,
+     "to_mile": 6.32,
+     "directions": "Over the bridge and up Prospect Blvd to Orange Grove, then east on Mountain St."
+    },
+    {
+     "from": "freeway",
+     "to": "robinson",
+     "from_mile": 6.32,
+     "to_mile": 6.97,
+     "directions": "East on Mountain St, then north on Glen Ave and across on Claremont St to Pepper St."
+    },
+    {
+     "from": "robinson",
+     "to": "lapintoresca",
+     "from_mile": 6.97,
+     "to_mile": 7.46,
+     "directions": "East on Pepper St, then Sunset Ave to Washington Blvd and east to Fair Oaks Ave."
+    },
+    {
+     "from": "lapintoresca",
+     "to": "washcourt",
+     "from_mile": 7.46,
+     "to_mile": 7.97,
+     "directions": "East on Washington Blvd."
+    },
+    {
+     "from": "washcourt",
+     "to": "remainders",
+     "from_mile": 7.97,
+     "to_mile": 8.36,
+     "directions": "East on Washington Blvd past Lake Ave."
+    },
+    {
+     "from": "remainders",
+     "to": "lunch",
+     "from_mile": 8.36,
+     "to_mile": 8.57,
+     "directions": "A block and a half east."
+    },
+    {
+     "from": "lunch",
+     "to": "bungalow",
+     "from_mile": 8.57,
+     "to_mile": 9.25,
+     "directions": "South on Mentor Ave into Bungalow Heaven, then Claremont St, Catalina Ave, Bell St and Mar Vista Ave to the park."
+    },
+    {
+     "from": "bungalow",
+     "to": "roma",
+     "from_mile": 9.25,
+     "to_mile": 9.78,
+     "directions": "Through the park to Mountain St and west to Lake Ave."
+    },
+    {
+     "from": "roma",
+     "to": "finish",
+     "from_mile": 9.78,
+     "to_mile": 9.79,
+     "directions": "The 662 stop is at the corner."
+    }
+   ],
+   "stops": [
+    {
+     "id": "hahamongna",
+     "name": "Hahamongna basin, West Rim Trail",
+     "kind": "outdoor",
+     "coord": [
+      -118.1719,
+      34.1969
+     ],
+     "dwell": [
+      5,
+      10
+     ],
+     "what": "The dry basin behind Devil's Gate Dam, about 1,300 acres of watershed between the mountains and JPL, named for the Hahamongna settlement that stood here. The disc golf course by the Oak Grove Dr entrance is billed as the world's first permanent one.",
+     "look_for": "JPL's buildings across the basin to the west.",
+     "photo": "South down the basin toward the dam.",
+     "sat": "Dawn to dusk",
+     "sun": "Dawn to dusk",
+     "badges": [
+      "outdoor",
+      "trail"
+     ],
+     "if_closed": "If the rim trail is closed, use the paved Oak Grove Dr path above it.",
+     "src": [
+      "haha-pbs",
+      "arroyo-guide"
+     ]
+    },
+    {
+     "id": "rocket",
+     "name": "Where JPL began: the 1936 rocket test",
+     "kind": "oddity",
+     "coord": [
+      -118.172,
+      34.1972
+     ],
+     "dwell": [
+      3,
+      5
+     ],
+     "what": "On Halloween 1936, a group from Caltech's aeronautics lab fired their first rocket motor in this riverbed, about 400 yards southeast of JPL's founders' marker. The oxygen hose caught fire. Their project became the Jet Propulsion Laboratory in 1944. One of them, Jack Parsons, also led the California lodge of Aleister Crowley's occult order. The marker itself is inside JPL and not open to the public.",
+     "look_for": "The flat sandy wash below the rim: you're standing over it.",
+     "photo": "The wash with JPL behind.",
+     "sat": "Trail",
+     "sun": "Trail",
+     "badges": [
+      "outdoor"
+     ],
+     "if_closed": "Nothing to close.",
+     "src": [
+      "rocket-hmdb",
+      "rocket-jpl",
+      "devilsgate-laist"
+     ]
+    },
+    {
+     "id": "devilsgate",
+     "name": "Devil's Gate Dam",
+     "kind": "oddity",
+     "coord": [
+      -118.176,
+      34.1855
+     ],
+     "dwell": [
+      5,
+      10
+     ],
+     "what": "A flood-control dam built here in 1920 after the 1914 floods, at a gap named for a rock that looks like a horned devil. The rock sits below the dam above a locked tunnel; the city says the 1998 reinforcement covered part of the formation. Stories of Parsons holding rituals at the gate are unconfirmed.",
+     "look_for": "Look down from the dam toward the gorge for the face.",
+     "photo": "The spillway gorge from the dam.",
+     "sat": "Open weekends",
+     "sun": "Open weekends",
+     "badges": [
+      "outdoor",
+      "trail"
+     ],
+     "if_closed": "Some Devil's Gate trails close on weekdays for county work; weekends are open. If the dam crossing is closed, use Oak Grove Dr.",
+     "src": [
+      "arroyo-guide",
+      "devilsgate-laist",
+      "devilsgate-to",
+      "devilsgate-dpw"
+     ]
+    },
+    {
+     "id": "arroyo-trail",
+     "name": "Central Arroyo trails",
+     "kind": "outdoor",
+     "coord": [
+      -118.1731,
+      34.18
+     ],
+     "dwell": [
+      0,
+      5
+     ],
+     "what": "About two miles of dirt trail south from the dam through the natural stream reaches, one of the Arroyo Seco's few natural stream reaches.",
+     "look_for": "Water in the stream after rain.",
+     "photo": "Back north toward the dam and the mountains.",
+     "sat": "Dawn to dusk",
+     "sun": "Dawn to dusk",
+     "badges": [
+      "outdoor",
+      "trail"
+     ],
+     "if_closed": "If muddy, walk the paved bike path alongside.",
+     "src": [
+      "arroyo-guide"
+     ]
+    },
+    {
+     "id": "brookside",
+     "name": "Brookside Park",
+     "kind": "outdoor",
+     "coord": [
+      -118.169,
+      34.166
+     ],
+     "dwell": [
+      5,
+      10
+     ],
+     "what": "Jackie Robinson Stadium, the Rose Bowl Aquatics Center, and Kidspace Children's Museum in the old Fanny Morrison Horticultural Center.",
+     "look_for": "The baseball stadium named for Pasadena's own.",
+     "photo": "Across the golf course to the stadium.",
+     "sat": "6 am-10 pm",
+     "sun": "6 am-10 pm",
+     "badges": [
+      "outdoor"
+     ],
+     "if_closed": "Nothing to close.",
+     "src": [
+      "arroyo-guide"
+     ]
+    },
+    {
+     "id": "rosebowl",
+     "name": "The Rose Bowl",
+     "kind": "anchor",
+     "coord": [
+      -118.169,
+      34.1615
+     ],
+     "dwell": [
+      10,
+      15
+     ],
+     "what": "Built in 1922, a National Historic Landmark. The 3.3-mile Rose Bowl Loop around it is a road shared with walkers, who are asked to go counterclockwise.",
+     "look_for": "The stadium from the loop.",
+     "photo": "From the south lawn.",
+     "sat": "Exterior; closed on game and event days",
+     "sun": "Exterior; closed on game and event days",
+     "badges": [
+      "outdoor"
+     ],
+     "if_closed": "On event days the area fills with parking; stay on the loop.",
+     "src": [
+      "arroyo-guide"
+     ]
+    },
+    {
+     "id": "prospect",
+     "name": "Prospect Park and the 1908 bridge",
+     "kind": "outdoor",
+     "coord": [
+      -118.1621,
+      34.1587
+     ],
+     "dwell": [
+      5,
+      10
+     ],
+     "what": "Leave the Arroyo here. The Prospect Park tract started in 1904; in 1908 the Prospect Blvd bridge went across the ravine to tie it to the Arroyo Park tract. The curving streets are lined with camphor trees and palms, and the district holds work by Frank Lloyd Wright, Greene and Greene, the Heineman brothers and Myron Hunt. National Register, 1983.",
+     "look_for": "The bridge's railings, and the ravine below it.",
+     "photo": "Up Prospect Blvd under the camphors.",
+     "sat": "Street",
+     "sun": "Street",
+     "badges": [
+      "outdoor",
+      "private homes"
+     ],
+     "if_closed": "Private homes: sidewalk only.",
+     "src": [
+      "prospect-w"
+     ]
+    },
+    {
+     "id": "freeway",
+     "name": "Over the Foothill Freeway",
+     "kind": "oddity",
+     "coord": [
+      -118.1585,
+      34.1621
+     ],
+     "dwell": [
+      3,
+      5
+     ],
+     "what": "Mountain St crosses the 210 here. A 2024 UCLA study for the city found that the 210 and 710, built between 1950 and 1980, along with urban renewal and housing discrimination, left the neighborhoods around them more segregated, even as Pasadena as a whole became less so. The blocks you're about to walk into are the ones north of the interchange.",
+     "look_for": "Look south down the trench toward downtown.",
+     "photo": "The freeway trench from the bridge rail.",
+     "sat": "Street",
+     "sun": "Street",
+     "badges": [
+      "outdoor"
+     ],
+     "if_closed": "Nothing to close.",
+     "src": [
+      "freeway-ucla"
+     ]
+    },
+    {
+     "id": "robinson",
+     "name": "Jackie Robinson's home site, 121 Pepper St",
+     "kind": "anchor",
+     "coord": [
+      -118.15316,
+      34.16777
+     ],
+     "dwell": [
+      10,
+      15
+     ],
+     "what": "The Robinson family lived here from 1922 to 1946: Mallie Robinson and her children, including Jackie and Mack, who won silver in the 200 m at the 1936 Olympics. The house was torn down in the 1970s and replaced in 1977. For years the only sign was a flat plaque in the sidewalk; a local historian pushed from 2020 for something more visible, and the city now has a full marker here. Jackie starred in four sports at John Muir High before UCLA.",
+     "look_for": "The marker and the sidewalk plaque at the curb.",
+     "photo": "The marker with Pepper St behind it.",
+     "sat": "Street",
+     "sun": "Street",
+     "badges": [
+      "outdoor",
+      "free"
+     ],
+     "if_closed": "Private home behind it: sidewalk only.",
+     "src": [
+      "robinson-hmdb",
+      "robinson-cbs",
+      "robinson-pn"
+     ]
+    },
+    {
+     "id": "lapintoresca",
+     "name": "La Pintoresca Park and Library",
+     "kind": "outdoor",
+     "coord": [
+      -118.1499,
+      34.169
+     ],
+     "dwell": [
+      5,
+      10
+     ],
+     "what": "A whole block that was the Painter Hotel, built in 1888 by a Quaker, John Hunt Painter, renamed La Pintoresca (\"the picturesque\") after he died, and burned in 1912. The city bought it for a park in 1915; Ralph Cornell and Theodore Payne laid it out in 1924. The Spanish Revival library came in 1930 and still keeps the hotel's name.",
+     "look_for": "The arroyo-stone fountains, the old pergola and the library's tile.",
+     "photo": "The library across the lawn.",
+     "sat": "Library 10-6; park open",
+     "sun": "Library closed; park open",
+     "badges": [
+      "outdoor",
+      "free",
+      "restrooms"
+     ],
+     "if_closed": "The park is open even when the library isn't.",
+     "src": [
+      "lapin-tclf",
+      "lapin-lib"
+     ]
+    },
+    {
+     "id": "washcourt",
+     "name": "Washington Court",
+     "kind": "oddity",
+     "coord": [
+      -118.14095,
+      34.16903
+     ],
+     "dwell": [
+      3,
+      5
+     ],
+     "what": "Six English Cottage Revival bungalows around a shared court, built in 1924 and on the National Register since 1994. The city calls Pasadena the birthplace of the bungalow court: small houses around a garden instead of an apartment block.",
+     "look_for": "The steep cottage roofs around the center walk.",
+     "photo": "Straight down the court from the sidewalk.",
+     "sat": "Street",
+     "sun": "Street",
+     "badges": [
+      "outdoor",
+      "private homes"
+     ],
+     "if_closed": "Private homes: look from the sidewalk.",
+     "src": [
+      "washcourt-w",
+      "courts-tour"
+     ]
+    },
+    {
+     "id": "remainders",
+     "name": "Remainders Creative Reuse",
+     "kind": "popin",
+     "coord": [
+      -118.13447,
+      34.16903
+     ],
+     "dwell": [
+      10,
+      20
+     ],
+     "what": "A nonprofit thrift store for art and craft supplies in a 6,000 sq ft building at 787 E Washington Blvd: bins of donated fabric, paper, buttons and odd industrial leftovers, sold cheap, with open studio hours and classes.",
+     "look_for": "The bins by weight and the odd stuff by the register.",
+     "photo": "",
+     "sat": "10 am-6 pm",
+     "sun": "11 am-4 pm",
+     "badges": [
+      "indoor",
+      "local"
+     ],
+     "if_closed": "Closed Mondays.",
+     "src": [
+      "remainders",
+      "remainders-vp"
+     ]
+    },
+    {
+     "id": "lunch",
+     "name": "Seed Bakery (lunch)",
+     "kind": "food",
+     "coord": [
+      -118.13107,
+      34.1688
+     ],
+     "dwell": [
+      30,
+      40
+     ],
+     "what": "Joseph Abrakjian, a longtime farmers market baker, mills whole grains in-house (spelt, farro, dark rye, red Sonoran wheat) for long-fermented loaves. LA Weekly's 2016 review lists toasts, sandwiches and bowls along with the bread and pastries.",
+     "look_for": "The mill and the loaves.",
+     "photo": "",
+     "sat": "8 am-3 pm",
+     "sun": "8 am-2:30 pm",
+     "badges": [
+      "food",
+      "local"
+     ],
+     "if_closed": "Roma Market, at the finish 1.2 miles on, has sandwiches.",
+     "src": [
+      "seed-lw",
+      "seed-vp",
+      "seed-hours"
+     ],
+     "vegan": "Ask; avocado or carrot pesto toast on their bread"
+    },
+    {
+     "id": "bungalow",
+     "name": "Bungalow Heaven and McDonald Park",
+     "kind": "anchor",
+     "coord": [
+      -118.1273,
+      34.16256
+     ],
+     "dwell": [
+      10,
+      15
+     ],
+     "what": "Six blocks by six of mostly 1905-1920 Craftsman bungalows: about 50-foot lots, front porches, oaks, camphors and fan palms, and the mountains at the top of every north-south street. Pasadena's first local landmark district (1989), on the National Register since 2008. McDonald Park in the middle was a water reservoir.",
+     "look_for": "Porches, clinker brick, river rock, and the mountains up Catalina Ave.",
+     "photo": "Looking north up Catalina to the San Gabriels.",
+     "sat": "Street",
+     "sun": "Street",
+     "badges": [
+      "outdoor",
+      "private homes"
+     ],
+     "if_closed": "Private homes: sidewalk only.",
+     "src": [
+      "bh-apa"
+     ]
+    },
+    {
+     "id": "roma",
+     "name": "Roma Market",
+     "kind": "food",
+     "coord": [
+      -118.13232,
+      34.16182
+     ],
+     "dwell": [
+      10,
+      15
+     ],
+     "what": "An Italian grocery at 918 N Lake Ave, run by Rosario Mazzeo, who came from Sicily in 1950 to work for his uncle here. He has made one sandwich since 1975, with no name and no menu: mortadella, capicola, salami and provolone with olive oil on a roll, wrapped in pink paper and stacked on the counter. L.A. Taco put it at $6 in 2022.",
+     "look_for": "The stack of pink-wrapped subs at the back counter.",
+     "photo": "",
+     "sat": "Check hours",
+     "sun": "Check hours",
+     "badges": [
+      "food",
+      "local"
+     ],
+     "if_closed": "If it's closed, the bus stop is right outside.",
+     "src": [
+      "roma-lw",
+      "roma-lataco",
+      "roma-inf"
+     ]
+    },
+    {
+     "id": "millard",
+     "name": "Frank Lloyd Wright's Millard House (La Miniatura)",
+     "kind": "anchor",
+     "coord": [
+      -118.16174,
+      34.15543
+     ],
+     "dwell": [
+      5,
+      10
+     ],
+     "what": "Wright's first textile-block house, 1923, built for Alice Millard, a rare-book dealer, at 645 Prospect Crescent. The concrete blocks have a cruciform pattern and were cast with sand and gravel from the lot. It hangs over a wooded ravine; his son Lloyd added the studio in 1926. National Register, 1976.",
+     "look_for": "The patterned block walls through the trees.",
+     "photo": "From Prospect Crescent, or across the ravine from Rosemont Ave.",
+     "sat": "Street",
+     "sun": "Street",
+     "badges": [
+      "outdoor",
+      "private home"
+     ],
+     "if_closed": "Private home: look from the street.",
+     "src": [
+      "millard-w",
+      "prospect-w"
+     ]
+    }
+   ],
+   "food": [
+    {
+     "name": "Seed Bakery",
+     "where": "942 E Washington Blvd, mile 8.6",
+     "main": "Toasts, sandwiches and whole-grain bread milled in-house",
+     "hours": "Tue-Sat 8-3, Sun 8-2:30",
+     "src": [
+      "seed-lw",
+      "seed-hours"
+     ],
+     "note": "Locally owned."
+    },
+    {
+     "name": "Roma Market",
+     "where": "918 N Lake Ave, at the finish",
+     "main": "The nameless Italian sub",
+     "hours": "Check hours",
+     "src": [
+      "roma-lw",
+      "roma-lataco"
+     ],
+     "note": "Same family since at least 1950. Not vegan."
+    }
+   ],
+   "water": [
+    {
+     "mile_hint": 0.0,
+     "text": "Use the restroom at Del Mar station area before the bus; there's nothing sure until Brookside Park."
+    },
+    {
+     "mile_hint": 4.5,
+     "text": "Brookside Park: the most likely restrooms on the walk's first half."
+    },
+    {
+     "mile_hint": 7.45,
+     "text": "La Pintoresca Park and Library."
+    },
+    {
+     "mile_hint": 8.6,
+     "text": "Restrooms at lunch, for customers."
+    }
+   ],
+   "recheck": [
+    "The Rose Bowl event calendar for your date.",
+    "Seed Bakery's and Roma Market's hours for your day.",
+    "Metro 662 times from Raymond / Del Mar (the Transit app or metro.net).",
+    "The Arroyo trails after heavy rain."
+   ]
+  }
+ ],
+ "sources": {
+  "cma": {
+   "title": "Cabrillo Marine Aquarium: admission and open hours",
+   "url": "https://cma.recreation.parks.lacity.gov/plan-your-visit/admission-open-hours",
+   "publisher": "City of LA",
+   "checked": "2026-12-21"
+  },
+  "pflh": {
+   "title": "Point Fermin Lighthouse",
+   "url": "https://recreation.parks.lacity.gov/pflighthouse",
+   "publisher": "City of LA Rec & Parks",
+   "checked": "2026-12-21"
+  },
+  "pflh-w": {
+   "title": "Point Fermin Light",
+   "url": "https://en.wikipedia.org/wiki/Point_Fermin_Light",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "lamm": {
+   "title": "Los Angeles Maritime Museum: visit",
+   "url": "https://lamaritimemuseum.org/",
+   "publisher": "LA Maritime Museum",
+   "checked": "2026-12-21"
+  },
+  "lamm-w": {
+   "title": "Los Angeles Maritime Museum",
+   "url": "https://en.wikipedia.org/wiki/Los_Angeles_Maritime_Museum",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "fm-laist": {
+   "title": "The Fort MacArthur bunkers (Oct 2010)",
+   "url": "https://laist.com/news/the-fort-macarthur-bunkers",
+   "publisher": "LAist",
+   "checked": "2026-12-21"
+  },
+  "fm-rap": {
+   "title": "Fort MacArthur Museum",
+   "url": "https://recreation.parks.lacity.gov/node/922",
+   "publisher": "City of LA Rec & Parks",
+   "checked": "2026-12-21"
+  },
+  "fm-dla": {
+   "title": "Fort MacArthur Museum",
+   "url": "https://www.discoverlosangeles.com/things-to-do/fort-macarthur-museum",
+   "publisher": "Discover Los Angeles",
+   "checked": "2026-12-21"
+  },
+  "fm-w": {
+   "title": "Fort MacArthur",
+   "url": "https://en.wikipedia.org/wiki/Fort_MacArthur",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "fm-ao": {
+   "title": "Fort MacArthur Museum",
+   "url": "https://www.atlasobscura.com/places/fort-macarthur-museum",
+   "publisher": "Atlas Obscura",
+   "checked": "2026-12-21"
+  },
+  "bsmrr": {
+   "title": "Belmont Shore Model Railroad Club",
+   "url": "https://belmontshorerr.com/?p=94",
+   "publisher": "Belmont Shore RR Club",
+   "checked": "2026-12-21"
+  },
+  "bsmrr-spt": {
+   "title": "Belmont Shore Model Railroad Club (event listing)",
+   "url": "https://sanpedrotoday.com/event/belmont-shore-model-railroad-club-11/",
+   "publisher": "San Pedro Today",
+   "checked": "2026-12-21"
+  },
+  "bell-w": {
+   "title": "Korean Bell of Friendship",
+   "url": "https://en.wikipedia.org/wiki/Korean_Bell_of_Friendship",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "wp-rap": {
+   "title": "White Point Park (Nature Preserve)",
+   "url": "https://recreation.parks.lacity.gov/park/white-point",
+   "publisher": "City of LA Rec & Parks",
+   "checked": "2026-12-21"
+  },
+  "wp-pvplc": {
+   "title": "Educational activities, White Point Nature Education Center",
+   "url": "https://pvplc.org/?p=226",
+   "publisher": "Palos Verdes Peninsula Land Conservancy",
+   "checked": "2026-12-21"
+  },
+  "pdm-boe": {
+   "title": "Paseo del Mar Permanent Restoration Project",
+   "url": "https://engineering.lacity.gov/about-us/divisions/environmental-management/projects/paseo-del-mar-permanent-restoration-project-e1907791",
+   "publisher": "LA Bureau of Engineering",
+   "checked": "2026-12-21"
+  },
+  "pdm-boe2": {
+   "title": "White Point landslide project summary",
+   "url": "https://engineering.lacity.gov/about-us/divisions/geotechnical-engineering/white-point-landslide-project-summaryArchived",
+   "publisher": "LA Bureau of Engineering",
+   "checked": "2026-12-21"
+  },
+  "sc-boe": {
+   "title": "Sunken City Safety Fencing",
+   "url": "https://engineering.lacity.gov/about-us/divisions/environmental-management/projects/sunken-city-safety-fencing",
+   "publisher": "LA Bureau of Engineering",
+   "checked": "2026-12-21"
+  },
+  "sc-laist": {
+   "title": "Sunken City could reopen",
+   "url": "https://laist.com/news/la-history/san-pedro-sunken-city-reopen-landslide-point-fermin",
+   "publisher": "LAist",
+   "checked": "2026-12-21"
+  },
+  "sc-w": {
+   "title": "The Sunken City",
+   "url": "https://en.wikipedia.org/wiki/The_Sunken_City",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "wg-w": {
+   "title": "Warner Grand Theatre",
+   "url": "https://en.wikipedia.org/wiki/Warner_Grand_Theatre",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "chori": {
+   "title": "The Chori-Man online menu",
+   "url": "https://order.online/store/-457422/",
+   "publisher": "The Chori-Man (ordering page)",
+   "checked": "2026-12-21"
+  },
+  "chori-dla": {
+   "title": "Get to know The Chori-Man",
+   "url": "https://discoverlosangeles.com/eat-drink/get-to-know-the-chori-man",
+   "publisher": "Discover Los Angeles",
+   "checked": "2026-12-21"
+  },
+  "koryu": {
+   "title": "Ko Ryu Ramen (San Pedro) menu",
+   "url": "https://order.online/store/-764536/",
+   "publisher": "Ko Ryu Ramen (ordering page)",
+   "checked": "2026-12-21"
+  },
+  "metro-246": {
+   "title": "Line 246 timetable, effective June 7, 2026",
+   "url": "https://mybus.metro.net/files/schedules/246_TT_06-7-26.pdf",
+   "publisher": "LA Metro",
+   "checked": "2026-12-21"
+  },
+  "metro-j": {
+   "title": "J Line",
+   "url": "https://www.metro.net/j-line/",
+   "publisher": "LA Metro",
+   "checked": "2026-12-21"
+  },
+  "mjt": {
+   "title": "Hours",
+   "url": "https://www.mjt.org/pages/vistinfo/hours.html",
+   "publisher": "Museum of Jurassic Technology",
+   "checked": "2026-12-21"
+  },
+  "mjt-w": {
+   "title": "Museum of Jurassic Technology",
+   "url": "https://en.wikipedia.org/wiki/Museum_of_Jurassic_Technology",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "clui": {
+   "title": "Main office exhibit space",
+   "url": "https://www.clui.org/clui-locations/main-office-exhibit-space",
+   "publisher": "Center for Land Use Interpretation",
+   "checked": "2026-12-21"
+  },
+  "wende": {
+   "title": "Visit the Wende",
+   "url": "https://www.wendemuseum.org/visit-the-wende",
+   "publisher": "Wende Museum",
+   "checked": "2026-12-21"
+  },
+  "wende-w": {
+   "title": "Wende Museum",
+   "url": "https://en.wikipedia.org/wiki/Wende_Museum",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "bhso": {
+   "title": "Baldwin Hills Scenic Overlook",
+   "url": "https://www.parks.ca.gov/?page_id=22790",
+   "publisher": "California State Parks",
+   "checked": "2026-12-21"
+  },
+  "bhso-w": {
+   "title": "Baldwin Hills Scenic Overlook",
+   "url": "https://en.wikipedia.org/wiki/Baldwin_Hills_Scenic_Overlook",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "hayden-lamag": {
+   "title": "10 great walks: architecture tour (June 2011)",
+   "url": "https://www.lamag.com/features/2011/06/01/10-great-walks-architecture-tour",
+   "publisher": "Los Angeles Magazine",
+   "checked": "2026-12-21"
+  },
+  "samitaur-an": {
+   "title": "Moss' new Samitaur Tower looms over Culver City (Nov 2010)",
+   "url": "https://www.archpaper.com/2010/11/moss-new-samitaur-tower-looms-over-culver-city/",
+   "publisher": "The Architect's Newspaper",
+   "checked": "2026-12-21"
+  },
+  "cc-park": {
+   "title": "Downtown parking",
+   "url": "https://www.culvercity.gov/Services/Parking-Streets-Transportation/Downtown-Parking",
+   "publisher": "City of Culver City",
+   "checked": "2026-12-21"
+  },
+  "mensho": {
+   "title": "Mensho Tokyo",
+   "url": "https://spinach.guide/venues/mensho-tokyo-124416/",
+   "publisher": "spinach.guide (aggregator)",
+   "checked": "2026-12-21"
+  },
+  "mensho-to": {
+   "title": "Mensho Tokyo",
+   "url": "https://www.timeout.com/los-angeles/restaurants/mensho-tokyo",
+   "publisher": "Time Out",
+   "checked": "2026-12-21"
+  },
+  "afuri": {
+   "title": "AFURI (Culver City)",
+   "url": "https://spinach.guide/venues/afuri-123220/",
+   "publisher": "spinach.guide (aggregator)",
+   "checked": "2026-12-21"
+  },
+  "metro-e": {
+   "title": "E Line",
+   "url": "https://www.metro.net/e-line/",
+   "publisher": "LA Metro",
+   "checked": "2026-12-21"
+  },
+  "nsm": {
+   "title": "Visiting the museum",
+   "url": "https://www.nortonsimon.org/visit",
+   "publisher": "Norton Simon Museum",
+   "checked": "2026-12-21"
+  },
+  "pmh": {
+   "title": "Visit",
+   "url": "https://pasadenahistory.org/visit",
+   "publisher": "Pasadena Museum of History",
+   "checked": "2026-12-21"
+  },
+  "gamble": {
+   "title": "Visitor information and ticketing",
+   "url": "https://gamblehouse.org/visit",
+   "publisher": "The Gamble House",
+   "checked": "2026-12-21"
+  },
+  "busch-pbs": {
+   "title": "Top ten places to trace the remains of Pasadena's Busch Gardens",
+   "url": "https://pbssocal.org/shows/socal-wanderer/top-ten-places-to-trace-the-remains-of-pasadenas-busch-gardens",
+   "publisher": "PBS SoCal",
+   "checked": "2026-12-21"
+  },
+  "la-city": {
+   "title": "Lower Arroyo Park area",
+   "url": "https://www.cityofpasadena.net/parks-and-rec/parks/lower-arroyo-park-area/",
+   "publisher": "City of Pasadena",
+   "checked": "2026-12-21"
+  },
+  "la-asf": {
+   "title": "The Lower Arroyo Seco in Pasadena",
+   "url": "https://www.arroyoseco.org/lowerarroyoguide.htm",
+   "publisher": "Arroyo Seco Foundation",
+   "checked": "2026-12-21"
+  },
+  "casita": {
+   "title": "La Casita del Arroyo",
+   "url": "https://tclf.org/landscapes/la-casita-del-arroyo",
+   "publisher": "The Cultural Landscape Foundation",
+   "checked": "2026-12-21"
+  },
+  "csb-pbs": {
+   "title": "Colorado Street Bridge: the birth of a Pasadena landmark",
+   "url": "https://pbssocal.org/shows/lost-la/colorado-street-bridge-the-birth-of-a-pasadena-landmark",
+   "publisher": "PBS SoCal, Lost LA",
+   "checked": "2026-12-21"
+  },
+  "csb-w": {
+   "title": "Colorado Street Bridge (Pasadena, California)",
+   "url": "https://en.wikipedia.org/wiki/Colorado_Street_Bridge_(Pasadena,_California)",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "meridian-ao": {
+   "title": "South Pasadena Historical Museum",
+   "url": "https://www.atlasobscura.com/places/south-pasadena-historical-museum",
+   "publisher": "Atlas Obscura",
+   "checked": "2026-12-21"
+  },
+  "fop-w": {
+   "title": "Fair Oaks Pharmacy",
+   "url": "https://en.wikipedia.org/wiki/Fair_Oaks_Pharmacy",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "fop-lac": {
+   "title": "Fair Oaks Pharmacy & Soda Fountain",
+   "url": "https://www.laconservancy.org/learn/historic-places/fair-oaks-pharmacy-soda-fountain/",
+   "publisher": "LA Conservancy",
+   "checked": "2026-12-21"
+  },
+  "tfk": {
+   "title": "True Food Kitchen, Pasadena",
+   "url": "https://www.truefoodkitchen.com/locations/pasadena/",
+   "publisher": "True Food Kitchen",
+   "checked": "2026-12-21"
+  },
+  "tatsu-sg": {
+   "title": "Tatsu Ramen",
+   "url": "https://spinach.guide/venues/tatsu-ramen-121265/",
+   "publisher": "spinach.guide (aggregator)",
+   "checked": "2026-12-21"
+  },
+  "castle": {
+   "title": "Holiday Tour",
+   "url": "https://castlegreen.com/events/castle-tour",
+   "publisher": "Castle Green",
+   "checked": "2026-12-21"
+  },
+  "fop-dv": {
+   "title": "Fair Oaks Pharmacy & Soda Fountain (listing updated 2017)",
+   "url": "https://www.dinerville.info/ca/south-pasadena/fair-oaks-pharmacy-soda-fountain",
+   "publisher": "Dinerville",
+   "checked": "2026-12-21"
+  },
+  "fop-sp": {
+   "title": "Fair Oaks Pharmacy & Soda Fountain",
+   "url": "https://southpasadena.net/fair-oaks-pharmacy",
+   "publisher": "South Pasadena Chamber of Commerce",
+   "checked": "2026-12-21"
+  },
+  "tatsu": {
+   "title": "Tatsu Ramen, Pasadena",
+   "url": "https://www.whatsvegan.com/restaurant/tatsu-ramen-62018",
+   "publisher": "whatsvegan (aggregator)",
+   "checked": "2026-12-21"
+  },
+  "tatsu-toast": {
+   "title": "Tatsu Ramen Pasadena ordering",
+   "url": "https://www.toasttab.com/tatsu-pasadena-319-s-arroyo-pkwy-9",
+   "publisher": "Tatsu Ramen (ordering page)",
+   "checked": "2026-12-21"
+  },
+  "metro-a": {
+   "title": "A Line",
+   "url": "https://www.metro.net/a-line/",
+   "publisher": "LA Metro",
+   "checked": "2026-12-21"
+  },
+  "whittier-hist": {
+   "title": "A Brief History of Whittier to 1970",
+   "url": "https://www.cityofwhittier.org/government/community-development/planning-services/historic-preservation/a-brief-history-of-whittier-to-1970",
+   "publisher": "City of Whittier",
+   "checked": "2026-12-21"
+  },
+  "hellman": {
+   "title": "Hellman Park",
+   "url": "https://www.habitatauthority.org/trails/hellman-park/",
+   "publisher": "Puente Hills Habitat Preservation Authority",
+   "checked": "2026-12-21"
+  },
+  "ph-hours": {
+   "title": "Trail Hours & Maps",
+   "url": "https://www.habitatauthority.org/explore/trail-hours-maps/",
+   "publisher": "Puente Hills Habitat Preservation Authority",
+   "checked": "2026-12-21"
+  },
+  "turnbull-hm": {
+   "title": "Robert Turnbull, the namesake of Turnbull Canyon (Mar 2022)",
+   "url": "https://homesteadmuseum.blog/2022/03/23/a-well-known-character-about-town-robert-turnbull-the-namesake-of-turnbull-canyon-puente-hills/",
+   "publisher": "Homestead Museum blog",
+   "checked": "2026-12-21"
+  },
+  "turnbull-sb": {
+   "title": "SGV Hikes and Bikes: Turnbull Canyon (May 2024)",
+   "url": "https://la.streetsblog.org/2024/05/31/sgv-hikes-and-bikes-turnbull-canyon",
+   "publisher": "Streetsblog LA",
+   "checked": "2026-12-21"
+  },
+  "turnbull-w": {
+   "title": "Turnbull Canyon",
+   "url": "https://en.wikipedia.org/wiki/Turnbull_Canyon",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "rosehills-w": {
+   "title": "Rose Hills Memorial Park",
+   "url": "https://en.wikipedia.org/wiki/Rose_Hills_Memorial_Park",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "skyline": {
+   "title": "Schabarum-Skyline Trail quick guide",
+   "url": "https://trails.lacounty.gov/Files/QuickGuide/SchabarumSkyline.pdf",
+   "publisher": "LA County Trails",
+   "checked": "2026-12-21"
+  },
+  "nike-conn": {
+   "title": "Schabarum-Skyline Nike Missile Site Connector",
+   "url": "https://trails.lacounty.gov/Trail/269/schabarum-skyline-nike-missile-site-connector",
+   "publisher": "LA County Trails",
+   "checked": "2026-12-21"
+  },
+  "nike-ed": {
+   "title": "Nike missile locations: California (LA-14)",
+   "url": "https://ed-thelen.org/loc-c.html",
+   "publisher": "Ed Thelen's Nike Missile site",
+   "checked": "2026-12-21"
+  },
+  "landfill": {
+   "title": "Puente Hills Landfill Park",
+   "url": "https://parks.lacounty.gov/?p=30176",
+   "publisher": "LA County Parks",
+   "checked": "2026-12-21"
+  },
+  "landfill-npr": {
+   "title": "Closing America's largest landfill (Feb 2014)",
+   "url": "https://www.npr.org/2014/02/22/280750148/closing-americas-largest-landfill-without-taking-out-the-trash",
+   "publisher": "NPR",
+   "checked": "2026-12-21"
+  },
+  "hsilai": {
+   "title": "Hsi Lai Temple: Visiting Us",
+   "url": "https://hsilai-website-en.vercel.app/visit/home",
+   "publisher": "Hsi Lai Temple",
+   "checked": "2026-12-21"
+  },
+  "hsilai-w": {
+   "title": "Hsi Lai Temple",
+   "url": "https://en.wikipedia.org/wiki/Hsi_Lai_Temple",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "hsilai-ao": {
+   "title": "Hsi Lai Temple",
+   "url": "https://atlasobscura.com/places/hsi-lai-buddhist-temple",
+   "publisher": "Atlas Obscura",
+   "checked": "2026-12-21"
+  },
+  "hsilai-pbs": {
+   "title": "The best vegetarian Chinese food in LA County is at a Buddhist monastery (2017)",
+   "url": "https://www.pbssocal.org/shows/the-migrant-kitchen/the-best-vegetarian-chinese-food-in-los-angeles-county-is-at-a-buddhist-monastery",
+   "publisher": "PBS SoCal",
+   "checked": "2026-12-21"
+  },
+  "hsilai-laist": {
+   "title": "How Hsi Lai Temple became a community (Jul 2018)",
+   "url": "https://laist.com/news/food/hsi-lai-temple-buddhist-site-became-a-community",
+   "publisher": "LAist",
+   "checked": "2026-12-21"
+  },
+  "meetup-hl": {
+   "title": "Skyline Trail / Buddhist Temple hike (Mar 2026)",
+   "url": "https://www.meetup.com/ieadventurers/events/311127822",
+   "publisher": "Meetup event listing",
+   "checked": "2026-12-21"
+  },
+  "shaman": {
+   "title": "Modern Shaman, Uptown Whittier: menu and hours",
+   "url": "https://www.toasttab.com/local/order/modern-shaman/r-96ed646d-39d0-437c-898a-4b5f3c5abc34",
+   "publisher": "Modern Shaman (ordering page)",
+   "checked": "2026-12-21"
+  },
+  "gardenfresh": {
+   "title": "Garden Fresh Vegan",
+   "url": "https://vegoutmag.com/food-and-drink/garden-fresh-vegan/",
+   "publisher": "VegOut",
+   "checked": "2026-12-21"
+  },
+  "ambassador-ao": {
+   "title": "Worldwide Church of God Historical Site",
+   "url": "https://atlasobscura.com/places/worldwide-church-of-god-historical-site",
+   "publisher": "Atlas Obscura",
+   "checked": "2026-12-21"
+  },
+  "ambassador-tclf": {
+   "title": "Ambassador College",
+   "url": "https://www.tclf.org/landscapes/ambassador-college",
+   "publisher": "The Cultural Landscape Foundation",
+   "checked": "2026-12-21"
+  },
+  "ambassador-w": {
+   "title": "Ambassador Auditorium",
+   "url": "https://en.wikipedia.org/wiki/Ambassador_Auditorium",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "wrigley": {
+   "title": "Wrigley Gardens",
+   "url": "https://www.cityofpasadena.net/parks-and-rec/parks/wrigley-gardens/",
+   "publisher": "City of Pasadena",
+   "checked": "2026-12-21"
+  },
+  "th-tours": {
+   "title": "Free public tours of the Tournament House (2026)",
+   "url": "https://tournamentofroses.com/2026housetours/",
+   "publisher": "Tournament of Roses",
+   "checked": "2026-12-21"
+  },
+  "pra": {
+   "title": "Archery in the Lower Arroyo",
+   "url": "https://rovingarchers.com/history",
+   "publisher": "Pasadena Roving Archers",
+   "checked": "2026-12-21"
+  },
+  "pra-nr": {
+   "title": "Pasadena Roving Archers to celebrate addition to National Register of Historic Places (Oct 2021)",
+   "url": "https://heysocal.com/2021/10/21/pasadena-roving-archers-to-celebrate-addition-to-national-register-of-historic-places",
+   "publisher": "Pasadena Now / HeySoCal",
+   "checked": "2026-12-21"
+  },
+  "laloma": {
+   "title": "La Loma Bridge",
+   "url": "https://en.wikipedia.org/wiki/La_Loma_Bridge",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "vista-w": {
+   "title": "Richard H. Chambers United States Court of Appeals",
+   "url": "https://en.wikipedia.org/wiki/Richard_H._Chambers_United_States_Court_of_Appeals",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "vista-gsa": {
+   "title": "Richard H. Chambers U.S. Court of Appeals, Pasadena",
+   "url": "https://gsa.gov/node/161422",
+   "publisher": "U.S. General Services Administration",
+   "checked": "2026-12-21"
+  },
+  "bbt-wb": {
+   "title": "The City of Pasadena honors The Big Bang Theory with its very own street",
+   "url": "https://www.warnerbros.com/studio/news/city-pasadena-honors-big-bang-theory-its-very-own-street-celebration-hit-comedy-series",
+   "publisher": "Warner Bros.",
+   "checked": "2026-12-21"
+  },
+  "bbt-cbs": {
+   "title": "Big Bang Theory gets street named after show",
+   "url": "https://www.cbsnews.com/news/big-bang-theory-gets-street-named-after-show/",
+   "publisher": "CBS News",
+   "checked": "2026-12-21"
+  },
+  "cityhall": {
+   "title": "Pasadena City Hall",
+   "url": "https://www.laconservancy.org/locations/pasadena-city-hall",
+   "publisher": "Los Angeles Conservancy",
+   "checked": "2026-12-21"
+  },
+  "robinson": {
+   "title": "Pasadena Robinson Memorial",
+   "url": "https://www.cityofpasadena.net/public-art/artwork/pasadena-robinson-memorial/",
+   "publisher": "City of Pasadena",
+   "checked": "2026-12-21"
+  },
+  "pam": {
+   "title": "Visit",
+   "url": "https://pacificasiamuseum.usc.edu/visit/",
+   "publisher": "USC Pacific Asia Museum",
+   "checked": "2026-12-21"
+  },
+  "pam-w": {
+   "title": "USC Pacific Asia Museum",
+   "url": "https://en.wikipedia.org/wiki/USC_Pacific_Asia_Museum",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "playhouse-w": {
+   "title": "Pasadena Playhouse",
+   "url": "https://en.wikipedia.org/wiki/Pasadena_Playhouse",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "vromans-w": {
+   "title": "Vroman's Bookstore",
+   "url": "https://en.wikipedia.org/wiki/Vroman%27s_Bookstore",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "bullocks-w": {
+   "title": "Bullock's Pasadena",
+   "url": "https://en.wikipedia.org/wiki/Bullock%27s_Pasadena",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "bullocks-lac": {
+   "title": "Macy's (Bullock's Pasadena)",
+   "url": "https://laconservancy.org/locations/macys",
+   "publisher": "Los Angeles Conservancy",
+   "checked": "2026-12-21"
+  },
+  "macys-2026": {
+   "title": "California Macy's closures in 2026",
+   "url": "https://patch.com/california/across-ca/ca-macys-closures-2026",
+   "publisher": "Patch",
+   "checked": "2026-12-21"
+  },
+  "caltech-tour": {
+   "title": "Caltech: a self-guided walking tour",
+   "url": "https://campuspubs.library.caltech.edu/3402",
+   "publisher": "Caltech Library",
+   "checked": "2026-12-21"
+  },
+  "caltech-visit": {
+   "title": "Campus tours",
+   "url": "https://caltech.edu/about/visit/tours",
+   "publisher": "Caltech",
+   "checked": "2026-12-21"
+  },
+  "allindia": {
+   "title": "All India Cafe",
+   "url": "https://visitpasadena.com/directory/all-india-cafe",
+   "publisher": "Visit Pasadena",
+   "checked": "2026-12-21"
+  },
+  "vegan-pas": {
+   "title": "Top vegan restaurants in Pasadena",
+   "url": "https://www.visitpasadena.com/food/top-15-vegan-restaurants-in-pasadena",
+   "publisher": "Visit Pasadena",
+   "checked": "2026-12-21"
+  },
+  "fathernature": {
+   "title": "Father Nature Lavash Bistro",
+   "url": "https://visitpasadena.com/directory/father-nature-lavash-bistro",
+   "publisher": "Visit Pasadena",
+   "checked": "2026-12-21"
+  },
+  "civic": {
+   "title": "Pasadena Civic Auditorium",
+   "url": "https://losangelestheatres.blogspot.com/2017/03/pasadena-civic.html",
+   "publisher": "Los Angeles Theatres",
+   "checked": "2026-12-21"
+  },
+  "metro-662": {
+   "title": "Line 662 Saturday schedule (GTFS, Dec 2026 service change)",
+   "url": "https://gitlab.com/LACMTA/gtfs_bus",
+   "publisher": "LA Metro",
+   "checked": "2026-12-21"
+  },
+  "haha-pbs": {
+   "title": "Upper Arroyo / Hahamongna Watershed Park",
+   "url": "https://www.pbssocal.org/departures-field-guides/upper-arroyohahamongna-watershed-park",
+   "publisher": "PBS SoCal",
+   "checked": "2026-12-21"
+  },
+  "arroyo-guide": {
+   "title": "Arroyo Seco trail guide",
+   "url": "https://www.cityofpasadena.net/wp-content/uploads/sites/29/Aroyo-Seco-Trail-Guide-Infosheet.pdf",
+   "publisher": "City of Pasadena",
+   "checked": "2026-12-21"
+  },
+  "rocket-hmdb": {
+   "title": "Jet Propulsion Laboratory marker",
+   "url": "https://www.hmdb.org/m.asp?m=118834",
+   "publisher": "Historical Marker Database",
+   "checked": "2026-12-21"
+  },
+  "rocket-jpl": {
+   "title": "Slice of history: the first rocket motor firing",
+   "url": "https://www.jpl.nasa.gov/images/slice-of-history-the-first-rocket-motor-firing",
+   "publisher": "NASA JPL",
+   "checked": "2026-12-21"
+  },
+  "devilsgate-laist": {
+   "title": "Devil's Gate Dam and the rocket scientists",
+   "url": "https://laist.com/news/la-history/devils-gate-dam-rocket-science-history-blood-sweat-rockets-podcast",
+   "publisher": "LAist",
+   "checked": "2026-12-21"
+  },
+  "devilsgate-to": {
+   "title": "Devil's Gate",
+   "url": "https://timeout.com/los-angeles/things-to-do/devils-gate",
+   "publisher": "Time Out Los Angeles",
+   "checked": "2026-12-21"
+  },
+  "devilsgate-dpw": {
+   "title": "Devil's Gate trail closures (weekday)",
+   "url": "https://ladpw.org/swe/DevilsGate/docs/SedimentRemovalTrailClosures.pdf",
+   "publisher": "LA County Public Works",
+   "checked": "2026-12-21"
+  },
+  "eaton-closures": {
+   "title": "Eaton Fire and Palisades Fire closures",
+   "url": "https://trails.lacounty.gov/Alert/4270/eaton-fire-and-palisades-fire-closures",
+   "publisher": "LA County Trails",
+   "checked": "2026-12-21"
+  },
+  "arroyo-terrace": {
+   "title": "Park Place-Arroyo Terrace Historic District",
+   "url": "https://en.wikipedia.org/wiki/Park_Place%E2%80%93Arroyo_Terrace_Historic_District",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "metro-662-wiki": {
+   "title": "Metro Bus 662",
+   "url": "https://www.transit.wiki/Metro_Bus_662",
+   "publisher": "transit.wiki",
+   "checked": "2026-12-21"
+  },
+  "prospect-w": {
+   "title": "Prospect Historic District",
+   "url": "https://en.wikipedia.org/wiki/Prospect_Historic_District",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "millard-w": {
+   "title": "Millard House (Pasadena, California)",
+   "url": "https://en.wikipedia.org/wiki/Millard_House_(Pasadena,_California)",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "freeway-ucla": {
+   "title": "Pasadena's racial makeup altered by freeway building decades ago, UCLA report finds",
+   "url": "https://www.pasadenanow.com/main/pasadenas-racial-makeup-altered-by-freeway-building-decades-ago-ucla-report-finds",
+   "publisher": "Pasadena Now",
+   "checked": "2026-12-21"
+  },
+  "robinson-hmdb": {
+   "title": "Jackie and Mack Robinson: Robinson Boyhood Home",
+   "url": "https://www.hmdb.org/m.asp?m=160735",
+   "publisher": "Historical Marker Database",
+   "checked": "2026-12-21"
+  },
+  "robinson-cbs": {
+   "title": "Pasadena historian continues quest to restore plaque outside Jackie Robinson's childhood home",
+   "url": "https://www.cbsnews.com/losangeles/news/pasadena-historian-continues-quest-to-restore-plaque-outside-of-jackie-robinsons-childhood-home/",
+   "publisher": "CBS Los Angeles",
+   "checked": "2026-12-21"
+  },
+  "robinson-pn": {
+   "title": "Before he broke baseball's color line, Jackie Robinson was a kid growing up on Pepper Street",
+   "url": "https://www.pasadenanow.com/weekendr/before-he-broke-baseballs-color-line-jackie-robinson-was-a-kid-growing-up-on-pepper-street/",
+   "publisher": "Pasadena Now",
+   "checked": "2026-12-21"
+  },
+  "lapin-tclf": {
+   "title": "La Pintoresca Park",
+   "url": "https://www.tclf.org/landscapes/la-pintoresca-park",
+   "publisher": "The Cultural Landscape Foundation",
+   "checked": "2026-12-21"
+  },
+  "lapin-lib": {
+   "title": "La Pintoresca Branch",
+   "url": "https://www.cityofpasadena.net/library/branches/la-pintoresca-branch/",
+   "publisher": "Pasadena Public Library",
+   "checked": "2026-12-21"
+  },
+  "washcourt-w": {
+   "title": "Washington Court",
+   "url": "https://en.wikipedia.org/wiki/Washington_Court",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "courts-tour": {
+   "title": "Bungalow Courts Driving Tour",
+   "url": "https://www.cityofpasadena.net/planning/planning-division/design-and-historic-preservation/historic-preservation/historic-walking-and-driving-tours/bungalow-courts-driving-tour/",
+   "publisher": "City of Pasadena",
+   "checked": "2026-12-21"
+  },
+  "remainders": {
+   "title": "Remainders Creative Reuse",
+   "url": "https://raccoon-cheetah-ctn2.squarespace.com",
+   "publisher": "Remainders Creative Reuse",
+   "checked": "2026-12-21"
+  },
+  "remainders-vp": {
+   "title": "Remainders Creative Reuse",
+   "url": "https://visitpasadena.com/directory/remainders-creative-reuse",
+   "publisher": "Visit Pasadena",
+   "checked": "2026-12-21"
+  },
+  "seed-vp": {
+   "title": "Seed Bakery",
+   "url": "https://visitpasadena.com/directory/seed-bakery",
+   "publisher": "Visit Pasadena",
+   "checked": "2026-12-21"
+  },
+  "seed-lw": {
+   "title": "Seed Bakery (2016 opening review)",
+   "url": "https://www.laweekly.com/?p=35227",
+   "publisher": "LA Weekly",
+   "checked": "2026-12-21"
+  },
+  "seed-hours": {
+   "title": "Seed Bakery listing (hours)",
+   "url": "https://frankiapp.com/business/seed-bakery-129307.md",
+   "publisher": "Franki",
+   "checked": "2026-12-21"
+  },
+  "bh-apa": {
+   "title": "Bungalow Heaven: Great Places in America 2009",
+   "url": "https://planning.org/greatplaces/neighborhoods/2009/bungalowheaven.htm",
+   "publisher": "American Planning Association",
+   "checked": "2026-12-21"
+  },
+  "roma-lw": {
+   "title": "Meet the man behind Roma Market's famous nameless sandwich",
+   "url": "https://www.laweekly.com/meet-the-76-year-old-man-behind-roma-markets-famous-nameless-sandwich/",
+   "publisher": "LA Weekly",
+   "checked": "2026-12-21"
+  },
+  "roma-lataco": {
+   "title": "Pasadena's most iconic sandwich is this $6 pink wax paper-wrapped sub",
+   "url": "https://lataco.com/roma-market-sandwich-pasadena",
+   "publisher": "L.A. Taco",
+   "checked": "2026-12-21"
+  },
+  "roma-inf": {
+   "title": "Roma Market",
+   "url": "https://theinfatuation.com/los-angeles/reviews/roma-market-italian-deli",
+   "publisher": "The Infatuation",
+   "checked": "2026-12-21"
+  }
+ }
+}

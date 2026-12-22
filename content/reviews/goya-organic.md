@@ -6,6 +6,7 @@ table_name = "Goya Organics"
 date = "2026-09-04"
 size = "16.9 fl oz (500 mL)"
 style = "Still"
+origin = "Vietnam"
 pasteurized = true
 added_sugar = true
 organic = true
