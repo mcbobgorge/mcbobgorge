@@ -2,202 +2,145 @@
  "generated": "2026-12-21",
  "routes": [
   {
-   "id": "pasadena-arroyo",
-   "name": "The whole Arroyo Seco: from JPL's rocket wash to a 1915 soda fountain",
-   "headline": "Ride the bus to where the Arroyo Seco leaves the mountains and walk it all the way down: the wash where JPL fired its first rocket, Devil's Gate Dam, the creek trail to the Rose Bowl, Greene and Greene's Arroyo Terrace and the Gamble House, under the Colorado Street Bridge, the Lower Arroyo's casting pond and archery range, under La Loma Bridge, then out into South Pasadena for a burger and a sundae at a 1915 pharmacy counter and the train back.",
-   "pick_if": "you want one long, mostly downhill walk that follows a single thread from the mountains to an old small-town main street, more trail than sidewalk.",
+   "id": "boyle-heights",
+   "name": "Boyle Heights and City Terrace: across the new bridge, past the mariachis, up the hill",
+   "headline": "Walk out of Little Tokyo and over the river on the new Sixth Street Viaduct, then through the layers of Boyle Heights: a lake under a freeway, mariachis waiting for work at Mariachi Plaza, the synagogue and deli street of the old Jewish Eastside, a hospital Japanese American doctors went to the Supreme Court to build, and LA's oldest nondenominational cemetery. Lunch is a burrito at El Tepeyac, then climb City Terrace Dr past Chicano murals to the top and take the J Line back.",
+   "pick_if": "you want one walk that shows how the Eastside was built, wave by wave, with a hill to finish.",
    "best_day": "sat",
    "day_note": {
-    "sat": "Best day. The Devil's Gate trails are open on weekends, and the archers often shoot on Saturday mornings.",
+    "sat": "Best day.",
     "sun": "Same walk."
    },
    "start": {
-    "name": "Lincoln Ave at Altadena Dr (Metro 662 stop)",
+    "name": "Little Tokyo / Arts District station (A and E Lines)",
     "coord": [
-     -118.159137,
-     34.198008
+     -118.24005,
+     34.04897
     ],
-    "transit": "Park in the Del Mar station garage (or ride the A Line there). Take Metro 662 from Raymond Ave at Del Mar Blvd, outside the station, toward Altadena; get off at Lincoln / Altadena. Weekend buses leave Raymond / Del Mar at 7:50, 8:21 and 8:52 and reach Lincoln / Altadena at 8:13, 8:45 and 9:16. The start is on the edge of Altadena, which the January 2025 Eaton Fire hit hard; expect rebuilding.",
+    "transit": "Take the A or E Line to Little Tokyo / Arts District. If you drive, there's paid parking in Little Tokyo; the J Line back drops you at Union Station, one train stop away.",
     "parking": "",
     "src": [
-     "metro-662"
+     "metro-j"
     ]
    },
    "finish": {
-    "name": "South Pasadena A Line station, Mission St at Meridian Ave",
-    "ride": "The A Line runs from South Pasadena to Del Mar in about seven minutes, two stops north. If you parked at Del Mar, you're back at your car."
+    "name": "Cal State LA busway station (J Line)",
+    "ride": "The J Line runs about every 15 minutes on Saturday afternoons from Cal State LA to Union Station; from there the A or E Line is one stop to Little Tokyo / Arts District."
    },
    "start_window": [
-    "08:13",
-    "08:45"
+    "09:00",
+    "10:00"
    ],
    "cutoffs": [
-    "Arroyo trails are open dawn to dusk.",
-    "Food comes late, at mile 10. Bring breakfast and snacks; the 7:50 bus gets you to the pharmacy around lunchtime.",
-    "Check the Rose Bowl calendar: on game and concert days the area around it is parking.",
-    "Late December to early January, Rose Parade bleachers go up along Orange Grove Blvd. Sidewalks can be narrow; use the next street over."
+    "Lunch at El Tepeyac lands around 12 to 1 if you start by 10.",
+    "Evergreen Cemetery's gate hours aren't confirmed; the perimeter path along Evergreen Ave is always there.",
+    "Finish by dark: the last stretch is hill streets."
    ],
-   "bailout": "Metro 662 runs on Lincoln Ave, half a mile east of the upper Arroyo. From the Colorado Street Bridge, Memorial Park and Del Mar stations are each about a mile east; from the bottom of the Lower Arroyo, South Pasadena station is about a mile and a half.",
+   "bailout": "The E Line runs under 1st St with stations at Mariachi Plaza, Soto and Indiana, all within a few blocks of the first half. In City Terrace, Metro 665 runs on City Terrace Dr to Cal State LA.",
    "original_ideas": [],
    "variants": [
     {
      "id": "main",
-     "label": "Main: Altadena Dr to South Pasadena station",
-     "note": "The whole Arroyo, top to bottom, then Mission St.",
-     "miles": 10.83,
-     "gain_ft": 390,
-     "geometry": "routes/pasadena-arroyo.geojson#main",
+     "label": "Main: Little Tokyo to Cal State LA",
+     "note": "The viaduct, Hollenbeck Park, Mariachi Plaza, the old Jewish Eastside, Evergreen Cemetery, El Tepeyac and City Terrace.",
+     "miles": 9.74,
+     "gain_ft": 620,
+     "geometry": "routes/boyle-heights.geojson#main",
      "stops": [
       {
-       "id": "hahamongna",
+       "id": "viaduct",
        "mile": 1.19,
        "arrive": [
-        "8:36",
-        "9:13"
+        "9:23",
+        "10:28"
        ]
       },
       {
-       "id": "rocket",
-       "mile": 1.19,
+       "id": "hollenbeck",
+       "mile": 2.42,
        "arrive": [
-        "8:41",
-        "9:23"
+        "9:58",
+        "11:13"
        ]
       },
       {
-       "id": "devilsgate",
-       "mile": 2.63,
+       "id": "mariachi",
+       "mile": 3.03,
        "arrive": [
-        "9:13",
-        "10:03"
+        "10:15",
+        "11:37"
        ]
       },
       {
-       "id": "arroyo-trail",
-       "mile": 3.17,
+       "id": "shul",
+       "mile": 3.75,
        "arrive": [
-        "9:29",
-        "10:26"
+        "10:45",
+        "12:15"
        ]
       },
       {
-       "id": "brookside",
-       "mile": 4.47,
+       "id": "brooklyn",
+       "mile": 3.85,
        "arrive": [
-        "9:55",
-        "11:02"
+        "10:52",
+        "12:27"
        ]
       },
       {
-       "id": "rosebowl",
-       "mile": 5.08,
+       "id": "japanese",
+       "mile": 4.78,
        "arrive": [
-        "10:12",
-        "11:26"
+        "11:15",
+        "12:54"
        ]
       },
       {
-       "id": "terrace",
-       "mile": 5.96,
+       "id": "evergreen",
+       "mile": 5.15,
        "arrive": [
-        "10:40",
-        "12:03"
-       ]
-      },
-      {
-       "id": "gamble",
-       "mile": 6.15,
-       "arrive": [
-        "10:54",
-        "12:22"
-       ]
-      },
-      {
-       "id": "fenyes",
-       "mile": 6.32,
-       "arrive": [
-        "11:02",
-        "12:36"
-       ]
-      },
-      {
-       "id": "vista",
-       "mile": 6.75,
-       "arrive": [
-        "11:16",
-        "1:02"
-       ]
-      },
-      {
-       "id": "bridge",
-       "mile": 6.83,
-       "arrive": [
-        "11:20",
+        "11:26",
         "1:08"
        ]
       },
       {
-       "id": "casita",
-       "mile": 7.06,
+       "id": "lunch",
+       "mile": 5.74,
        "arrive": [
-        "11:30",
-        "1:22"
+        "11:47",
+        "1:42"
        ]
       },
       {
-       "id": "casting",
-       "mile": 7.2,
+       "id": "cityterrace",
+       "mile": 6.25,
        "arrive": [
-        "11:38",
-        "1:33"
+        "12:38",
+        "2:45"
        ]
       },
       {
-       "id": "archers",
-       "mile": 7.52,
+       "id": "stlucy",
+       "mile": 7.31,
        "arrive": [
-        "11:49",
-        "1:49"
+        "1:04",
+        "3:20"
        ]
       },
       {
-       "id": "laloma",
-       "mile": 8.01,
+       "id": "herron",
+       "mile": 7.49,
        "arrive": [
-        "12:02",
-        "2:09"
+        "1:12",
+        "3:34"
        ]
       },
       {
-       "id": "south",
-       "mile": 8.6,
+       "id": "top",
+       "mile": 8.54,
        "arrive": [
-        "12:16",
-        "2:27"
-       ]
-      },
-      {
-       "id": "pharmacy",
-       "mile": 10.18,
-       "arrive": [
-        "12:50",
-        "3:10"
-       ]
-      },
-      {
-       "id": "rialto",
-       "mile": 10.35,
-       "arrive": [
-        "1:34",
-        "4:04"
-       ]
-      },
-      {
-       "id": "museum",
-       "mile": 10.82,
-       "arrive": [
-        "1:46",
-        "4:20"
+        "1:43",
+        "4:14"
        ]
       }
      ],
@@ -205,277 +148,189 @@
     },
     {
      "id": "cut",
-     "label": "Cut: the lower half only",
-     "note": "Skip the bus. Ride the A Line to Memorial Park station, walk west on Holly St to Orange Grove, then the Gamble House, the bridge, the Lower Arroyo and South Pasadena.",
-     "miles": 5.6,
-     "gain_ft": 200,
-     "geometry": "routes/pasadena-arroyo.geojson#cut",
+     "label": "Cut: start at Mariachi Plaza",
+     "note": "Ride the E Line to Mariachi Plaza station and skip the bridge, the park and the Breed St loop: walk 1st St east to the Japanese Hospital and Evergreen Cemetery, then the rest.",
+     "miles": 5.75,
+     "gain_ft": 450,
+     "geometry": "routes/boyle-heights.geojson#cut",
      "stops": [
       {
-       "id": "gamble",
-       "mile": 0.95,
+       "id": "mariachi",
+       "mile": 0.0,
        "arrive": [
-        "8:32",
-        "9:07"
+        "9:00",
+        "10:00"
        ]
       },
       {
-       "id": "fenyes",
-       "mile": 1.09,
+       "id": "japanese",
+       "mile": 0.78,
        "arrive": [
-        "8:39",
-        "9:21"
+        "9:30",
+        "10:38"
        ]
       },
       {
-       "id": "vista",
-       "mile": 1.52,
+       "id": "evergreen",
+       "mile": 1.16,
        "arrive": [
-        "8:53",
-        "9:46"
+        "9:41",
+        "10:52"
        ]
       },
       {
-       "id": "bridge",
-       "mile": 1.6,
+       "id": "lunch",
+       "mile": 1.74,
        "arrive": [
-        "8:58",
-        "9:53"
-       ]
-      },
-      {
-       "id": "casita",
-       "mile": 1.83,
-       "arrive": [
-        "9:07",
-        "10:06"
-       ]
-      },
-      {
-       "id": "casting",
-       "mile": 1.96,
-       "arrive": [
-        "9:15",
-        "10:18"
-       ]
-      },
-      {
-       "id": "archers",
-       "mile": 2.29,
-       "arrive": [
-        "9:26",
-        "10:33"
-       ]
-      },
-      {
-       "id": "laloma",
-       "mile": 2.77,
-       "arrive": [
-        "9:39",
-        "10:53"
-       ]
-      },
-      {
-       "id": "south",
-       "mile": 3.37,
-       "arrive": [
-        "9:53",
-        "11:11"
-       ]
-      },
-      {
-       "id": "pharmacy",
-       "mile": 4.95,
-       "arrive": [
-        "10:28",
-        "11:54"
-       ]
-      },
-      {
-       "id": "rialto",
-       "mile": 5.11,
-       "arrive": [
-        "11:11",
-        "12:48"
-       ]
-      },
-      {
-       "id": "museum",
-       "mile": 5.59,
-       "arrive": [
-        "11:23",
-        "1:05"
-       ]
-      }
-     ],
-     "transit": "metro-a"
-    },
-    {
-     "id": "ext",
-     "label": "Extension: Wrigley Gardens",
-     "note": "After the bridge, go up to Orange Grove Blvd and south to the Tournament House and Wrigley Gardens, then west on Arbor St into the Lower Arroyo.",
-     "miles": 12.16,
-     "gain_ft": 490,
-     "geometry": "routes/pasadena-arroyo.geojson#ext",
-     "stops": [
-      {
-       "id": "hahamongna",
-       "mile": 1.19,
-       "arrive": [
-        "8:36",
-        "9:13"
-       ]
-      },
-      {
-       "id": "rocket",
-       "mile": 1.19,
-       "arrive": [
-        "8:41",
-        "9:23"
-       ]
-      },
-      {
-       "id": "devilsgate",
-       "mile": 2.63,
-       "arrive": [
-        "9:13",
-        "10:03"
-       ]
-      },
-      {
-       "id": "arroyo-trail",
-       "mile": 3.17,
-       "arrive": [
-        "9:29",
-        "10:26"
-       ]
-      },
-      {
-       "id": "brookside",
-       "mile": 4.47,
-       "arrive": [
-        "9:55",
-        "11:02"
-       ]
-      },
-      {
-       "id": "rosebowl",
-       "mile": 5.08,
-       "arrive": [
-        "10:12",
+        "10:02",
         "11:26"
        ]
       },
       {
-       "id": "terrace",
-       "mile": 5.96,
+       "id": "cityterrace",
+       "mile": 2.26,
        "arrive": [
-        "10:40",
-        "12:03"
+        "10:53",
+        "12:29"
        ]
       },
       {
-       "id": "gamble",
-       "mile": 6.15,
+       "id": "stlucy",
+       "mile": 3.31,
        "arrive": [
-        "10:54",
-        "12:22"
+        "11:19",
+        "1:04"
        ]
       },
       {
-       "id": "fenyes",
-       "mile": 6.32,
+       "id": "herron",
+       "mile": 3.49,
        "arrive": [
-        "11:02",
-        "12:36"
+        "11:27",
+        "1:18"
        ]
       },
       {
-       "id": "vista",
-       "mile": 6.75,
+       "id": "top",
+       "mile": 4.55,
        "arrive": [
-        "11:16",
-        "1:02"
+        "11:59",
+        "1:59"
+       ]
+      }
+     ],
+     "transit": "metro-j"
+    },
+    {
+     "id": "ext",
+     "label": "Extension: El Mercado",
+     "note": "After the cemetery, keep east on 1st St to El Mercado de Los Angeles, then up Indiana St to El Tepeyac.",
+     "miles": 10.67,
+     "gain_ft": 660,
+     "geometry": "routes/boyle-heights.geojson#ext",
+     "stops": [
+      {
+       "id": "viaduct",
+       "mile": 1.19,
+       "arrive": [
+        "9:23",
+        "10:28"
        ]
       },
       {
-       "id": "bridge",
-       "mile": 6.8,
+       "id": "hollenbeck",
+       "mile": 2.42,
        "arrive": [
-        "11:20",
+        "9:58",
+        "11:13"
+       ]
+      },
+      {
+       "id": "mariachi",
+       "mile": 3.03,
+       "arrive": [
+        "10:15",
+        "11:37"
+       ]
+      },
+      {
+       "id": "shul",
+       "mile": 3.75,
+       "arrive": [
+        "10:45",
+        "12:15"
+       ]
+      },
+      {
+       "id": "brooklyn",
+       "mile": 3.85,
+       "arrive": [
+        "10:52",
+        "12:27"
+       ]
+      },
+      {
+       "id": "japanese",
+       "mile": 4.78,
+       "arrive": [
+        "11:15",
+        "12:54"
+       ]
+      },
+      {
+       "id": "evergreen",
+       "mile": 5.15,
+       "arrive": [
+        "11:26",
         "1:08"
        ]
       },
       {
-       "id": "tournament",
-       "mile": 7.82,
+       "id": "mercado",
+       "mile": 5.72,
        "arrive": [
-        "11:45",
-        "1:40"
+        "11:47",
+        "1:42"
        ]
       },
       {
-       "id": "casita",
-       "mile": 8.39,
+       "id": "lunch",
+       "mile": 6.67,
        "arrive": [
-        "12:06",
-        "2:09"
+        "12:21",
+        "2:30"
        ]
       },
       {
-       "id": "casting",
-       "mile": 8.53,
+       "id": "cityterrace",
+       "mile": 7.18,
        "arrive": [
-        "12:14",
-        "2:20"
+        "1:11",
+        "3:32"
        ]
       },
       {
-       "id": "archers",
-       "mile": 8.85,
+       "id": "stlucy",
+       "mile": 8.24,
        "arrive": [
-        "12:26",
-        "2:36"
+        "1:37",
+        "4:07"
        ]
       },
       {
-       "id": "laloma",
-       "mile": 9.34,
+       "id": "herron",
+       "mile": 8.42,
        "arrive": [
-        "12:38",
-        "2:56"
+        "1:46",
+        "4:22"
        ]
       },
       {
-       "id": "south",
-       "mile": 9.94,
+       "id": "top",
+       "mile": 9.47,
        "arrive": [
-        "12:52",
-        "3:14"
-       ]
-      },
-      {
-       "id": "pharmacy",
-       "mile": 11.51,
-       "arrive": [
-        "1:27",
-        "3:57"
-       ]
-      },
-      {
-       "id": "rialto",
-       "mile": 11.68,
-       "arrive": [
-        "2:10",
-        "4:51"
-       ]
-      },
-      {
-       "id": "museum",
-       "mile": 12.16,
-       "arrive": [
-        "2:23",
-        "5:07"
+        "2:17",
+        "5:02"
        ]
       }
      ],
@@ -484,718 +339,470 @@
    ],
    "legs": [
     {
-     "from": "hahamongna",
-     "to": "rocket",
+     "from": "viaduct",
+     "to": "hollenbeck",
      "from_mile": 1.19,
-     "to_mile": 1.19,
-     "directions": "A few steps on, at the bottom of the wash."
+     "to_mile": 2.42,
+     "directions": "Down the east ramp and south to the park."
     },
     {
-     "from": "rocket",
-     "to": "devilsgate",
-     "from_mile": 1.19,
-     "to_mile": 2.63,
-     "directions": "South along the basin trails to the dam."
+     "from": "hollenbeck",
+     "to": "mariachi",
+     "from_mile": 2.42,
+     "to_mile": 3.03,
+     "directions": "North on Boyle Ave to 1st St."
     },
     {
-     "from": "devilsgate",
-     "to": "arroyo-trail",
-     "from_mile": 2.63,
-     "to_mile": 3.17,
-     "directions": "Across the dam and down the path on the south side, under the 210."
+     "from": "mariachi",
+     "to": "shul",
+     "from_mile": 3.03,
+     "to_mile": 3.75,
+     "directions": "East on 1st St, then north on Breed St."
     },
     {
-     "from": "arroyo-trail",
-     "to": "brookside",
-     "from_mile": 3.17,
-     "to_mile": 4.47,
-     "directions": "South on the trail along the stream to Brookside Park."
+     "from": "shul",
+     "to": "brooklyn",
+     "from_mile": 3.75,
+     "to_mile": 3.85,
+     "directions": "Up to Cesar Chavez Ave."
     },
     {
-     "from": "brookside",
-     "to": "rosebowl",
-     "from_mile": 4.47,
-     "to_mile": 5.08,
-     "directions": "Past the golf course to the stadium."
+     "from": "brooklyn",
+     "to": "japanese",
+     "from_mile": 3.85,
+     "to_mile": 4.78,
+     "directions": "East and down Fickett St to 1st St."
     },
     {
-     "from": "rosebowl",
-     "to": "terrace",
-     "from_mile": 5.08,
-     "to_mile": 5.96,
-     "directions": "South on Arroyo Blvd, Seco St and Rosemont Ave to Arroyo Terrace."
+     "from": "japanese",
+     "to": "evergreen",
+     "from_mile": 4.78,
+     "to_mile": 5.15,
+     "directions": "East on 1st St to Evergreen Ave."
     },
     {
-     "from": "terrace",
-     "to": "gamble",
-     "from_mile": 5.96,
-     "to_mile": 6.15,
-     "directions": "Around the corner on Orange Grove Blvd."
+     "from": "evergreen",
+     "to": "lunch",
+     "from_mile": 5.15,
+     "to_mile": 5.74,
+     "directions": "North on Evergreen Ave along the cemetery to El Tepeyac."
     },
     {
-     "from": "gamble",
-     "to": "fenyes",
-     "from_mile": 6.15,
-     "to_mile": 6.32,
-     "directions": "South on Orange Grove Blvd."
+     "from": "lunch",
+     "to": "cityterrace",
+     "from_mile": 5.74,
+     "to_mile": 6.25,
+     "directions": "East on Wabash Ave to where it becomes City Terrace Dr."
     },
     {
-     "from": "fenyes",
-     "to": "vista",
-     "from_mile": 6.32,
-     "to_mile": 6.75,
-     "directions": "Holly St west and down Arroyo Dr."
+     "from": "cityterrace",
+     "to": "stlucy",
+     "from_mile": 6.25,
+     "to_mile": 7.31,
+     "directions": "Up City Terrace Dr."
     },
     {
-     "from": "vista",
-     "to": "bridge",
-     "from_mile": 6.75,
-     "to_mile": 6.83,
-     "directions": "Down to Arroyo Blvd, under the bridge."
+     "from": "stlucy",
+     "to": "herron",
+     "from_mile": 7.31,
+     "to_mile": 7.49,
+     "directions": "East on City Terrace Dr past the library."
     },
     {
-     "from": "bridge",
-     "to": "casita",
-     "from_mile": 6.83,
-     "to_mile": 7.06,
-     "directions": "South to the start of the Lower Arroyo trail."
+     "from": "herron",
+     "to": "top",
+     "from_mile": 7.49,
+     "to_mile": 8.54,
+     "directions": "North up the hill to O'Sullivan Dr."
     },
     {
-     "from": "casita",
-     "to": "casting",
-     "from_mile": 7.06,
-     "to_mile": 7.2,
-     "directions": "Down into the Lower Arroyo."
-    },
-    {
-     "from": "casting",
-     "to": "archers",
-     "from_mile": 7.2,
-     "to_mile": 7.52,
-     "directions": "South on the trail past the range."
-    },
-    {
-     "from": "archers",
-     "to": "laloma",
-     "from_mile": 7.52,
-     "to_mile": 8.01,
-     "directions": "South on the trail."
-    },
-    {
-     "from": "laloma",
-     "to": "south",
-     "from_mile": 8.01,
-     "to_mile": 8.6,
-     "directions": "South on the trail to the bottom."
-    },
-    {
-     "from": "south",
-     "to": "pharmacy",
-     "from_mile": 8.6,
-     "to_mile": 10.18,
-     "directions": "Up Columbia St and south on Grand Ave through South Pasadena, then east on Mission St."
-    },
-    {
-     "from": "pharmacy",
-     "to": "rialto",
-     "from_mile": 10.18,
-     "to_mile": 10.35,
-     "directions": "South on Fair Oaks Ave a block and a half."
-    },
-    {
-     "from": "rialto",
-     "to": "museum",
-     "from_mile": 10.35,
-     "to_mile": 10.82,
-     "directions": "West on El Centro St past the library to Meridian Ave."
-    },
-    {
-     "from": "museum",
+     "from": "top",
      "to": "finish",
-     "from_mile": 10.82,
-     "to_mile": 10.83,
-     "directions": "The platform is next door."
+     "from_mile": 8.54,
+     "to_mile": 9.74,
+     "directions": "Down through the campus to the busway."
     }
    ],
    "stops": [
     {
-     "id": "hahamongna",
-     "name": "Hahamongna basin, West Rim Trail",
-     "kind": "outdoor",
-     "coord": [
-      -118.1719,
-      34.1969
-     ],
-     "dwell": [
-      5,
-      10
-     ],
-     "what": "The dry basin behind Devil's Gate Dam, about 1,300 acres of watershed between the mountains and JPL, named for the Hahamongna settlement that stood here. The disc golf course by the Oak Grove Dr entrance is billed as the world's first permanent one.",
-     "look_for": "JPL's buildings across the basin to the west.",
-     "photo": "South down the basin toward the dam.",
-     "sat": "Dawn to dusk",
-     "sun": "Dawn to dusk",
-     "badges": [
-      "outdoor",
-      "trail"
-     ],
-     "if_closed": "If the rim trail is closed, use the paved Oak Grove Dr path above it.",
-     "src": [
-      "haha-pbs",
-      "arroyo-guide"
-     ]
-    },
-    {
-     "id": "rocket",
-     "name": "Where JPL began: the 1936 rocket test",
-     "kind": "oddity",
-     "coord": [
-      -118.172,
-      34.1972
-     ],
-     "dwell": [
-      3,
-      5
-     ],
-     "what": "On Halloween 1936, a group from Caltech's aeronautics lab fired their first rocket motor in this riverbed, about 400 yards southeast of JPL's founders' marker. The oxygen hose caught fire. Their project became the Jet Propulsion Laboratory in 1944. One of them, Jack Parsons, also led the California lodge of Aleister Crowley's occult order. The marker itself is inside JPL and not open to the public.",
-     "look_for": "The flat sandy wash below the rim: you're standing over it.",
-     "photo": "The wash with JPL behind.",
-     "sat": "Trail",
-     "sun": "Trail",
-     "badges": [
-      "outdoor"
-     ],
-     "if_closed": "Nothing to close.",
-     "src": [
-      "rocket-hmdb",
-      "rocket-jpl",
-      "devilsgate-laist"
-     ]
-    },
-    {
-     "id": "devilsgate",
-     "name": "Devil's Gate Dam",
-     "kind": "oddity",
-     "coord": [
-      -118.176,
-      34.1855
-     ],
-     "dwell": [
-      5,
-      10
-     ],
-     "what": "A flood-control dam built here in 1920 after the 1914 floods, at a gap named for a rock that looks like a horned devil. The rock sits below the dam above a locked tunnel; the city says the 1998 reinforcement covered part of the formation. Stories of Parsons holding rituals at the gate are unconfirmed.",
-     "look_for": "Look down from the dam toward the gorge for the face.",
-     "photo": "The spillway gorge from the dam.",
-     "sat": "Open weekends",
-     "sun": "Open weekends",
-     "badges": [
-      "outdoor",
-      "trail"
-     ],
-     "if_closed": "Some Devil's Gate trails close on weekdays for county work; weekends are open. If the dam crossing is closed, use Oak Grove Dr.",
-     "src": [
-      "arroyo-guide",
-      "devilsgate-laist",
-      "devilsgate-to",
-      "devilsgate-dpw"
-     ]
-    },
-    {
-     "id": "arroyo-trail",
-     "name": "Central Arroyo trails",
-     "kind": "outdoor",
-     "coord": [
-      -118.1731,
-      34.18
-     ],
-     "dwell": [
-      0,
-      5
-     ],
-     "what": "About two miles of dirt trail south from the dam through the natural stream reaches, one of the Arroyo Seco's few natural stream reaches.",
-     "look_for": "Water in the stream after rain.",
-     "photo": "Back north toward the dam and the mountains.",
-     "sat": "Dawn to dusk",
-     "sun": "Dawn to dusk",
-     "badges": [
-      "outdoor",
-      "trail"
-     ],
-     "if_closed": "If muddy, walk the paved bike path alongside.",
-     "src": [
-      "arroyo-guide"
-     ]
-    },
-    {
-     "id": "brookside",
-     "name": "Brookside Park",
-     "kind": "outdoor",
-     "coord": [
-      -118.169,
-      34.166
-     ],
-     "dwell": [
-      5,
-      10
-     ],
-     "what": "Jackie Robinson Stadium, the Rose Bowl Aquatics Center, and Kidspace Children's Museum in the old Fanny Morrison Horticultural Center.",
-     "look_for": "The baseball stadium named for Pasadena's own.",
-     "photo": "Across the golf course to the stadium.",
-     "sat": "6 am-10 pm",
-     "sun": "6 am-10 pm",
-     "badges": [
-      "outdoor"
-     ],
-     "if_closed": "Nothing to close.",
-     "src": [
-      "arroyo-guide"
-     ]
-    },
-    {
-     "id": "rosebowl",
-     "name": "The Rose Bowl",
+     "id": "viaduct",
+     "name": "Across the river on the Sixth Street Viaduct",
      "kind": "anchor",
      "coord": [
-      -118.169,
-      34.1615
+      -118.229,
+      34.0381
      ],
      "dwell": [
       10,
       15
      ],
-     "what": "Built in 1922, a National Historic Landmark. The 3.3-mile Rose Bowl Loop around it is a road shared with walkers, who are asked to go counterclockwise.",
-     "look_for": "The stadium from the loop.",
-     "photo": "From the south lawn.",
-     "sat": "Exterior; closed on game and event days",
-     "sun": "Exterior; closed on game and event days",
-     "badges": [
-      "outdoor"
-     ],
-     "if_closed": "On event days the area fills with parking; stay on the loop.",
-     "src": [
-      "arroyo-guide"
-     ]
-    },
-    {
-     "id": "terrace",
-     "name": "Arroyo Terrace: seven Greene and Greene houses",
-     "kind": "oddity",
-     "coord": [
-      -118.1615,
-      34.154
-     ],
-     "dwell": [
-      10,
-      15
-     ],
-     "what": "The densest cluster of Greene and Greene work anywhere: of eleven houses built here from 1902 to 1912 on Arroyo Terrace, N Grand Ave and Orange Grove, the brothers designed seven. Myron Hunt's own house is here too. On the National Register since 2007.",
-     "look_for": "Shingles, clinker brick and Arroyo stone.",
-     "photo": "Down Arroyo Terrace.",
-     "sat": "Street",
-     "sun": "Street",
-     "badges": [
-      "outdoor",
-      "private homes"
-     ],
-     "if_closed": "They're private homes: sidewalk only.",
-     "src": [
-      "arroyo-terrace"
-     ]
-    },
-    {
-     "id": "gamble",
-     "name": "The Gamble House",
-     "kind": "popin",
-     "coord": [
-      -118.160751,
-      34.151678
-     ],
-     "dwell": [
-      5,
-      10
-     ],
-     "what": "A 1908 Greene and Greene Craftsman house. Inside by guided tour only (buy ahead); the grounds are open to wander.",
-     "look_for": "The front door's stained-glass tree.",
-     "photo": "The low roofline from the lawn.",
-     "sat": "Tours; bookstore 10-4",
-     "sun": "Tours; bookstore 10-4",
-     "badges": [
-      "ticket",
-      "advance tickets"
-     ],
-     "if_closed": "Grounds and exterior are open on touring days.",
-     "src": [
-      "gamble"
-     ],
-     "holiday": "Closed Mon and Wed, Christmas and New Year's Day."
-    },
-    {
-     "id": "fenyes",
-     "name": "Fenyes Mansion (Pasadena Museum of History)",
-     "kind": "popin",
-     "coord": [
-      -118.160965,
-      34.149424
-     ],
-     "dwell": [
-      5,
-      15
-     ],
-     "what": "A 1906 mansion on Orange Grove Blvd's old Millionaires' Row, now the history museum. Galleries $9. Mansion tours are $22, booked ahead.",
-     "look_for": "The porch.",
-     "photo": "The mansion from the drive.",
-     "sat": "Galleries 12-5",
-     "sun": "Galleries 12-5",
-     "badges": [
-      "ticket $9",
-      "indoor"
-     ],
-     "if_closed": "Before noon it's a grounds stop.",
-     "src": [
-      "pmh"
-     ],
-     "holiday": "Closed Dec 24-25 and major holidays."
-    },
-    {
-     "id": "vista",
-     "name": "Colorado Street Bridge and Vista del Arroyo",
-     "kind": "oddity",
-     "coord": [
-      -118.1638,
-      34.1452
-     ],
-     "dwell": [
-      3,
-      5
-     ],
-     "what": "A short spur down Arroyo Dr for the bridge (1913: 1,467 feet long, 11 arches, a 52-degree curve) and the Vista del Arroyo, a hotel since 1882, the Army's McCornack General Hospital from 1943 to 1949, and the Ninth Circuit's courthouse since 1985.",
-     "look_for": "The tower's tiled dome above the bridge.",
-     "photo": "The tower over the bridge.",
-     "sat": "Exterior",
-     "sun": "Exterior",
-     "badges": [
-      "outdoor",
-      "always visible"
-     ],
-     "if_closed": "It's a street view.",
-     "src": [
-      "csb-pbs",
-      "vista-w",
-      "vista-gsa"
-     ]
-    },
-    {
-     "id": "bridge",
-     "name": "Colorado Street Bridge, from below",
-     "kind": "oddity",
-     "coord": [
-      -118.164581,
-      34.144556
-     ],
-     "dwell": [
-      5,
-      8
-     ],
-     "what": "Opened Dec 13, 1913: 1,467 feet long, 11 arches, nearly 150 feet high, with a 52-degree curve. You walk under it on Arroyo Blvd.",
-     "look_for": "The curve.",
-     "photo": "Straight up from Arroyo Blvd.",
+     "what": "The 1932 bridge here stood until 2016. Its replacement opened in July 2022: Michael Maltzan's \"Ribbon of Light\", 10 pairs of lit arches over the rail yards, the 101 and the concrete river, $588 million, the biggest bridge project in the city's history. It's how the Eastside meets downtown now.",
+     "look_for": "Downtown behind you; the Boyle Heights bluff ahead.",
+     "photo": "Back west from the top of the arches toward the skyline.",
      "sat": "Open",
      "sun": "Open",
      "badges": [
       "outdoor",
-      "always visible"
+      "free",
+      "views"
      ],
      "if_closed": "Nothing to close.",
      "src": [
-      "csb-pbs"
+      "viaduct-lacity",
+      "viaduct-w"
      ]
     },
     {
-     "id": "casita",
-     "name": "La Casita del Arroyo",
-     "kind": "oddity",
+     "id": "hollenbeck",
+     "name": "Hollenbeck Park",
+     "kind": "outdoor",
      "coord": [
-      -118.166443,
-      34.142466
+      -118.2186,
+      34.04
      ],
      "dwell": [
       5,
-      8
+      10
      ],
-     "what": "A 1933 Pasadena Garden Club cottage by Myron Hunt, built from Arroyo boulders and lumber from the 1932 Olympics bicycle track. The garden includes a butterfly sanctuary.",
-     "look_for": "The boulder walls.",
-     "photo": "Garden path toward the cottage.",
-     "sat": "Garden, often open",
-     "sun": "Garden, often open",
+     "what": "A park since 1892, on 21 acres given by banker John Hollenbeck's widow and former mayor William Workman. In the 1950s the Golden State Freeway was cut along its west edge; the lake is still there. Laurel and Hardy filmed Men O' War here in 1929.",
+     "look_for": "The lake under the freeway, and the families on weekends.",
+     "photo": "The lake with the freeway behind it.",
+     "sat": "Open",
+     "sun": "Open",
      "badges": [
       "outdoor",
       "free"
      ],
-     "if_closed": "See the building from Arroyo Blvd.",
+     "if_closed": "Nothing to close.",
      "src": [
-      "casita"
+      "hollenbeck-w"
      ]
     },
     {
-     "id": "casting",
-     "name": "Lower Arroyo casting pond",
+     "id": "mariachi",
+     "name": "Mariachi Plaza and the Boyle Hotel",
+     "kind": "anchor",
+     "coord": [
+      -118.219,
+      34.047
+     ],
+     "dwell": [
+      15,
+      20
+     ],
+     "what": "Mariachis have stood on this corner waiting to be hired since at least the 1950s, and musicians gathered here as early as the 1930s. The carved stone kiosk came from Jalisco in 1998; the statue behind it is Lucha Reyes, \"the mother of ranchera music.\" Across 1st St, the 1889 Boyle Hotel, where mariachis rented rooms, is now affordable housing.",
+     "look_for": "Musicians in traje on the benches, waiting for a gig.",
+     "photo": "The kiosk with the Boyle Hotel behind it.",
+     "sat": "Open",
+     "sun": "Open",
+     "badges": [
+      "outdoor",
+      "free"
+     ],
+     "if_closed": "Nothing to close.",
+     "src": [
+      "mariachi-w",
+      "boyle-hotel-w",
+      "laist-6"
+     ]
+    },
+    {
+     "id": "shul",
+     "name": "Breed Street Shul",
      "kind": "oddity",
      "coord": [
-      -118.166649,
-      34.14002
+      -118.20959,
+      34.04686
      ],
      "dwell": [
       5,
-      8
+      10
      ],
-     "what": "A lighted fly-casting pond run by the Pasadena Casting Club. Casters practice by dropping lines into floating rings. Restroom near the pond.",
-     "look_for": "Casters at the rings, if anyone's out.",
-     "photo": "Across the pond to the Colorado Street Bridge.",
-     "sat": "Dawn to dusk",
-     "sun": "Dawn to dusk",
+     "what": "Boyle Heights was the center of Jewish Los Angeles before World War II. Congregation Talmud Torah's 1923 brick synagogue at 247 N Breed St was the largest Orthodox synagogue west of Chicago. Services ended by 1996; a $14.9 million state grant in 2021 is turning it into a museum and cultural center.",
+     "look_for": "The arched windows and the Star of David.",
+     "photo": "The front from across Breed St.",
+     "sat": "Exterior",
+     "sun": "Exterior",
      "badges": [
-      "outdoor",
-      "restrooms",
-      "water"
+      "outdoor"
      ],
-     "if_closed": "If the trail is muddy, walk Arroyo Blvd above it.",
+     "if_closed": "Look from the street.",
      "src": [
-      "la-city",
-      "la-asf"
+      "shul-w"
      ]
     },
     {
-     "id": "archers",
-     "name": "Pasadena Roving Archers range",
-     "kind": "oddity",
+     "id": "brooklyn",
+     "name": "Old Brooklyn Avenue",
+     "kind": "popin",
      "coord": [
-      -118.1679,
-      34.137
+      -118.2095,
+      34.0476
      ],
      "dwell": [
-      3,
-      8
+      5,
+      5
      ],
-     "what": "The club has shot here since 1935. Member Howard Hill was the archery coach and trick shooter for Errol Flynn's The Adventures of Robin Hood (1938), filmed partly in the Lower Arroyo. The range is on the National Register. Saturday-morning classes run on the range.",
-     "look_for": "Target butts and archers in the trees. Stay on the trail.",
-     "photo": "None while people are shooting.",
-     "sat": "Range active",
-     "sun": "Range active",
-     "badges": [
-      "outdoor",
-      "stay on trail"
-     ],
-     "if_closed": "Nothing to close; keep to the trail.",
-     "src": [
-      "pra",
-      "pra-nr"
-     ]
-    },
-    {
-     "id": "laloma",
-     "name": "Under La Loma Bridge",
-     "kind": "outdoor",
-     "coord": [
-      -118.1668,
-      34.1335
-     ],
-     "dwell": [
-      2,
-      4
-     ],
-     "what": "A 1914 concrete arch bridge, the Colorado Street Bridge's \"little sister\", renovated 2015-17. The trail runs beneath it.",
-     "look_for": "The open spandrels from below.",
-     "photo": "Up through the arches.",
-     "sat": "Trail",
-     "sun": "Trail",
+     "what": "Cesar Chavez Ave was Brooklyn Ave, the Jewish neighborhood's main street. Canter's deli opened at 2323 in 1931 and moved west to Fairfax in 1948; the building is a dentist's office now.",
+     "look_for": "The 2300 block's old storefronts.",
+     "photo": "",
+     "sat": "Street",
+     "sun": "Street",
      "badges": [
       "outdoor"
      ],
      "if_closed": "Nothing to close.",
      "src": [
-      "laloma"
+      "laist-6"
      ]
     },
     {
-     "id": "south",
-     "name": "South end of the Lower Arroyo",
-     "kind": "outdoor",
+     "id": "japanese",
+     "name": "The Japanese Hospital",
+     "kind": "oddity",
      "coord": [
-      -118.1664,
-      34.1252
+      -118.2074,
+      34.0422
      ],
      "dwell": [
       3,
       5
      ],
-     "what": "The bottom of the loop, below the hillside that was Adolphus Busch's gardens from about 1905 to 1920. The two trails meet at the footbridge here.",
-     "look_for": "The wooded slope on the east side: that was the Lower Gardens.",
-     "photo": "North up the channel.",
-     "sat": "Trail",
-     "sun": "Trail",
+     "what": "Japanese American doctors had to win a case at the US Supreme Court in 1928 to open a hospital here. It opened in 1929 at Fickett and 1st, was leased to White Memorial Hospital during World War II, and reopened after the war. It's a city monument now, and a nursing home.",
+     "look_for": "The building on the corner.",
+     "photo": "",
+     "sat": "Exterior",
+     "sun": "Exterior",
      "badges": [
       "outdoor"
      ],
-     "if_closed": "Turn around and take the same trail back.",
+     "if_closed": "Look from the street.",
      "src": [
-      "busch-pbs",
-      "la-asf"
+      "laist-6"
      ]
     },
     {
-     "id": "pharmacy",
-     "name": "Fair Oaks Pharmacy and soda fountain (late lunch)",
+     "id": "evergreen",
+     "name": "Evergreen Cemetery",
+     "kind": "anchor",
+     "coord": [
+      -118.2024,
+      34.0402
+     ],
+     "dwell": [
+      10,
+      20
+     ],
+     "what": "LA's oldest nondenominational cemetery, 1877, with more than 300,000 burials in sections once divided by race: Biddy Mason, born enslaved, later a nurse and real estate entrepreneur; a 1949 memorial to the Japanese American 442nd Regiment; and an 1888 Chinese shrine in the old potter's field, where Chinese families had to pay $10 to bury their dead. A mile-and-a-half path runs around the edge; Evergreen Ave is part of it.",
+     "look_for": "Inside the gate: the pink marble tiger on the showmen's plot, and the mountains from the hill.",
+     "photo": "Urns and angels with the San Gabriels behind.",
+     "sat": "Gate hours unconfirmed",
+     "sun": "Gate hours unconfirmed",
+     "badges": [
+      "outdoor",
+      "free"
+     ],
+     "if_closed": "If the gate on Evergreen Ave is closed, walk the perimeter path along it.",
+     "src": [
+      "evergreen-w",
+      "evergreen-lac",
+      "evergreen-to"
+     ]
+    },
+    {
+     "id": "lunch",
+     "name": "El Tepeyac Cafe (lunch)",
      "kind": "food",
      "coord": [
-      -118.15054,
-      34.11605
+      -118.19758,
+      34.04779
      ],
      "dwell": [
       40,
       50
      ],
-     "what": "A pharmacy since 1915, opened by Gertrude Ozmun as the South Pasadena Pharmacy, and Fair Oaks Pharmacy since the early 1940s. It added a soda fountain in the Route 66 era; the current fountain was shipped from Joplin, Missouri, for a 1990 restoration. Burgers and sandwiches, then a sundae (the Raymond: hot fudge, chocolate ice cream, hot caramel). Owned by the Shahniani family since 2005.",
-     "look_for": "The fountain counter and the candy wall.",
-     "photo": "The corner storefront at Mission and Fair Oaks.",
-     "sat": "Check hours",
-     "sun": "Check hours",
+     "what": "The Rojas family's burrito house at 812 N Evergreen Ave, opened in 1942. The Hollenbeck burrito is said to be named for the LAPD's Hollenbeck Division officers who ate here; the Manuel Special is about five pounds and feeds two to four. Open seven days.",
+     "look_for": "The line out the door and the burritos the size of a forearm.",
+     "photo": "",
+     "sat": "Breakfast, lunch, dinner",
+     "sun": "Breakfast, lunch, dinner",
      "badges": [
       "food",
       "local"
      ],
-     "if_closed": "Nicole's Market and Cafe is by the station, three blocks west.",
+     "if_closed": "Al & Bea's on 1st St, by the Shul, is the backup.",
      "src": [
-      "fop-w",
-      "fop-pbs",
-      "fop-lac"
+      "tepeyac-w",
+      "tepeyac-abc"
      ],
-     "vegan": "Ask; mostly burgers and ice cream"
+     "vegan": "Ask for a bean and rice burrito"
     },
     {
-     "id": "rialto",
-     "name": "The Rialto Theatre",
-     "kind": "oddity",
+     "id": "cityterrace",
+     "name": "Up into City Terrace",
+     "kind": "outdoor",
      "coord": [
-      -118.15067,
-      34.11409
+      -118.1919,
+      34.0489
      ],
      "dwell": [
-      3,
-      5
+      5,
+      10
      ],
-     "what": "A 1925 movie palace by Lewis Arthur Smith, which the LA Times called \"an odd mashup of Spanish Baroque and Egyptian kitsch.\" It showed films until 2007 and is in the Thriller video, The Player, Scream 2 and La La Land.",
-     "look_for": "The marquee and the facade's ornament.",
-     "photo": "The marquee from across Fair Oaks Ave.",
+     "what": "Wabash Ave turns into City Terrace Dr by the old Jewish Community Center, now a Salesian Boys and Girls Club, and starts climbing. Walter Leimert laid out the hill in the 1920s; it was largely Jewish at first, with Japanese, Russian and Mexican families too. Steep, winding streets of Spanish Colonial Revival houses.",
+     "look_for": "The view back over Boyle Heights as the drive climbs.",
+     "photo": "Looking back down the drive.",
+     "sat": "Street",
+     "sun": "Street",
+     "badges": [
+      "outdoor"
+     ],
+     "if_closed": "Nothing to close.",
+     "src": [
+      "ct-pbs",
+      "ct-w"
+     ]
+    },
+    {
+     "id": "stlucy",
+     "name": "St. Lucy's and George Yepes's El Tepeyac",
+     "kind": "oddity",
+     "coord": [
+      -118.1793,
+      34.0558
+     ],
+     "dwell": [
+      5,
+      10
+     ],
+     "what": "On St. Lucy's Catholic Church, at City Terrace Dr and Hazard Ave, George Yepes's 1994-95 mural El Tepeyac de Los Angeles. Yepes, a City Terrace artist, painted the cover of Los Lobos' La Pistola y El Coraz\u00f3n.",
+     "look_for": "The Virgin on the church wall.",
+     "photo": "The mural from across the street.",
      "sat": "Exterior",
      "sun": "Exterior",
      "badges": [
-      "outdoor"
+      "outdoor",
+      "free"
      ],
-     "if_closed": "Look from the sidewalk.",
+     "if_closed": "Look from the street.",
      "src": [
-      "rialto-w"
+      "yepes-mcla",
+      "ct-w"
      ]
     },
     {
-     "id": "museum",
-     "name": "South Pasadena Historical Museum (Meridian Iron Works)",
-     "kind": "oddity",
+     "id": "herron",
+     "name": "Callej\u00f3n Herr\u00f3n: The Wall That Cracked Open",
+     "kind": "anchor",
      "coord": [
-      -118.15739,
-      34.11516
-     ],
-     "dwell": [
-      3,
-      5
-     ],
-     "what": "An 1886 general store and small hotel that sold tickets for the first railroad through here before there was a station. It was later a church, a bike shop, a Japanese school and an iron works; now a local history museum, open Thursday evenings. The train you're about to catch runs on that same right-of-way.",
-     "look_for": "The old brick front beside the platform.",
-     "photo": "",
-     "sat": "Exterior (museum open Thu evenings)",
-     "sun": "Exterior",
-     "badges": [
-      "outdoor"
-     ],
-     "if_closed": "Look from outside.",
-     "src": [
-      "sphm-ao"
-     ]
-    },
-    {
-     "id": "tournament",
-     "name": "Tournament House and Wrigley Gardens",
-     "kind": "outdoor",
-     "coord": [
-      -118.16,
-      34.1396
+      -118.1766,
+      34.0565
      ],
      "dwell": [
       10,
       15
      ],
-     "what": "William Wrigley Jr.'s mansion, now the Tournament of Roses headquarters. The gardens are a city park, open sunrise to sunset every day. The house is tour-only, on Thursdays in season.",
-     "look_for": "The rose garden and fountain on the Orange Grove side.",
-     "photo": "The pink mansion from the fountain.",
-     "sat": "Gardens sunrise-sunset",
-     "sun": "Gardens sunrise-sunset",
+     "what": "The library on City Terrace Dr has Jos\u00e9 Luis Gonzalez's 1978 tile mural Ofrenda Maya I. A block on, in the alley behind 4125 City Terrace Dr near Carmelita Ave, is Willie Herr\u00f3n's The Wall That Cracked Open (1972), painted with local kids where his younger brother had been stabbed. It's one of the best-known murals in LA, and with his other murals here the alley is called Callej\u00f3n Herr\u00f3n. Mercado Hidalgo and Alvarez Bakery are nearby.",
+     "look_for": "The face breaking through the wall.",
+     "photo": "The whole wall from the alley's far end.",
+     "sat": "Alley",
+     "sun": "Alley",
      "badges": [
       "outdoor",
       "free"
      ],
-     "if_closed": "If parade setup closes the gardens, see the house from Orange Grove Blvd.",
+     "if_closed": "It's an alley: look, don't linger in anyone's driveway.",
      "src": [
-      "wrigley",
-      "th-tours"
+      "ct-pbs",
+      "herron-grc",
+      "ct-w"
+     ]
+    },
+    {
+     "id": "top",
+     "name": "Over the hill to Cal State LA",
+     "kind": "outdoor",
+     "coord": [
+      -118.1777,
+      34.0644
+     ],
+     "dwell": [
+      5,
+      10
+     ],
+     "what": "The walk's high point, on the ridge between City Terrace and the 10. Turn around: you've crossed from the river to the top of the Eastside.",
+     "look_for": "The way you came.",
+     "photo": "Back southwest from O'Sullivan Dr.",
+     "sat": "Street",
+     "sun": "Street",
+     "badges": [
+      "outdoor"
+     ],
+     "if_closed": "Nothing to close.",
+     "src": []
+    },
+    {
+     "id": "mercado",
+     "name": "El Mercado de Los Angeles",
+     "kind": "popin",
+     "coord": [
+      -118.1938,
+      34.0373
+     ],
+     "dwell": [
+      15,
+      25
+     ],
+     "what": "An indoor Mexican market at 3425 E 1st St, opened in 1968, with an exterior redesigned in 1991 by Jos\u00e9 Luis Gonzalez of City Terrace's Goez Art Studios. Market stalls, and a mariachi restaurant, El Mercadito.",
+     "look_for": "The stalls and the restaurant.",
+     "photo": "",
+     "sat": "Check hours",
+     "sun": "Check hours",
+     "badges": [
+      "indoor",
+      "local"
+     ],
+     "if_closed": "If it's closed, head up Indiana St.",
+     "src": [
+      "laist-6"
      ]
     }
    ],
    "food": [
     {
-     "name": "Fair Oaks Pharmacy",
-     "where": "1526 Mission St, South Pasadena, mile 10.3",
-     "main": "Burgers, sandwiches, sundaes",
-     "hours": "Check hours",
+     "name": "El Tepeyac Cafe",
+     "where": "812 N Evergreen Ave, mile 5.75",
+     "main": "The Hollenbeck burrito",
+     "hours": "Breakfast, lunch and dinner, seven days",
      "src": [
-      "fop-w",
-      "fop-pbs"
+      "tepeyac-w",
+      "tepeyac-abc"
      ],
-     "note": "Family-owned since 2005; the pharmacy dates to 1915."
-    },
-    {
-     "name": "Nicole's Market and Cafe",
-     "where": "Meridian Ave by South Pasadena station",
-     "main": "French deli and cafe",
-     "hours": "Check hours",
-     "src": [
-      "nicoles"
-     ],
-     "note": "Backup at the finish."
+     "note": "Family-run since 1942."
     }
    ],
    "water": [
     {
      "mile_hint": 0.0,
-     "text": "Use the restroom at Del Mar station area before the bus; there's nothing sure until Brookside Park."
+     "text": "Restrooms and stores in Little Tokyo before you start."
     },
     {
-     "mile_hint": 4.4,
-     "text": "Brookside Park: the most likely restrooms on the walk's first half."
+     "mile_hint": 3.0,
+     "text": "Cafes around Mariachi Plaza."
     },
     {
-     "mile_hint": 8.3,
-     "text": "Restroom near the casting pond."
+     "mile_hint": 5.75,
+     "text": "Restrooms at El Tepeyac, for customers."
     },
     {
-     "mile_hint": 10.3,
-     "text": "Restrooms at the pharmacy, for customers."
+     "mile_hint": 7.5,
+     "text": "Mercado Hidalgo and Alvarez Bakery on City Terrace Dr: the last stores."
     }
    ],
    "recheck": [
-    "The Rose Bowl event calendar for your date.",
-    "Fair Oaks Pharmacy's hours for your day.",
-    "Metro 662 times from Raymond / Del Mar (the Transit app or metro.net).",
-    "The Arroyo trails after heavy rain."
+    "El Tepeyac's hours for your day.",
+    "Evergreen Cemetery's gate hours (323-268-6714).",
+    "J Line times from Cal State LA (the Transit app or metro.net)."
    ]
   }
  ],
@@ -2044,6 +1651,102 @@
    "title": "South Pasadena Historical Museum",
    "url": "https://atlasobscura.com/places/south-pasadena-historical-museum",
    "publisher": "Atlas Obscura",
+   "checked": "2026-12-21"
+  },
+  "viaduct-lacity": {
+   "title": "Sixth Street Viaduct Replacement Project",
+   "url": "https://engineering.lacity.gov/about-us/major-projects/sixth-street-viaduct-replacement-project",
+   "publisher": "LA Bureau of Engineering",
+   "checked": "2026-12-21"
+  },
+  "viaduct-w": {
+   "title": "Sixth Street Viaduct",
+   "url": "https://en.wikipedia.org/wiki/Sixth_Street_Viaduct",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "hollenbeck-w": {
+   "title": "Hollenbeck Park",
+   "url": "https://en.wikipedia.org/wiki/Hollenbeck_Park",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "mariachi-w": {
+   "title": "Mariachi Plaza",
+   "url": "https://en.wikipedia.org/wiki/Mariachi_Plaza",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "boyle-hotel-w": {
+   "title": "Boyle Hotel - Cummings Block",
+   "url": "https://en.wikipedia.org/wiki/Boyle_Hotel_%E2%80%93_Cummings_Block",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "laist-6": {
+   "title": "The history of Boyle Heights in 6 landmarks",
+   "url": "https://laist.com/news/entertainment/history-of-boyle-heights-in-6-landmarks",
+   "publisher": "LAist",
+   "checked": "2026-12-21"
+  },
+  "shul-w": {
+   "title": "Breed Street Shul",
+   "url": "https://en.wikipedia.org/wiki/Breed_Street_Shul",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "evergreen-w": {
+   "title": "Evergreen Cemetery (Los Angeles)",
+   "url": "https://en.wikipedia.org/wiki/Evergreen_Cemetery_(Los_Angeles)",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "evergreen-lac": {
+   "title": "Evergreen Cemetery",
+   "url": "https://www.laconservancy.org/locations/evergreen-cemetery",
+   "publisher": "Los Angeles Conservancy",
+   "checked": "2026-12-21"
+  },
+  "evergreen-to": {
+   "title": "Evergreen Cemetery",
+   "url": "https://www.timeout.com/los-angeles/attractions/evergreen-cemetery",
+   "publisher": "Time Out Los Angeles",
+   "checked": "2026-12-21"
+  },
+  "tepeyac-w": {
+   "title": "El Tepeyac Cafe",
+   "url": "https://en.wikipedia.org/wiki/El_Tepeyac_Caf%C3%A9",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "tepeyac-abc": {
+   "title": "El Tepeyac Cafe in Boyle Heights is a staple, still thriving after nearly 70 years",
+   "url": "https://abc7.com/post/el-tepeyac-cafe-boyle-heights-is-staple-community-thriving-after-70-years-business/15137305/",
+   "publisher": "ABC7",
+   "checked": "2026-12-21"
+  },
+  "ct-pbs": {
+   "title": "The hills are alive in City Terrace",
+   "url": "https://www.pbssocal.org/departures-columns/the-hills-are-alive-in-city-terrace",
+   "publisher": "PBS SoCal, Departures",
+   "checked": "2026-12-21"
+  },
+  "ct-w": {
+   "title": "City Terrace, California",
+   "url": "https://en.wikipedia.org/wiki/City_Terrace,_California",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "yepes-mcla": {
+   "title": "El Tepeyac de Los Angeles",
+   "url": "https://www.themcla.org/murals/el-tepeyac-de-los-angeles",
+   "publisher": "Mural Conservancy of Los Angeles",
+   "checked": "2026-12-21"
+  },
+  "herron-grc": {
+   "title": "The Wall That Cracked Open",
+   "url": "https://www.grconnect.com/murals/html/p9101282.html",
+   "publisher": "Street Gallery (Robin Dunitz)",
    "checked": "2026-12-21"
   }
  }
