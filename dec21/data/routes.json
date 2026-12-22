@@ -1,0 +1,1296 @@
+{
+ "generated": "2026-12-21",
+ "routes": [
+  {
+   "id": "dec21",
+   "name": "Dec 21 night loop: the LAX fence, LMU and the Playa Vista bluff",
+   "headline": "A night loop from Ayara Thai: along the LAX fence on Westchester Pkwy with the runways lit up, north past Westchester Park to Loyola Marymount on the bluff, along the bluff edge above the old Hughes Aircraft site where the Spruce Goose was built, and back through Kentwood to dinner's parking lot.",
+   "pick_if": "you want an easy night walk from the car with lights the whole way.",
+   "best_day": "sat",
+   "day_note": {
+    "sat": "Tonight.",
+    "sun": "Tonight."
+   },
+   "start": {
+    "name": "Ayara Thai, 6245 W 87th St",
+    "coord": [
+     -118.3945,
+     33.95865
+    ],
+    "transit": "Start at the restaurant.",
+    "parking": "",
+    "src": []
+   },
+   "finish": {
+    "name": "Ayara Thai, 6245 W 87th St",
+    "ride": "You finish where you started."
+   },
+   "start_window": [
+    "18:20",
+    "18:30"
+   ],
+   "cutoffs": [
+    "It's dark the whole way: wear something light and carry a phone light.",
+    "If LMU's campus is closed to walkers, stay on Loyola Blvd."
+   ],
+   "bailout": "You're never more than about two miles from the car; Manchester Ave and Lincoln Blvd have buses back toward Sepulveda.",
+   "original_ideas": [],
+   "variants": [
+    {
+     "id": "main",
+     "label": "Main loop",
+     "note": "LAX fence, LMU, the bluff edge, back through Kentwood.",
+     "miles": 6.32,
+     "gain_ft": 80,
+     "geometry": "routes/dec21.geojson#main",
+     "stops": [
+      {
+       "id": "lax",
+       "mile": 1.09,
+       "arrive": [
+        "6:41",
+        "6:56"
+       ]
+      },
+      {
+       "id": "park",
+       "mile": 2.17,
+       "arrive": [
+        "7:13",
+        "7:37"
+       ]
+      },
+      {
+       "id": "lmu",
+       "mile": 3.06,
+       "arrive": [
+        "7:34",
+        "8:03"
+       ]
+      },
+      {
+       "id": "bluff",
+       "mile": 4.38,
+       "arrive": [
+        "8:10",
+        "8:50"
+       ]
+      }
+     ],
+     "transit": null
+    },
+    {
+     "id": "cut",
+     "label": "Short loop",
+     "note": "LAX fence and Westchester Park, then straight back east, skipping LMU and the bluff.",
+     "miles": 4.33,
+     "gain_ft": 50,
+     "geometry": "routes/dec21.geojson#cut",
+     "stops": [
+      {
+       "id": "lax",
+       "mile": 1.09,
+       "arrive": [
+        "6:41",
+        "6:56"
+       ]
+      },
+      {
+       "id": "park",
+       "mile": 2.17,
+       "arrive": [
+        "7:13",
+        "7:37"
+       ]
+      }
+     ],
+     "transit": null
+    },
+    {
+     "id": "ext",
+     "label": "Longer loop",
+     "note": "Keep west on Westchester Pkwy to Pershing Dr before turning north to LMU.",
+     "miles": 8.41,
+     "gain_ft": 160,
+     "geometry": "routes/dec21.geojson#ext",
+     "stops": [
+      {
+       "id": "lax",
+       "mile": 1.09,
+       "arrive": [
+        "6:41",
+        "6:56"
+       ]
+      },
+      {
+       "id": "pershing",
+       "mile": 2.34,
+       "arrive": [
+        "7:16",
+        "7:41"
+       ]
+      },
+      {
+       "id": "lmu",
+       "mile": 5.16,
+       "arrive": [
+        "8:16",
+        "8:53"
+       ]
+      },
+      {
+       "id": "bluff",
+       "mile": 6.47,
+       "arrive": [
+        "8:52",
+        "9:40"
+       ]
+      }
+     ],
+     "transit": null
+    }
+   ],
+   "legs": [
+    {
+     "from": "lax",
+     "to": "park",
+     "from_mile": 1.09,
+     "to_mile": 2.17,
+     "directions": "West along the fence, then north on Lincoln Blvd."
+    },
+    {
+     "from": "park",
+     "to": "lmu",
+     "from_mile": 2.17,
+     "to_mile": 3.06,
+     "directions": "North on Loyola Blvd and up into campus."
+    },
+    {
+     "from": "lmu",
+     "to": "bluff",
+     "from_mile": 3.06,
+     "to_mile": 4.38,
+     "directions": "East across campus and along the bluff-top streets."
+    },
+    {
+     "from": "bluff",
+     "to": "finish",
+     "from_mile": 4.38,
+     "to_mile": 6.32,
+     "directions": "South and east through Kentwood back to Ayara."
+    }
+   ],
+   "stops": [
+    {
+     "id": "lax",
+     "name": "Along the LAX fence on Westchester Pkwy",
+     "kind": "anchor",
+     "coord": [
+      -118.4077,
+      33.9542
+     ],
+     "dwell": [
+      10,
+      15
+     ],
+     "what": "Westchester Pkwy runs along the north edge of LAX. At night the runway and taxiway lights spread out south of you, and the jets on the north runways take off west over the ocean.",
+     "look_for": "Landing lights stacked up in the sky to the east.",
+     "photo": "",
+     "sat": "Open",
+     "sun": "Open",
+     "badges": [
+      "outdoor",
+      "free",
+      "night"
+     ],
+     "if_closed": "Nothing to close.",
+     "src": [
+      "lax-w"
+     ]
+    },
+    {
+     "id": "park",
+     "name": "Westchester Park",
+     "kind": "outdoor",
+     "coord": [
+      -118.4155,
+      33.9583
+     ],
+     "dwell": [
+      3,
+      5
+     ],
+     "what": "The neighborhood's big park, on Lincoln Blvd. Turn north up Loyola Blvd toward the bluff.",
+     "look_for": "",
+     "photo": "",
+     "sat": "Open",
+     "sun": "Open",
+     "badges": [
+      "outdoor"
+     ],
+     "if_closed": "Nothing to close.",
+     "src": []
+    },
+    {
+     "id": "lmu",
+     "name": "Loyola Marymount, on the bluff",
+     "kind": "anchor",
+     "coord": [
+      -118.4189,
+      33.96919
+     ],
+     "dwell": [
+      10,
+      15
+     ],
+     "what": "LMU has sat on top of the Del Rey Hills since 1930, on 99 acres donated by Culver City's founder Harry Culver. The campus looks down on the old Hughes Aircraft site.",
+     "look_for": "Sacred Heart Chapel's tower, lit up.",
+     "photo": "",
+     "sat": "Campus",
+     "sun": "Campus",
+     "badges": [
+      "outdoor"
+     ],
+     "if_closed": "If the campus is closed to walkers, stay on Loyola Blvd and the streets east of it.",
+     "src": [
+      "lmu-w"
+     ]
+    },
+    {
+     "id": "bluff",
+     "name": "The bluff edge over Playa Vista",
+     "kind": "anchor",
+     "coord": [
+      -118.4102,
+      33.975
+     ],
+     "dwell": [
+      10,
+      15
+     ],
+     "what": "Below you, Howard Hughes ran Hughes Aircraft from 1941 to 1985 and built the Spruce Goose in a hangar here before its one flight in 1947. Bluff Creek runs along the bottom of the bluff into the Ballona Wetlands. At night it's a sheet of Playa Vista and Marina del Rey lights.",
+     "look_for": "The lights of Playa Vista and the dark strip of wetland past it.",
+     "photo": "",
+     "sat": "Street",
+     "sun": "Street",
+     "badges": [
+      "outdoor",
+      "views",
+      "night"
+     ],
+     "if_closed": "Residential streets: keep your voice down.",
+     "src": [
+      "pv-w"
+     ]
+    },
+    {
+     "id": "pershing",
+     "name": "Westchester Pkwy to Pershing Dr",
+     "kind": "outdoor",
+     "coord": [
+      -118.425,
+      33.9525
+     ],
+     "dwell": [
+      3,
+      5
+     ],
+     "what": "More of the airport fence, farther west toward the ocean end of the runways.",
+     "look_for": "Planes lifting off over the dunes.",
+     "photo": "",
+     "sat": "Open",
+     "sun": "Open",
+     "badges": [
+      "outdoor",
+      "night"
+     ],
+     "if_closed": "Nothing to close.",
+     "src": [
+      "lax-w"
+     ]
+    }
+   ],
+   "food": [
+    {
+     "name": "Ayara Thai",
+     "where": "6245 W 87th St, start and finish",
+     "main": "Dinner after",
+     "hours": "Check hours",
+     "src": [],
+     "note": "Where you parked."
+    }
+   ],
+   "water": [
+    {
+     "mile_hint": 0.0,
+     "text": "Fill up at the restaurant."
+    }
+   ],
+   "recheck": [
+    "Whether LMU's campus is open to walkers tonight."
+   ]
+  }
+ ],
+ "sources": {
+  "cma": {
+   "title": "Cabrillo Marine Aquarium: admission and open hours",
+   "url": "https://cma.recreation.parks.lacity.gov/plan-your-visit/admission-open-hours",
+   "publisher": "City of LA",
+   "checked": "2026-12-21"
+  },
+  "pflh": {
+   "title": "Point Fermin Lighthouse",
+   "url": "https://recreation.parks.lacity.gov/pflighthouse",
+   "publisher": "City of LA Rec & Parks",
+   "checked": "2026-12-21"
+  },
+  "pflh-w": {
+   "title": "Point Fermin Light",
+   "url": "https://en.wikipedia.org/wiki/Point_Fermin_Light",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "lamm": {
+   "title": "Los Angeles Maritime Museum: visit",
+   "url": "https://lamaritimemuseum.org/",
+   "publisher": "LA Maritime Museum",
+   "checked": "2026-12-21"
+  },
+  "lamm-w": {
+   "title": "Los Angeles Maritime Museum",
+   "url": "https://en.wikipedia.org/wiki/Los_Angeles_Maritime_Museum",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "fm-laist": {
+   "title": "The Fort MacArthur bunkers (Oct 2010)",
+   "url": "https://laist.com/news/the-fort-macarthur-bunkers",
+   "publisher": "LAist",
+   "checked": "2026-12-21"
+  },
+  "fm-rap": {
+   "title": "Fort MacArthur Museum",
+   "url": "https://recreation.parks.lacity.gov/node/922",
+   "publisher": "City of LA Rec & Parks",
+   "checked": "2026-12-21"
+  },
+  "fm-dla": {
+   "title": "Fort MacArthur Museum",
+   "url": "https://www.discoverlosangeles.com/things-to-do/fort-macarthur-museum",
+   "publisher": "Discover Los Angeles",
+   "checked": "2026-12-21"
+  },
+  "fm-w": {
+   "title": "Fort MacArthur",
+   "url": "https://en.wikipedia.org/wiki/Fort_MacArthur",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "fm-ao": {
+   "title": "Fort MacArthur Museum",
+   "url": "https://www.atlasobscura.com/places/fort-macarthur-museum",
+   "publisher": "Atlas Obscura",
+   "checked": "2026-12-21"
+  },
+  "bsmrr": {
+   "title": "Belmont Shore Model Railroad Club",
+   "url": "https://belmontshorerr.com/?p=94",
+   "publisher": "Belmont Shore RR Club",
+   "checked": "2026-12-21"
+  },
+  "bsmrr-spt": {
+   "title": "Belmont Shore Model Railroad Club (event listing)",
+   "url": "https://sanpedrotoday.com/event/belmont-shore-model-railroad-club-11/",
+   "publisher": "San Pedro Today",
+   "checked": "2026-12-21"
+  },
+  "bell-w": {
+   "title": "Korean Bell of Friendship",
+   "url": "https://en.wikipedia.org/wiki/Korean_Bell_of_Friendship",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "wp-rap": {
+   "title": "White Point Park (Nature Preserve)",
+   "url": "https://recreation.parks.lacity.gov/park/white-point",
+   "publisher": "City of LA Rec & Parks",
+   "checked": "2026-12-21"
+  },
+  "wp-pvplc": {
+   "title": "Educational activities, White Point Nature Education Center",
+   "url": "https://pvplc.org/?p=226",
+   "publisher": "Palos Verdes Peninsula Land Conservancy",
+   "checked": "2026-12-21"
+  },
+  "pdm-boe": {
+   "title": "Paseo del Mar Permanent Restoration Project",
+   "url": "https://engineering.lacity.gov/about-us/divisions/environmental-management/projects/paseo-del-mar-permanent-restoration-project-e1907791",
+   "publisher": "LA Bureau of Engineering",
+   "checked": "2026-12-21"
+  },
+  "pdm-boe2": {
+   "title": "White Point landslide project summary",
+   "url": "https://engineering.lacity.gov/about-us/divisions/geotechnical-engineering/white-point-landslide-project-summaryArchived",
+   "publisher": "LA Bureau of Engineering",
+   "checked": "2026-12-21"
+  },
+  "sc-boe": {
+   "title": "Sunken City Safety Fencing",
+   "url": "https://engineering.lacity.gov/about-us/divisions/environmental-management/projects/sunken-city-safety-fencing",
+   "publisher": "LA Bureau of Engineering",
+   "checked": "2026-12-21"
+  },
+  "sc-laist": {
+   "title": "Sunken City could reopen",
+   "url": "https://laist.com/news/la-history/san-pedro-sunken-city-reopen-landslide-point-fermin",
+   "publisher": "LAist",
+   "checked": "2026-12-21"
+  },
+  "sc-w": {
+   "title": "The Sunken City",
+   "url": "https://en.wikipedia.org/wiki/The_Sunken_City",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "wg-w": {
+   "title": "Warner Grand Theatre",
+   "url": "https://en.wikipedia.org/wiki/Warner_Grand_Theatre",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "chori": {
+   "title": "The Chori-Man online menu",
+   "url": "https://order.online/store/-457422/",
+   "publisher": "The Chori-Man (ordering page)",
+   "checked": "2026-12-21"
+  },
+  "chori-dla": {
+   "title": "Get to know The Chori-Man",
+   "url": "https://discoverlosangeles.com/eat-drink/get-to-know-the-chori-man",
+   "publisher": "Discover Los Angeles",
+   "checked": "2026-12-21"
+  },
+  "koryu": {
+   "title": "Ko Ryu Ramen (San Pedro) menu",
+   "url": "https://order.online/store/-764536/",
+   "publisher": "Ko Ryu Ramen (ordering page)",
+   "checked": "2026-12-21"
+  },
+  "metro-246": {
+   "title": "Line 246 timetable, effective June 7, 2026",
+   "url": "https://mybus.metro.net/files/schedules/246_TT_06-7-26.pdf",
+   "publisher": "LA Metro",
+   "checked": "2026-12-21"
+  },
+  "metro-j": {
+   "title": "J Line",
+   "url": "https://www.metro.net/j-line/",
+   "publisher": "LA Metro",
+   "checked": "2026-12-21"
+  },
+  "mjt": {
+   "title": "Hours",
+   "url": "https://www.mjt.org/pages/vistinfo/hours.html",
+   "publisher": "Museum of Jurassic Technology",
+   "checked": "2026-12-21"
+  },
+  "mjt-w": {
+   "title": "Museum of Jurassic Technology",
+   "url": "https://en.wikipedia.org/wiki/Museum_of_Jurassic_Technology",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "clui": {
+   "title": "Main office exhibit space",
+   "url": "https://www.clui.org/clui-locations/main-office-exhibit-space",
+   "publisher": "Center for Land Use Interpretation",
+   "checked": "2026-12-21"
+  },
+  "wende": {
+   "title": "Visit the Wende",
+   "url": "https://www.wendemuseum.org/visit-the-wende",
+   "publisher": "Wende Museum",
+   "checked": "2026-12-21"
+  },
+  "wende-w": {
+   "title": "Wende Museum",
+   "url": "https://en.wikipedia.org/wiki/Wende_Museum",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "bhso": {
+   "title": "Baldwin Hills Scenic Overlook",
+   "url": "https://www.parks.ca.gov/?page_id=22790",
+   "publisher": "California State Parks",
+   "checked": "2026-12-21"
+  },
+  "bhso-w": {
+   "title": "Baldwin Hills Scenic Overlook",
+   "url": "https://en.wikipedia.org/wiki/Baldwin_Hills_Scenic_Overlook",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "hayden-lamag": {
+   "title": "10 great walks: architecture tour (June 2011)",
+   "url": "https://www.lamag.com/features/2011/06/01/10-great-walks-architecture-tour",
+   "publisher": "Los Angeles Magazine",
+   "checked": "2026-12-21"
+  },
+  "samitaur-an": {
+   "title": "Moss' new Samitaur Tower looms over Culver City (Nov 2010)",
+   "url": "https://www.archpaper.com/2010/11/moss-new-samitaur-tower-looms-over-culver-city/",
+   "publisher": "The Architect's Newspaper",
+   "checked": "2026-12-21"
+  },
+  "cc-park": {
+   "title": "Downtown parking",
+   "url": "https://www.culvercity.gov/Services/Parking-Streets-Transportation/Downtown-Parking",
+   "publisher": "City of Culver City",
+   "checked": "2026-12-21"
+  },
+  "mensho": {
+   "title": "Mensho Tokyo",
+   "url": "https://spinach.guide/venues/mensho-tokyo-124416/",
+   "publisher": "spinach.guide (aggregator)",
+   "checked": "2026-12-21"
+  },
+  "mensho-to": {
+   "title": "Mensho Tokyo",
+   "url": "https://www.timeout.com/los-angeles/restaurants/mensho-tokyo",
+   "publisher": "Time Out",
+   "checked": "2026-12-21"
+  },
+  "afuri": {
+   "title": "AFURI (Culver City)",
+   "url": "https://spinach.guide/venues/afuri-123220/",
+   "publisher": "spinach.guide (aggregator)",
+   "checked": "2026-12-21"
+  },
+  "metro-e": {
+   "title": "E Line",
+   "url": "https://www.metro.net/e-line/",
+   "publisher": "LA Metro",
+   "checked": "2026-12-21"
+  },
+  "nsm": {
+   "title": "Visiting the museum",
+   "url": "https://www.nortonsimon.org/visit",
+   "publisher": "Norton Simon Museum",
+   "checked": "2026-12-21"
+  },
+  "pmh": {
+   "title": "Visit",
+   "url": "https://pasadenahistory.org/visit",
+   "publisher": "Pasadena Museum of History",
+   "checked": "2026-12-21"
+  },
+  "gamble": {
+   "title": "Visitor information and ticketing",
+   "url": "https://gamblehouse.org/visit",
+   "publisher": "The Gamble House",
+   "checked": "2026-12-21"
+  },
+  "busch-pbs": {
+   "title": "Top ten places to trace the remains of Pasadena's Busch Gardens",
+   "url": "https://pbssocal.org/shows/socal-wanderer/top-ten-places-to-trace-the-remains-of-pasadenas-busch-gardens",
+   "publisher": "PBS SoCal",
+   "checked": "2026-12-21"
+  },
+  "la-city": {
+   "title": "Lower Arroyo Park area",
+   "url": "https://www.cityofpasadena.net/parks-and-rec/parks/lower-arroyo-park-area/",
+   "publisher": "City of Pasadena",
+   "checked": "2026-12-21"
+  },
+  "la-asf": {
+   "title": "The Lower Arroyo Seco in Pasadena",
+   "url": "https://www.arroyoseco.org/lowerarroyoguide.htm",
+   "publisher": "Arroyo Seco Foundation",
+   "checked": "2026-12-21"
+  },
+  "casita": {
+   "title": "La Casita del Arroyo",
+   "url": "https://tclf.org/landscapes/la-casita-del-arroyo",
+   "publisher": "The Cultural Landscape Foundation",
+   "checked": "2026-12-21"
+  },
+  "csb-pbs": {
+   "title": "Colorado Street Bridge: the birth of a Pasadena landmark",
+   "url": "https://pbssocal.org/shows/lost-la/colorado-street-bridge-the-birth-of-a-pasadena-landmark",
+   "publisher": "PBS SoCal, Lost LA",
+   "checked": "2026-12-21"
+  },
+  "csb-w": {
+   "title": "Colorado Street Bridge (Pasadena, California)",
+   "url": "https://en.wikipedia.org/wiki/Colorado_Street_Bridge_(Pasadena,_California)",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "meridian-ao": {
+   "title": "South Pasadena Historical Museum",
+   "url": "https://www.atlasobscura.com/places/south-pasadena-historical-museum",
+   "publisher": "Atlas Obscura",
+   "checked": "2026-12-21"
+  },
+  "fop-w": {
+   "title": "Fair Oaks Pharmacy",
+   "url": "https://en.wikipedia.org/wiki/Fair_Oaks_Pharmacy",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "fop-lac": {
+   "title": "Fair Oaks Pharmacy & Soda Fountain",
+   "url": "https://www.laconservancy.org/learn/historic-places/fair-oaks-pharmacy-soda-fountain/",
+   "publisher": "LA Conservancy",
+   "checked": "2026-12-21"
+  },
+  "tfk": {
+   "title": "True Food Kitchen, Pasadena",
+   "url": "https://www.truefoodkitchen.com/locations/pasadena/",
+   "publisher": "True Food Kitchen",
+   "checked": "2026-12-21"
+  },
+  "tatsu-sg": {
+   "title": "Tatsu Ramen",
+   "url": "https://spinach.guide/venues/tatsu-ramen-121265/",
+   "publisher": "spinach.guide (aggregator)",
+   "checked": "2026-12-21"
+  },
+  "castle": {
+   "title": "Holiday Tour",
+   "url": "https://castlegreen.com/events/castle-tour",
+   "publisher": "Castle Green",
+   "checked": "2026-12-21"
+  },
+  "fop-dv": {
+   "title": "Fair Oaks Pharmacy & Soda Fountain (listing updated 2017)",
+   "url": "https://www.dinerville.info/ca/south-pasadena/fair-oaks-pharmacy-soda-fountain",
+   "publisher": "Dinerville",
+   "checked": "2026-12-21"
+  },
+  "fop-sp": {
+   "title": "Fair Oaks Pharmacy & Soda Fountain",
+   "url": "https://southpasadena.net/fair-oaks-pharmacy",
+   "publisher": "South Pasadena Chamber of Commerce",
+   "checked": "2026-12-21"
+  },
+  "tatsu": {
+   "title": "Tatsu Ramen, Pasadena",
+   "url": "https://www.whatsvegan.com/restaurant/tatsu-ramen-62018",
+   "publisher": "whatsvegan (aggregator)",
+   "checked": "2026-12-21"
+  },
+  "tatsu-toast": {
+   "title": "Tatsu Ramen Pasadena ordering",
+   "url": "https://www.toasttab.com/tatsu-pasadena-319-s-arroyo-pkwy-9",
+   "publisher": "Tatsu Ramen (ordering page)",
+   "checked": "2026-12-21"
+  },
+  "metro-a": {
+   "title": "A Line",
+   "url": "https://www.metro.net/a-line/",
+   "publisher": "LA Metro",
+   "checked": "2026-12-21"
+  },
+  "whittier-hist": {
+   "title": "A Brief History of Whittier to 1970",
+   "url": "https://www.cityofwhittier.org/government/community-development/planning-services/historic-preservation/a-brief-history-of-whittier-to-1970",
+   "publisher": "City of Whittier",
+   "checked": "2026-12-21"
+  },
+  "hellman": {
+   "title": "Hellman Park",
+   "url": "https://www.habitatauthority.org/trails/hellman-park/",
+   "publisher": "Puente Hills Habitat Preservation Authority",
+   "checked": "2026-12-21"
+  },
+  "ph-hours": {
+   "title": "Trail Hours & Maps",
+   "url": "https://www.habitatauthority.org/explore/trail-hours-maps/",
+   "publisher": "Puente Hills Habitat Preservation Authority",
+   "checked": "2026-12-21"
+  },
+  "turnbull-hm": {
+   "title": "Robert Turnbull, the namesake of Turnbull Canyon (Mar 2022)",
+   "url": "https://homesteadmuseum.blog/2022/03/23/a-well-known-character-about-town-robert-turnbull-the-namesake-of-turnbull-canyon-puente-hills/",
+   "publisher": "Homestead Museum blog",
+   "checked": "2026-12-21"
+  },
+  "turnbull-sb": {
+   "title": "SGV Hikes and Bikes: Turnbull Canyon (May 2024)",
+   "url": "https://la.streetsblog.org/2024/05/31/sgv-hikes-and-bikes-turnbull-canyon",
+   "publisher": "Streetsblog LA",
+   "checked": "2026-12-21"
+  },
+  "turnbull-w": {
+   "title": "Turnbull Canyon",
+   "url": "https://en.wikipedia.org/wiki/Turnbull_Canyon",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "rosehills-w": {
+   "title": "Rose Hills Memorial Park",
+   "url": "https://en.wikipedia.org/wiki/Rose_Hills_Memorial_Park",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "skyline": {
+   "title": "Schabarum-Skyline Trail quick guide",
+   "url": "https://trails.lacounty.gov/Files/QuickGuide/SchabarumSkyline.pdf",
+   "publisher": "LA County Trails",
+   "checked": "2026-12-21"
+  },
+  "nike-conn": {
+   "title": "Schabarum-Skyline Nike Missile Site Connector",
+   "url": "https://trails.lacounty.gov/Trail/269/schabarum-skyline-nike-missile-site-connector",
+   "publisher": "LA County Trails",
+   "checked": "2026-12-21"
+  },
+  "nike-ed": {
+   "title": "Nike missile locations: California (LA-14)",
+   "url": "https://ed-thelen.org/loc-c.html",
+   "publisher": "Ed Thelen's Nike Missile site",
+   "checked": "2026-12-21"
+  },
+  "landfill": {
+   "title": "Puente Hills Landfill Park",
+   "url": "https://parks.lacounty.gov/?p=30176",
+   "publisher": "LA County Parks",
+   "checked": "2026-12-21"
+  },
+  "landfill-npr": {
+   "title": "Closing America's largest landfill (Feb 2014)",
+   "url": "https://www.npr.org/2014/02/22/280750148/closing-americas-largest-landfill-without-taking-out-the-trash",
+   "publisher": "NPR",
+   "checked": "2026-12-21"
+  },
+  "hsilai": {
+   "title": "Hsi Lai Temple: Visiting Us",
+   "url": "https://hsilai-website-en.vercel.app/visit/home",
+   "publisher": "Hsi Lai Temple",
+   "checked": "2026-12-21"
+  },
+  "hsilai-w": {
+   "title": "Hsi Lai Temple",
+   "url": "https://en.wikipedia.org/wiki/Hsi_Lai_Temple",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "hsilai-ao": {
+   "title": "Hsi Lai Temple",
+   "url": "https://atlasobscura.com/places/hsi-lai-buddhist-temple",
+   "publisher": "Atlas Obscura",
+   "checked": "2026-12-21"
+  },
+  "hsilai-pbs": {
+   "title": "The best vegetarian Chinese food in LA County is at a Buddhist monastery (2017)",
+   "url": "https://www.pbssocal.org/shows/the-migrant-kitchen/the-best-vegetarian-chinese-food-in-los-angeles-county-is-at-a-buddhist-monastery",
+   "publisher": "PBS SoCal",
+   "checked": "2026-12-21"
+  },
+  "hsilai-laist": {
+   "title": "How Hsi Lai Temple became a community (Jul 2018)",
+   "url": "https://laist.com/news/food/hsi-lai-temple-buddhist-site-became-a-community",
+   "publisher": "LAist",
+   "checked": "2026-12-21"
+  },
+  "meetup-hl": {
+   "title": "Skyline Trail / Buddhist Temple hike (Mar 2026)",
+   "url": "https://www.meetup.com/ieadventurers/events/311127822",
+   "publisher": "Meetup event listing",
+   "checked": "2026-12-21"
+  },
+  "shaman": {
+   "title": "Modern Shaman, Uptown Whittier: menu and hours",
+   "url": "https://www.toasttab.com/local/order/modern-shaman/r-96ed646d-39d0-437c-898a-4b5f3c5abc34",
+   "publisher": "Modern Shaman (ordering page)",
+   "checked": "2026-12-21"
+  },
+  "gardenfresh": {
+   "title": "Garden Fresh Vegan",
+   "url": "https://vegoutmag.com/food-and-drink/garden-fresh-vegan/",
+   "publisher": "VegOut",
+   "checked": "2026-12-21"
+  },
+  "ambassador-ao": {
+   "title": "Worldwide Church of God Historical Site",
+   "url": "https://atlasobscura.com/places/worldwide-church-of-god-historical-site",
+   "publisher": "Atlas Obscura",
+   "checked": "2026-12-21"
+  },
+  "ambassador-tclf": {
+   "title": "Ambassador College",
+   "url": "https://www.tclf.org/landscapes/ambassador-college",
+   "publisher": "The Cultural Landscape Foundation",
+   "checked": "2026-12-21"
+  },
+  "ambassador-w": {
+   "title": "Ambassador Auditorium",
+   "url": "https://en.wikipedia.org/wiki/Ambassador_Auditorium",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "wrigley": {
+   "title": "Wrigley Gardens",
+   "url": "https://www.cityofpasadena.net/parks-and-rec/parks/wrigley-gardens/",
+   "publisher": "City of Pasadena",
+   "checked": "2026-12-21"
+  },
+  "th-tours": {
+   "title": "Free public tours of the Tournament House (2026)",
+   "url": "https://tournamentofroses.com/2026housetours/",
+   "publisher": "Tournament of Roses",
+   "checked": "2026-12-21"
+  },
+  "pra": {
+   "title": "Archery in the Lower Arroyo",
+   "url": "https://rovingarchers.com/history",
+   "publisher": "Pasadena Roving Archers",
+   "checked": "2026-12-21"
+  },
+  "pra-nr": {
+   "title": "Pasadena Roving Archers to celebrate addition to National Register of Historic Places (Oct 2021)",
+   "url": "https://heysocal.com/2021/10/21/pasadena-roving-archers-to-celebrate-addition-to-national-register-of-historic-places",
+   "publisher": "Pasadena Now / HeySoCal",
+   "checked": "2026-12-21"
+  },
+  "laloma": {
+   "title": "La Loma Bridge",
+   "url": "https://en.wikipedia.org/wiki/La_Loma_Bridge",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "vista-w": {
+   "title": "Richard H. Chambers United States Court of Appeals",
+   "url": "https://en.wikipedia.org/wiki/Richard_H._Chambers_United_States_Court_of_Appeals",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "vista-gsa": {
+   "title": "Richard H. Chambers U.S. Court of Appeals, Pasadena",
+   "url": "https://gsa.gov/node/161422",
+   "publisher": "U.S. General Services Administration",
+   "checked": "2026-12-21"
+  },
+  "bbt-wb": {
+   "title": "The City of Pasadena honors The Big Bang Theory with its very own street",
+   "url": "https://www.warnerbros.com/studio/news/city-pasadena-honors-big-bang-theory-its-very-own-street-celebration-hit-comedy-series",
+   "publisher": "Warner Bros.",
+   "checked": "2026-12-21"
+  },
+  "bbt-cbs": {
+   "title": "Big Bang Theory gets street named after show",
+   "url": "https://www.cbsnews.com/news/big-bang-theory-gets-street-named-after-show/",
+   "publisher": "CBS News",
+   "checked": "2026-12-21"
+  },
+  "cityhall": {
+   "title": "Pasadena City Hall",
+   "url": "https://www.laconservancy.org/locations/pasadena-city-hall",
+   "publisher": "Los Angeles Conservancy",
+   "checked": "2026-12-21"
+  },
+  "robinson": {
+   "title": "Pasadena Robinson Memorial",
+   "url": "https://www.cityofpasadena.net/public-art/artwork/pasadena-robinson-memorial/",
+   "publisher": "City of Pasadena",
+   "checked": "2026-12-21"
+  },
+  "pam": {
+   "title": "Visit",
+   "url": "https://pacificasiamuseum.usc.edu/visit/",
+   "publisher": "USC Pacific Asia Museum",
+   "checked": "2026-12-21"
+  },
+  "pam-w": {
+   "title": "USC Pacific Asia Museum",
+   "url": "https://en.wikipedia.org/wiki/USC_Pacific_Asia_Museum",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "playhouse-w": {
+   "title": "Pasadena Playhouse",
+   "url": "https://en.wikipedia.org/wiki/Pasadena_Playhouse",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "vromans-w": {
+   "title": "Vroman's Bookstore",
+   "url": "https://en.wikipedia.org/wiki/Vroman%27s_Bookstore",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "bullocks-w": {
+   "title": "Bullock's Pasadena",
+   "url": "https://en.wikipedia.org/wiki/Bullock%27s_Pasadena",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "bullocks-lac": {
+   "title": "Macy's (Bullock's Pasadena)",
+   "url": "https://laconservancy.org/locations/macys",
+   "publisher": "Los Angeles Conservancy",
+   "checked": "2026-12-21"
+  },
+  "macys-2026": {
+   "title": "California Macy's closures in 2026",
+   "url": "https://patch.com/california/across-ca/ca-macys-closures-2026",
+   "publisher": "Patch",
+   "checked": "2026-12-21"
+  },
+  "caltech-tour": {
+   "title": "Caltech: a self-guided walking tour",
+   "url": "https://campuspubs.library.caltech.edu/3402",
+   "publisher": "Caltech Library",
+   "checked": "2026-12-21"
+  },
+  "caltech-visit": {
+   "title": "Campus tours",
+   "url": "https://caltech.edu/about/visit/tours",
+   "publisher": "Caltech",
+   "checked": "2026-12-21"
+  },
+  "allindia": {
+   "title": "All India Cafe",
+   "url": "https://visitpasadena.com/directory/all-india-cafe",
+   "publisher": "Visit Pasadena",
+   "checked": "2026-12-21"
+  },
+  "vegan-pas": {
+   "title": "Top vegan restaurants in Pasadena",
+   "url": "https://www.visitpasadena.com/food/top-15-vegan-restaurants-in-pasadena",
+   "publisher": "Visit Pasadena",
+   "checked": "2026-12-21"
+  },
+  "fathernature": {
+   "title": "Father Nature Lavash Bistro",
+   "url": "https://visitpasadena.com/directory/father-nature-lavash-bistro",
+   "publisher": "Visit Pasadena",
+   "checked": "2026-12-21"
+  },
+  "civic": {
+   "title": "Pasadena Civic Auditorium",
+   "url": "https://losangelestheatres.blogspot.com/2017/03/pasadena-civic.html",
+   "publisher": "Los Angeles Theatres",
+   "checked": "2026-12-21"
+  },
+  "metro-662": {
+   "title": "Line 662 Saturday schedule (GTFS, Dec 2026 service change)",
+   "url": "https://gitlab.com/LACMTA/gtfs_bus",
+   "publisher": "LA Metro",
+   "checked": "2026-12-21"
+  },
+  "haha-pbs": {
+   "title": "Upper Arroyo / Hahamongna Watershed Park",
+   "url": "https://www.pbssocal.org/departures-field-guides/upper-arroyohahamongna-watershed-park",
+   "publisher": "PBS SoCal",
+   "checked": "2026-12-21"
+  },
+  "arroyo-guide": {
+   "title": "Arroyo Seco trail guide",
+   "url": "https://www.cityofpasadena.net/wp-content/uploads/sites/29/Aroyo-Seco-Trail-Guide-Infosheet.pdf",
+   "publisher": "City of Pasadena",
+   "checked": "2026-12-21"
+  },
+  "rocket-hmdb": {
+   "title": "Jet Propulsion Laboratory marker",
+   "url": "https://www.hmdb.org/m.asp?m=118834",
+   "publisher": "Historical Marker Database",
+   "checked": "2026-12-21"
+  },
+  "rocket-jpl": {
+   "title": "Slice of history: the first rocket motor firing",
+   "url": "https://www.jpl.nasa.gov/images/slice-of-history-the-first-rocket-motor-firing",
+   "publisher": "NASA JPL",
+   "checked": "2026-12-21"
+  },
+  "devilsgate-laist": {
+   "title": "Devil's Gate Dam and the rocket scientists",
+   "url": "https://laist.com/news/la-history/devils-gate-dam-rocket-science-history-blood-sweat-rockets-podcast",
+   "publisher": "LAist",
+   "checked": "2026-12-21"
+  },
+  "devilsgate-to": {
+   "title": "Devil's Gate",
+   "url": "https://timeout.com/los-angeles/things-to-do/devils-gate",
+   "publisher": "Time Out Los Angeles",
+   "checked": "2026-12-21"
+  },
+  "devilsgate-dpw": {
+   "title": "Devil's Gate trail closures (weekday)",
+   "url": "https://ladpw.org/swe/DevilsGate/docs/SedimentRemovalTrailClosures.pdf",
+   "publisher": "LA County Public Works",
+   "checked": "2026-12-21"
+  },
+  "eaton-closures": {
+   "title": "Eaton Fire and Palisades Fire closures",
+   "url": "https://trails.lacounty.gov/Alert/4270/eaton-fire-and-palisades-fire-closures",
+   "publisher": "LA County Trails",
+   "checked": "2026-12-21"
+  },
+  "arroyo-terrace": {
+   "title": "Park Place-Arroyo Terrace Historic District",
+   "url": "https://en.wikipedia.org/wiki/Park_Place%E2%80%93Arroyo_Terrace_Historic_District",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "metro-662-wiki": {
+   "title": "Metro Bus 662",
+   "url": "https://www.transit.wiki/Metro_Bus_662",
+   "publisher": "transit.wiki",
+   "checked": "2026-12-21"
+  },
+  "prospect-w": {
+   "title": "Prospect Historic District",
+   "url": "https://en.wikipedia.org/wiki/Prospect_Historic_District",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "millard-w": {
+   "title": "Millard House (Pasadena, California)",
+   "url": "https://en.wikipedia.org/wiki/Millard_House_(Pasadena,_California)",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "freeway-ucla": {
+   "title": "Pasadena's racial makeup altered by freeway building decades ago, UCLA report finds",
+   "url": "https://www.pasadenanow.com/main/pasadenas-racial-makeup-altered-by-freeway-building-decades-ago-ucla-report-finds",
+   "publisher": "Pasadena Now",
+   "checked": "2026-12-21"
+  },
+  "robinson-hmdb": {
+   "title": "Jackie and Mack Robinson: Robinson Boyhood Home",
+   "url": "https://www.hmdb.org/m.asp?m=160735",
+   "publisher": "Historical Marker Database",
+   "checked": "2026-12-21"
+  },
+  "robinson-cbs": {
+   "title": "Pasadena historian continues quest to restore plaque outside Jackie Robinson's childhood home",
+   "url": "https://www.cbsnews.com/losangeles/news/pasadena-historian-continues-quest-to-restore-plaque-outside-of-jackie-robinsons-childhood-home/",
+   "publisher": "CBS Los Angeles",
+   "checked": "2026-12-21"
+  },
+  "robinson-pn": {
+   "title": "Before he broke baseball's color line, Jackie Robinson was a kid growing up on Pepper Street",
+   "url": "https://www.pasadenanow.com/weekendr/before-he-broke-baseballs-color-line-jackie-robinson-was-a-kid-growing-up-on-pepper-street/",
+   "publisher": "Pasadena Now",
+   "checked": "2026-12-21"
+  },
+  "lapin-tclf": {
+   "title": "La Pintoresca Park",
+   "url": "https://www.tclf.org/landscapes/la-pintoresca-park",
+   "publisher": "The Cultural Landscape Foundation",
+   "checked": "2026-12-21"
+  },
+  "lapin-lib": {
+   "title": "La Pintoresca Branch",
+   "url": "https://www.cityofpasadena.net/library/branches/la-pintoresca-branch/",
+   "publisher": "Pasadena Public Library",
+   "checked": "2026-12-21"
+  },
+  "washcourt-w": {
+   "title": "Washington Court",
+   "url": "https://en.wikipedia.org/wiki/Washington_Court",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "courts-tour": {
+   "title": "Bungalow Courts Driving Tour",
+   "url": "https://www.cityofpasadena.net/planning/planning-division/design-and-historic-preservation/historic-preservation/historic-walking-and-driving-tours/bungalow-courts-driving-tour/",
+   "publisher": "City of Pasadena",
+   "checked": "2026-12-21"
+  },
+  "remainders": {
+   "title": "Remainders Creative Reuse",
+   "url": "https://raccoon-cheetah-ctn2.squarespace.com",
+   "publisher": "Remainders Creative Reuse",
+   "checked": "2026-12-21"
+  },
+  "remainders-vp": {
+   "title": "Remainders Creative Reuse",
+   "url": "https://visitpasadena.com/directory/remainders-creative-reuse",
+   "publisher": "Visit Pasadena",
+   "checked": "2026-12-21"
+  },
+  "seed-vp": {
+   "title": "Seed Bakery",
+   "url": "https://visitpasadena.com/directory/seed-bakery",
+   "publisher": "Visit Pasadena",
+   "checked": "2026-12-21"
+  },
+  "seed-lw": {
+   "title": "Seed Bakery (2016 opening review)",
+   "url": "https://www.laweekly.com/?p=35227",
+   "publisher": "LA Weekly",
+   "checked": "2026-12-21"
+  },
+  "seed-hours": {
+   "title": "Seed Bakery listing (hours)",
+   "url": "https://frankiapp.com/business/seed-bakery-129307.md",
+   "publisher": "Franki",
+   "checked": "2026-12-21"
+  },
+  "bh-apa": {
+   "title": "Bungalow Heaven: Great Places in America 2009",
+   "url": "https://planning.org/greatplaces/neighborhoods/2009/bungalowheaven.htm",
+   "publisher": "American Planning Association",
+   "checked": "2026-12-21"
+  },
+  "roma-lw": {
+   "title": "Meet the man behind Roma Market's famous nameless sandwich",
+   "url": "https://www.laweekly.com/meet-the-76-year-old-man-behind-roma-markets-famous-nameless-sandwich/",
+   "publisher": "LA Weekly",
+   "checked": "2026-12-21"
+  },
+  "roma-lataco": {
+   "title": "Pasadena's most iconic sandwich is this $6 pink wax paper-wrapped sub",
+   "url": "https://lataco.com/roma-market-sandwich-pasadena",
+   "publisher": "L.A. Taco",
+   "checked": "2026-12-21"
+  },
+  "roma-inf": {
+   "title": "Roma Market",
+   "url": "https://theinfatuation.com/los-angeles/reviews/roma-market-italian-deli",
+   "publisher": "The Infatuation",
+   "checked": "2026-12-21"
+  },
+  "fop-pbs": {
+   "title": "Iconic neighborhood restaurants: South Pasadena",
+   "url": "https://www.pbssocal.org/food/iconic-neighborhood-restaurants-south-pasadena",
+   "publisher": "PBS SoCal",
+   "checked": "2026-12-21"
+  },
+  "rialto-w": {
+   "title": "Rialto Theatre (South Pasadena, California)",
+   "url": "https://en.wikipedia.org/wiki/Rialto_Theatre_(South_Pasadena,_California)",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "nicoles": {
+   "title": "Nicole's Market & Cafe",
+   "url": "https://southpasadena.net/eat/nicoles-market-cafe/",
+   "publisher": "South Pasadena Chamber",
+   "checked": "2026-12-21"
+  },
+  "sphm-ao": {
+   "title": "South Pasadena Historical Museum",
+   "url": "https://atlasobscura.com/places/south-pasadena-historical-museum",
+   "publisher": "Atlas Obscura",
+   "checked": "2026-12-21"
+  },
+  "viaduct-lacity": {
+   "title": "Sixth Street Viaduct Replacement Project",
+   "url": "https://engineering.lacity.gov/about-us/major-projects/sixth-street-viaduct-replacement-project",
+   "publisher": "LA Bureau of Engineering",
+   "checked": "2026-12-21"
+  },
+  "viaduct-w": {
+   "title": "Sixth Street Viaduct",
+   "url": "https://en.wikipedia.org/wiki/Sixth_Street_Viaduct",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "hollenbeck-w": {
+   "title": "Hollenbeck Park",
+   "url": "https://en.wikipedia.org/wiki/Hollenbeck_Park",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "mariachi-w": {
+   "title": "Mariachi Plaza",
+   "url": "https://en.wikipedia.org/wiki/Mariachi_Plaza",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "boyle-hotel-w": {
+   "title": "Boyle Hotel - Cummings Block",
+   "url": "https://en.wikipedia.org/wiki/Boyle_Hotel_%E2%80%93_Cummings_Block",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "laist-6": {
+   "title": "The history of Boyle Heights in 6 landmarks",
+   "url": "https://laist.com/news/entertainment/history-of-boyle-heights-in-6-landmarks",
+   "publisher": "LAist",
+   "checked": "2026-12-21"
+  },
+  "shul-w": {
+   "title": "Breed Street Shul",
+   "url": "https://en.wikipedia.org/wiki/Breed_Street_Shul",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "evergreen-w": {
+   "title": "Evergreen Cemetery (Los Angeles)",
+   "url": "https://en.wikipedia.org/wiki/Evergreen_Cemetery_(Los_Angeles)",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "evergreen-lac": {
+   "title": "Evergreen Cemetery",
+   "url": "https://www.laconservancy.org/locations/evergreen-cemetery",
+   "publisher": "Los Angeles Conservancy",
+   "checked": "2026-12-21"
+  },
+  "evergreen-to": {
+   "title": "Evergreen Cemetery",
+   "url": "https://www.timeout.com/los-angeles/attractions/evergreen-cemetery",
+   "publisher": "Time Out Los Angeles",
+   "checked": "2026-12-21"
+  },
+  "tepeyac-w": {
+   "title": "El Tepeyac Cafe",
+   "url": "https://en.wikipedia.org/wiki/El_Tepeyac_Caf%C3%A9",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "tepeyac-abc": {
+   "title": "El Tepeyac Cafe in Boyle Heights is a staple, still thriving after nearly 70 years",
+   "url": "https://abc7.com/post/el-tepeyac-cafe-boyle-heights-is-staple-community-thriving-after-70-years-business/15137305/",
+   "publisher": "ABC7",
+   "checked": "2026-12-21"
+  },
+  "ct-pbs": {
+   "title": "The hills are alive in City Terrace",
+   "url": "https://www.pbssocal.org/departures-columns/the-hills-are-alive-in-city-terrace",
+   "publisher": "PBS SoCal, Departures",
+   "checked": "2026-12-21"
+  },
+  "ct-w": {
+   "title": "City Terrace, California",
+   "url": "https://en.wikipedia.org/wiki/City_Terrace,_California",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "yepes-mcla": {
+   "title": "El Tepeyac de Los Angeles",
+   "url": "https://www.themcla.org/murals/el-tepeyac-de-los-angeles",
+   "publisher": "Mural Conservancy of Los Angeles",
+   "checked": "2026-12-21"
+  },
+  "herron-grc": {
+   "title": "The Wall That Cracked Open",
+   "url": "https://www.grconnect.com/murals/html/p9101282.html",
+   "publisher": "Street Gallery (Robin Dunitz)",
+   "checked": "2026-12-21"
+  },
+  "lax-w": {
+   "title": "Los Angeles International Airport",
+   "url": "https://en.wikipedia.org/wiki/Los_Angeles_International_Airport",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "lmu-w": {
+   "title": "Loyola Marymount University",
+   "url": "https://en.wikipedia.org/wiki/Loyola_Marymount_University",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  },
+  "pv-w": {
+   "title": "Playa Vista, Los Angeles",
+   "url": "https://en.wikipedia.org/wiki/Playa_Vista,_Los_Angeles",
+   "publisher": "Wikipedia",
+   "checked": "2026-12-21"
+  }
+ }
+}
