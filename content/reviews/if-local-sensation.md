@@ -23,6 +23,8 @@ This is a unique option- it is quite rare for a shelf stable coconut water to co
 
 It comes in a clear plastic bottle and a carton, and the two taste almost identical.
 
+<img class="bottle" src="img/if-local-sensation-bottle.jpg" alt="if Local Sensation Namhom Coconut Water, 350 mL clear plastic bottle" loading="lazy">
+
 ## Verdict
 
 Somewhat interesting flavor profile, one note of nutty taste. There is not much sweetness, in spite of the added sugar. A bit disappointing, zero fruity/bright/floral notes.
