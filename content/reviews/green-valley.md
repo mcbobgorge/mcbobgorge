@@ -7,6 +7,7 @@ date = "2026-12-21"
 size = "16.9 fl oz (500 mL)"
 style = "Still"
 origin = "Vietnam"
+pasteurized = true
 added_sugar = false
 organic = false
 fair_trade = false
