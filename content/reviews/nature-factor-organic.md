@@ -7,6 +7,7 @@ date = "2026-12-23"
 size = "10 fl oz (300 mL)"
 style = "Still"
 origin = "Thailand"
+pasteurized = true
 added_sugar = false
 organic = true
 fair_trade = false
