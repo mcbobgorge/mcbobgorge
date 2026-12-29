@@ -124,7 +124,7 @@ a { color: inherit; }
 .place { border-top: 1px solid var(--hair); }
 .place header { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; padding: 3px 2px 0 10px; }
 .who h2 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.who p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.who p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 .tabs { grid-column: 1 / -1; order: 1; display: flex; gap: 16px; overflow-x: auto; scrollbar-width: none; }
 .tabs button { flex: none; padding: 6px 0 5px; font-size: .85rem; color: var(--soft); border-bottom: 2px solid transparent; }
 .tabs [aria-pressed=true] { color: var(--ink); border-color: var(--ink); font-weight: 600; }
