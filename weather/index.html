@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Weather map</title>
+<meta name="description" content="Hour-by-hour wind, rain and temperature maps, 24-hour radar and satellite loops, tides, and forecasts from six weather models side by side.">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-title" content="Weather">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"@openmeteo/file-format-wasm":"./vendor/om/wasm/browser.js"}}</script>
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<h1 class="sr">Weather map</h1>
+
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-sun" viewBox="0 0 24 24"><g class="sun"><circle cx="12" cy="12" r="4.3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></g></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path class="moon" d="M19.2 14.6A7.8 7.8 0 0 1 9.4 4.8a7.8 7.8 0 1 0 9.8 9.8z"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path class="puff" d="M7 18.4h10a3.9 3.9 0 0 0 .6-7.75 5.7 5.7 0 0 0-11-.05A3.95 3.95 0 0 0 7 18.4z"/></symbol>
+  <symbol id="i-partly" viewBox="0 0 24 24"><g class="sun"><circle cx="8.6" cy="8.6" r="3.2"/><path d="M8.6 2.2v1.6M2.2 8.6h1.6M4.1 4.1l1.1 1.1M13.1 4.1L12 5.2M4.1 13.1L5.2 12"/></g><path class="puff solid" d="M9.6 19.4h8a3.2 3.2 0 0 0 .4-6.35 4.6 4.6 0 0 0-8.8 0A3.25 3.25 0 0 0 9.6 19.4z"/></symbol>
+  <symbol id="i-partly-night" viewBox="0 0 24 24"><path class="moon" d="M13.4 9.6A5.4 5.4 0 0 1 7 3.4a5.4 5.4 0 1 0 6.4 6.2z"/><path class="puff solid" d="M9.6 19.4h8a3.2 3.2 0 0 0 .4-6.35 4.6 4.6 0 0 0-8.8 0A3.25 3.25 0 0 0 9.6 19.4z"/></symbol>
+  <symbol id="i-fog" viewBox="0 0 24 24"><path class="puff" d="M7.4 12.6h9.4a3.4 3.4 0 0 0 .5-6.75 5 5 0 0 0-9.6 0 3.45 3.45 0 0 0-.3 6.75z"/><path class="puff" d="M4.5 16h15M7 19.4h10"/></symbol>
+  <symbol id="i-drizzle" viewBox="0 0 24 24"><path class="puff" d="M7.4 14.2h9.4a3.4 3.4 0 0 0 .5-6.75 5 5 0 0 0-9.6 0 3.45 3.45 0 0 0-.3 6.75z"/><path class="drop" d="M9.6 17.4l-.8 2.2M15 17.4l-.8 2.2"/></symbol>
+  <symbol id="i-rain" viewBox="0 0 24 24"><path class="puff" d="M7.4 14.2h9.4a3.4 3.4 0 0 0 .5-6.75 5 5 0 0 0-9.6 0 3.45 3.45 0 0 0-.3 6.75z"/><path class="drop" d="M8.6 17l-1.4 4M12.7 17l-1.4 4M16.8 17l-1.4 4"/></symbol>
+  <symbol id="i-sleet" viewBox="0 0 24 24"><path class="puff" d="M7.4 14.2h9.4a3.4 3.4 0 0 0 .5-6.75 5 5 0 0 0-9.6 0 3.45 3.45 0 0 0-.3 6.75z"/><path class="drop" d="M9 17l-1.2 3.6"/><path class="flake" d="M15 17v3.6M13.4 17.9l3.2 1.8M16.6 17.9l-3.2 1.8"/></symbol>
+  <symbol id="i-snow" viewBox="0 0 24 24"><path class="puff" d="M7.4 14.2h9.4a3.4 3.4 0 0 0 .5-6.75 5 5 0 0 0-9.6 0 3.45 3.45 0 0 0-.3 6.75z"/><path class="flake" d="M8.6 17v3.6M7 17.9l3.2 1.8M10.2 17.9L7 19.7M15.6 17v3.6M14 17.9l3.2 1.8M17.2 17.9L14 19.7"/></symbol>
+  <symbol id="i-thunder" viewBox="0 0 24 24"><path class="puff" d="M7.4 14.2h9.4a3.4 3.4 0 0 0 .5-6.75 5 5 0 0 0-9.6 0 3.45 3.45 0 0 0-.3 6.75z"/><path class="sun" d="M12.8 13.4l-2.6 4h3l-1.6 4"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 12 12"><path d="M6 1.2v9.6M2.8 4.4L6 1.2l3.2 3.2"/></symbol>
+  <symbol id="i-find" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.2 5.2"/></symbol>
+  <symbol id="i-here" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.2"/><path d="M12 2.6V6M12 18v3.4M2.6 12H6M18 12h3.4"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.6l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.8l5.9-.8z"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+</svg>
+
+<main class="app">
+  <div class="stage">
+    <div id="map"></div>
+    <div class="top">
+      <div class="find">
+        <form id="search" role="search">
+          <svg class="glyph" aria-hidden="true"><use href="#i-find"/></svg>
+          <input id="query" type="search" placeholder="Search, or tap the map" aria-label="Search a place" autocomplete="off" enterkeyhint="search">
+        </form>
+        <button id="locate" class="square" type="button" aria-label="Show my location" title="Show my location"><svg class="glyph" aria-hidden="true"><use href="#i-here"/></svg></button>
+        <button id="open-settings" class="square" type="button" aria-label="Units, sources and settings" title="Units, sources and settings"><svg class="glyph" aria-hidden="true"><use href="#i-more"/></svg></button>
+        <ul id="results" hidden></ul>
+      </div>
+      <div id="layers" class="layers" role="group" aria-label="Map layer"></div>
+    </div>
+    <div id="legend" class="legend"></div>
+    <p id="notice" class="notice" role="status" hidden></p>
+  </div>
+
+  <section class="dock" aria-label="Time and forecast">
+    <div class="controls">
+      <button id="play" type="button" aria-label="Play"></button>
+      <div class="when"><strong id="time"></strong><span id="status"></span></div>
+      <label class="model"><b id="model-name"></b><span id="model-run"></span><select id="model" aria-label="Weather model"></select></label>
+    </div>
+    <div id="loopbar" class="loopbar" hidden>
+      <input id="loop" type="range" min="0" max="1" value="1" step="1" aria-label="Time in the loop">
+      <div class="bar">
+        <div id="loop-hours" class="seg" role="group" aria-label="Length of the loop"></div>
+        <label class="chip ending"><span id="loop-date">Past date</span><input id="loop-end" type="datetime-local" aria-label="End the loop at a past date and time"></label>
+        <button id="loop-now" class="chip" type="button" hidden>Now</button>
+      </div>
+    </div>
+    <div id="place" class="place" hidden>
+      <header>
+        <div class="who"><h2 id="place-name"></h2><p id="place-note" class="fine"></p></div>
+        <div id="tabs" class="tabs" role="group" aria-label="Forecast view">
+          <button type="button" data-tab="hourly">Hourly</button>
+          <button type="button" data-tab="compare">Compare models</button>
+          <button type="button" data-tab="accuracy">Accuracy</button>
+          <button type="button" data-tab="sea" id="tab-sea" hidden>Waves and tide</button>
+        </div>
+        <button id="star" class="square" type="button" aria-label="Save this place" title="Save this place"><svg class="glyph" aria-hidden="true"><use href="#i-star"/></svg></button>
+        <button id="close" class="square" type="button" aria-label="Close this place" title="Close"><svg class="glyph" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </header>
+      <button id="alert" class="alert" type="button" hidden></button>
+    </div>
+    <div class="body">
+      <div id="days" class="days" role="group" aria-label="Jump to a day" hidden></div>
+      <div id="strip" class="strip">
+        <div class="scroller" tabindex="0" role="region" aria-label="Hours. Scroll, or use the arrow keys, to change the time on the map."></div>
+        <div class="needle" aria-hidden="true"></div>
+      </div>
+      <div id="below" class="below" hidden></div>
+    </div>
+  </section>
+</main>
+
+<dialog id="alerts" aria-labelledby="alerts-title">
+  <form method="dialog"><h2 id="alerts-title">Warnings in force</h2><button class="square" aria-label="Close"><svg class="glyph" aria-hidden="true"><use href="#i-close"/></svg></button></form>
+  <div id="alerts-list"></div>
+</dialog>
+
+<dialog id="settings" aria-labelledby="settings-title">
+  <form method="dialog"><h2 id="settings-title">Weather map</h2><button class="square" aria-label="Close"><svg class="glyph" aria-hidden="true"><use href="#i-close"/></svg></button></form>
+  <div id="choices" class="choices"></div>
+  <h3>Put it on your home screen</h3>
+  <p>On iPhone, open this page in Safari, tap Share, then Add to Home Screen. On Android, open the Chrome menu and tap Add to Home screen. Settings and saved places are kept on this device. When you open a place, its coordinates go to the services below to fetch the forecast.</p>
+  <h3>Choosing a model</h3>
+  <p><b>ECMWF</b> is the usual first choice, especially past two days. <b>NWS blend</b> mixes many models and corrects them against real readings. <b>HRRR</b> is rerun every hour on a 3 km grid, which suits wind and storms over the next day. <b>GFS</b> looks furthest ahead, 16 days. When they disagree, treat the forecast as uncertain. A place's Accuracy tab shows which has been closest there lately.</p>
+  <h3>Where it comes from</h3>
+  <ul>
+    <li>Forecast maps and point forecasts: <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0), which republishes models from <a href="https://www.ecmwf.int/en/forecasts/datasets/open-data">ECMWF</a>, NOAA and Germany's DWD, with changes.</li>
+    <li>US radar: NOAA, with the archive from <a href="https://mesonet.agron.iastate.edu/docs/nexrad_mosaic/">Iowa State University</a>. Elsewhere: <a href="https://www.rainviewer.com/">RainViewer</a>.</li>
+    <li>Satellite: NOAA GOES, served by <a href="https://earthdata.nasa.gov/gibs">NASA GIBS</a>.</li>
+    <li>Warnings and station readings: <a href="https://www.weather.gov/">National Weather Service</a>. Tides: <a href="https://tidesandcurrents.noaa.gov/">NOAA</a>.</li>
+    <li>Base map: <a href="https://openfreemap.org/">OpenFreeMap</a>, © <a href="https://www.openmaptiles.org/">OpenMapTiles</a>, data from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>.</li>
+  </ul>
+  <h3>Wind in the mountains</h3>
+  <p>Models smooth mountains away, so their ordinary wind number runs far too low on a summit. On a summit or ridge, the hourly table adds <b>Ridge</b>: the wind in open air at that height, which is closer to what an exposed spot gets. On the map, tap the words “Wind at the ground” to choose another height.</p>
+  <h3>Limits</h3>
+  <p>Rain in a column is what falls in the hour before it. Radar is measured, not forecast, and mountains block it. NWS blend, HRRR and smoke cover the US. Radar goes back years in the lower 48 states and two hours elsewhere. Satellite covers the Americas and goes back about three months.</p>
+  <p>HRRR and NWS blend maps are the most detailed and use the most data, about 1.5 MB for each hour you view on a phone. To stay light, ECMWF maps switch to a 25 km, 3-hour version while they play or when you zoom far out, then sharpen to the exact hour when you stop. Rain stays hourly.</p>
+  <p>For anything where being wrong is dangerous, check <a href="https://www.weather.gov/">weather.gov</a>.</p>
+</dialog>
+<noscript><p class="noscript">This map needs JavaScript.</p></noscript>
+</body>
+</html>
