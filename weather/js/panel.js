@@ -90,11 +90,14 @@ export class Panel {
     this.draw();
     const { data } = place;
     addRidgeWind(data, place.lat, place.lon).then((high) => { if (high && this.place === place && place.data === data) { data.high = true; this.draw(); } }, () => {});
-    alerts(place.lat, place.lon).then((list) => {
+    alerts(place.lat, place.lon).then(
+      (list) => { place.alerts = list; return false; },
+      (error) => error.status !== 400 && error.status !== 404, // outside the US there is nothing to ask
+    ).then((failed) => {
       if (this.place !== place) return;
-      place.alerts = list;
       this.drawAlert();
-    }, () => {}); // outside the US there is nothing to ask
+      if (failed !== Boolean(place.noAlerts)) { place.noAlerts = failed; this.draw(); }
+    });
     waves(place.lat, place.lon).then(async (sea) => {
       const tide = await tides(place.lat, place.lon).catch(() => null);
       if (this.place !== place || !(sea || tide)) return;
@@ -130,9 +133,10 @@ export class Panel {
     if (!this.data) return;
     const { data, app } = this, size = UNITS.size[app.units.size];
     const notes = [`${Math.round(size.heightOf(data.elevation)).toLocaleString('en-US')} ${size.height}`];
+    if (data.saved) notes.push(`saved copy from ${fromNow(data.saved).replace(/^now$/, 'a minute ago')}`);
+    if (this.place.noAlerts) notes.push('warnings did not load');
     if (this.model !== app.model && this.tab === 'hourly') notes.push(`${app.modelName} does not cover this spot, showing ${POINT_MODELS.find((m) => m.id === this.model).name}`);
     if (data.high && this.tab === 'hourly') notes.push(`Ridge is ${data.models[this.model].ridge ? '' : 'ECMWF\u2019s '}open-air wind`);
-    if (data.saved) notes.push(`saved copy from ${fromNow(data.saved).replace(/^now$/, 'a minute ago')}`);
     $('place-note').textContent = notes.join(' · ');
     $('days').hidden = this.tab !== 'hourly';
     this.drawDays();

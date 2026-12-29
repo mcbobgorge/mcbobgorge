@@ -2,19 +2,34 @@
 
 import { HOUR } from './clock.js';
 
-async function getJson(url, { timeout = 20e3, tries = 2 } = {}) {
-  for (let i = 1; ; i++) {
-    try {
-      const r = await fetch(url, { signal: AbortSignal.timeout(timeout) });
-      if (!r.ok) throw Object.assign(new Error(`${r.status} from ${new URL(url).host}`), { status: r.status });
-      const data = await r.json();
-      if (r.headers.get('x-saved')) data.saved = +r.headers.get('x-saved'); // our offline copy (see sw.js)
-      return data;
-    } catch (error) {
-      if (i >= tries || (error.status >= 400 && error.status < 500 && error.status !== 429)) throw error;
-      await new Promise((done) => setTimeout(done, 800 * i));
-    }
-  }
+/**
+ * Get some JSON. Now and then a reply never comes, so after 8 seconds of silence
+ * this asks again, and 16 seconds later once more. The earlier requests keep
+ * going, because the connection may only be slow, and the first good reply wins.
+ */
+function getJson(url, { tries = 3, limit = 60e3 } = {}) {
+  const over = new AbortController(), { host } = new URL(url);
+  let asked = 0, failed = 0, next, end;
+  return new Promise((resolve, reject) => {
+    end = setTimeout(() => reject(new Error(`No reply from ${host}`)), limit);
+    const ask = async () => {
+      const turn = ++asked;
+      if (turn < tries) next = setTimeout(ask, 8e3 * turn);
+      try {
+        const r = await fetch(url, { signal: over.signal });
+        if (!r.ok) throw Object.assign(new Error(`${r.status} from ${host}`), { status: r.status });
+        const data = await r.json();
+        if (r.headers.get('x-saved')) data.saved = +r.headers.get('x-saved'); // our offline copy (see sw.js)
+        resolve(data);
+      } catch (error) {
+        if (over.signal.aborted) return;
+        const final = error.status >= 400 && error.status < 500 && error.status !== 429;
+        if (final || ++failed === tries) reject(error);
+        else if (turn === asked && turn < tries) { clearTimeout(next); next = setTimeout(ask, 800 * turn); }
+      }
+    };
+    ask();
+  }).finally(() => { clearTimeout(next); clearTimeout(end); over.abort(); });
 }
 
 const query = (base, args) => `${base}?${new URLSearchParams(args)}`;
@@ -120,7 +135,7 @@ const unwrap = (text) => text.replace(/[ \t]*\n(?!\s*\n|\s*[*•-] )(?<!\n\s*\n)
 
 /** National Weather Service warnings in force here. Empty outside the US. */
 export async function alerts(lat, lon) {
-  const d = await getJson(`https://api.weather.gov/alerts/active?point=${+lat.toFixed(4)},${+lon.toFixed(4)}`, { tries: 1 });
+  const d = await getJson(`https://api.weather.gov/alerts/active?point=${+lat.toFixed(4)},${+lon.toFixed(4)}`);
   const rank = { Extreme: 0, Severe: 1, Moderate: 2, Minor: 3 };
   return d.features.map(({ properties: p }) => ({
     event: p.event, from: Date.parse(p.onset ?? p.effective), to: Date.parse(p.ends ?? p.expires), severity: p.severity,
@@ -135,7 +150,7 @@ export async function waves(lat, lon) {
   const fields = { height: 'wave_height', period: 'wave_period', dir: 'wave_direction', swell: 'swell_wave_height', swellPeriod: 'swell_wave_period', swellDir: 'swell_wave_direction', water: 'sea_surface_temperature' };
   const d = await getJson(query('https://marine-api.open-meteo.com/v1/marine', {
     ...at(lat, lon), hourly: Object.values(fields).join(), timezone: 'auto', timeformat: 'unixtime', forecast_days: 8,
-  }), { tries: 1 });
+  }));
   if (d.hourly.wave_height.every((x) => x === null) || distance(lat, lon, d.latitude, d.longitude) > 25) return null;
   return { time: hoursOf(d), ...Object.fromEntries(Object.entries(fields).map(([k, f]) => [k, d.hourly[f]])) };
 }
@@ -157,7 +172,7 @@ export async function tides(lat, lon) {
   const today = new Date(Date.now() - 24 * HOUR).toISOString().slice(0, 10).replaceAll('-', '');
   const d = await getJson(query('https://api.tidesandcurrents.noaa.gov/api/prod/datagetter', {
     product: 'predictions', datum: 'MLLW', station: best.id, interval: 'hilo', units: 'metric', time_zone: 'gmt', format: 'json', begin_date: today, range: 240, application: 'weather_page',
-  }), { tries: 2 });
+  }));
   if (!d.predictions?.length) return null;
   return { ...best, points: d.predictions.map((p) => ({ t: Date.parse(p.t.replace(' ', 'T') + 'Z'), v: +p.v, high: p.type === 'H' })) };
 }
@@ -166,7 +181,7 @@ export async function tides(lat, lon) {
 
 /** The reading nearest each whole hour at a weather station: hour -> { temp, wind } in °C and m/s. */
 async function readings(station) {
-  const d = await getJson(`https://api.weather.gov/stations/${station}/observations?limit=500`, { tries: 1, timeout: 15e3 });
+  const d = await getJson(`https://api.weather.gov/stations/${station}/observations?limit=500`, { tries: 2, limit: 30e3 }); // the next station will do
   const hours = new Map();
   for (const { properties: p } of d.features) {
     const t = Date.parse(p.timestamp), hour = Math.round(t / HOUR) * HOUR, off = Math.abs(t - hour);
@@ -184,7 +199,7 @@ async function readings(station) {
  * station that reports often enough. US only: it needs National Weather Service readings.
  */
 export async function accuracy(lat, lon) {
-  const point = await getJson(`https://api.weather.gov/points/${+lat.toFixed(4)},${+lon.toFixed(4)}`, { tries: 1 });
+  const point = await getJson(`https://api.weather.gov/points/${+lat.toFixed(4)},${+lon.toFixed(4)}`);
   const near = (await getJson(point.properties.observationStations)).features
     .map(({ properties: p, geometry: { coordinates: [x, y] } }) => ({ id: p.stationIdentifier, name: p.name, lat: y, lon: x, km: distance(lat, lon, y, x), height: p.elevation?.value }))
     .sort((a, b) => a.km - b.km).slice(0, 5);
@@ -195,7 +210,7 @@ export async function accuracy(lat, lon) {
     const d = await getJson(query('https://previous-runs-api.open-meteo.com/v1/forecast', {
       ...at(station.lat, station.lon), models: POINT_MODELS.map((m) => m.api).join(), hourly: 'temperature_2m_previous_day1,wind_speed_10m_previous_day1',
       wind_speed_unit: 'ms', timeformat: 'unixtime', timezone: 'GMT', past_days: 7, forecast_days: 1,
-    }), { timeout: 30e3 });
+    }));
     const row = new Map(d.hourly.time.map((s, i) => [s * 1000, i]));
     const score = (field, key) => {
       let n = 0, miss = 0, lean = 0;
