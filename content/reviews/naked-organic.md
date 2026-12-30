@@ -20,7 +20,7 @@ scores = { taste = 2, sweetness = 4, body = 5, refreshment = 4, ethics = 3, over
 
 ## Notes
 
-This product art has natural flavor added to 100% organic Filipino coconut water.
+This product has natural flavor added to 100% organic Filipino coconut water.
 
 ## Verdict
 
