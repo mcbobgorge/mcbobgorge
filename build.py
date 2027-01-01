@@ -89,7 +89,10 @@ def stage(out_dir: Path, reviews, brands, posts) -> None:
     for p in posts:
         shutil.copy(OUT_BLOG / f"{p.slug}.html", out_dir / "blog" / f"{p.slug}.html")
     if (OUT_BLOG / "img").exists():
-        shutil.copytree(OUT_BLOG / "img", out_dir / "blog" / "img")
+        shutil.copytree(OUT_BLOG / "img", out_dir / "blog" / "img", ignore=shutil.ignore_patterns("manifest.json"))
+    # Self-hosted headline font, and the phone-sized copies of wooding-pond.jpg.
+    shutil.copytree(ROOT / "fonts", out_dir / "fonts")
+    shutil.copytree(ROOT / "resized", out_dir / "resized", ignore=shutil.ignore_patterns("manifest.json"))
     # Temporary, unlisted pages: served as-is, never linked or put in the sitemap.
     if (ROOT / "unlisted").exists():
         shutil.copytree(ROOT / "unlisted", out_dir / "unlisted")

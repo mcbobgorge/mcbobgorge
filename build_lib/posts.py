@@ -13,6 +13,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from reviews import ValidationError
+import images
 
 REQUIRED_FIELDS = ["title", "date"]
 OPTIONAL_FIELDS = ["subtitle", "description", "image"]
@@ -126,16 +127,18 @@ def _inline(text: str) -> str:
     return out
 
 
-def _figure(m: re.Match, eager: bool) -> str:
+def _figure(m: re.Match, eager: bool, photo=None) -> str:
     alt, src, caption = m.group(1), m.group(2), m.group(3)
     loading = "" if eager else ' loading="lazy"'
-    img = f'<img class="post-img" src="{html.escape(src)}" alt="{html.escape(alt)}"{loading}>'
+    attrs = f'class="post-img" src="{html.escape(src)}" alt="{html.escape(alt)}"{loading}'
+    info = photo(src) if photo and not src.startswith("http") else None
+    img = images.picture(attrs, info, images.POST_SIZES)
     if caption:
         return f"<figure>{img}<figcaption>{_inline(caption)}</figcaption></figure>"
     return f"<figure>{img}</figure>"
 
 
-def body_html(body: str) -> str:
+def body_html(body: str, photo=None) -> str:
     """Render a post body. Blocks are separated by a blank line:
 
     ## Heading / ### Smaller heading   (a single # is also an h2: the title is the h1)
@@ -148,7 +151,7 @@ def body_html(body: str) -> str:
     text[^1] ... [^1]: the note        footnotes, numbered in order and listed at the end
     """
     body, notes = _split_footnotes(body)
-    out = _blocks(body)
+    out = _blocks(body, photo)
     if notes:
         out.append(_footnotes_html(body, notes))
     return "\n".join(out)
@@ -184,7 +187,7 @@ def _footnotes_html(body: str, notes: dict) -> str:
     return f'<section class="footnotes"><ol>{items}</ol></section>'
 
 
-def _blocks(body: str) -> list[str]:
+def _blocks(body: str, photo=None) -> list[str]:
     _seen: dict = {}
     blocks = re.split(r"\n\s*\n", body.strip())
     out = []
@@ -203,7 +206,7 @@ def _blocks(body: str) -> list[str]:
             out.append("<hr>")
         elif all(IMAGE_LINE.match(l.strip()) for l in lines):
             for l in lines:
-                out.append(_figure(IMAGE_LINE.match(l.strip()), first_image))
+                out.append(_figure(IMAGE_LINE.match(l.strip()), first_image, photo))
                 first_image = False
         elif all(re.match(r"^\s*[-*]\s+", l) for l in lines):
             items = "".join(f"<li>{_inline(re.sub(r'^\s*[-*]\s+', '', l))}</li>" for l in lines)
@@ -213,7 +216,7 @@ def _blocks(body: str) -> list[str]:
             out.append(f"<ol>{items}</ol>")
         elif all(l.lstrip().startswith(">") for l in lines):
             inner = "\n".join(re.sub(r"^\s*>\s?", "", l) for l in lines)
-            out.append("<blockquote>" + "\n".join(_blocks(inner)) + "</blockquote>")
+            out.append("<blockquote>" + "\n".join(_blocks(inner, photo)) + "</blockquote>")
         else:
             out.append("<p>" + "<br>\n".join(_inline(l.strip()) for l in lines) + "</p>")
     return [FOOTNOTE_REF.sub(lambda m: _ref(m, _seen), b) for b in out]
