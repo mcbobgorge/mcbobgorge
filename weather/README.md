@@ -1,9 +1,11 @@
 # natewooding.com/weather
 
 A weather map in the spirit of Windy, for personal use. Unlisted: `noindex`, not linked, not in the
-sitemap. `build.py` copies this folder to the site as it is and adds `files.json`, a list of its files;
-there is no other build step, and no server, account, key or analytics. The visitor's browser fetches
-everything from the public services below.
+sitemap. The folder goes to the site as it is, with no server, account, key or analytics. The visitor's
+browser fetches everything from the public services below.
+
+**After any change here, run `python3 build.py` and commit `files.json` too.** That is the list of files
+by which a phone notices a new version. With an old list, phones keep the version they have.
 
 ## Files
 

@@ -5,7 +5,7 @@ Run: python3 build.py
 Reads content/reviews/*.md and content/posts/*.md, writes reviews/<slug>.html,
 blog/<slug>.html, blog/index.html, index.html (the homepage: the best coconut
 water ranking, canonical to best-coconut-water.html), coconut-water.html, feed.xml,
-sitemap.xml, about.html, and copies style.css.
+sitemap.xml, about.html, weather/files.json, and copies style.css.
 Exits non-zero with a clear message if validation fails.
 """
 import hashlib
@@ -113,16 +113,16 @@ def stage(out_dir: Path, reviews, brands, posts) -> None:
     # Nate's weather map at /weather (noindex, not linked, not in the sitemap).
     if (ROOT / "weather").exists():
         shutil.copytree(ROOT / "weather", out_dir / "weather", ignore=shutil.ignore_patterns("README.md"))
-        list_weather_files(out_dir / "weather")
 
 
 def list_weather_files(folder: Path) -> None:
-    """Write files.json: every file of the weather page with its SHA-256. With it, weather/sw.js can tell
-    when a phone has the whole of a new version, and opens the page from the phone until then."""
+    """Write weather/files.json: every file of the weather page with its SHA-256. With it, weather/sw.js can
+    tell when a phone has the whole of a new version, and opens the page from the phone. Commit it like the
+    generated pages, because GitHub can also publish the repo tree itself."""
     files = {
         path.relative_to(folder).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest()
         for path in sorted(folder.rglob("*"))
-        if path.is_file() and path.name != "sw.js" and not path.name.startswith(".")
+        if path.is_file() and path.name not in ("README.md", "files.json", "sw.js") and not path.name.startswith(".")
     }
     (folder / "files.json").write_text(json.dumps(files, indent=1) + "\n", encoding="utf-8")
 
@@ -205,6 +205,9 @@ def main() -> int:
                 continue
             page.write_text(html.replace("</head>", tag + "</head>", 1), encoding="utf-8")
         print(f"analytics tag added to {len(pages)} pages")
+
+    if (ROOT / "weather").exists():
+        list_weather_files(ROOT / "weather")
 
     if out_dir is not None:
         stage(out_dir, reviews, brands, posts)
