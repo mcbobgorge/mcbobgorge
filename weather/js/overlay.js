@@ -6,14 +6,18 @@ const corners = ({ x0, x1, y0, y1 }) => {
   return [[w, n], [e, n], [e, s], [w, s]];
 };
 
-/** One picture pinned to the map, beneath the coastlines and names. */
+const SOMEWHERE = { x0: 0.4, x1: 0.6, y0: 0.4, y1: 0.6 }; // for as long as there is nothing to see
+
+/** One picture pinned to the map, beneath the coastlines and names. It can be painted before the map is there. */
 export class Overlay {
-  constructor(map) {
-    this.map = map;
+  constructor() {
     this.canvas = Object.assign(document.createElement('canvas'), { width: 1, height: 1 });
     this.ctx = this.canvas.getContext('2d');
-    this.view = null;
-    map.addSource('weather', { type: 'canvas', canvas: this.canvas, animate: false, coordinates: corners({ x0: 0.4, x1: 0.6, y0: 0.4, y1: 0.6 }) });
+    this.view = this.source = null;
+  }
+
+  attach(map) {
+    map.addSource('weather', { type: 'canvas', canvas: this.canvas, animate: false, coordinates: corners(this.view ?? SOMEWHERE) });
     map.addLayer({ id: 'weather', type: 'raster', source: 'weather', paint: { 'raster-fade-duration': 0 } }, FIRST_LINE);
     this.source = map.getSource('weather');
   }
@@ -24,15 +28,15 @@ export class Overlay {
     fn(this.ctx);
     if (this.view !== view) {
       this.view = view;
-      this.source.setCoordinates(corners(view));
+      this.source?.setCoordinates(corners(view));
     }
     // The map copies a still canvas only when told to: play then pause uploads it once.
-    this.source.play();
-    this.source.pause();
+    this.source?.play();
+    this.source?.pause();
   }
 
   clear() {
     const { width, height } = this.canvas;
-    this.draw(this.view ?? { x0: 0.4, x1: 0.6, y0: 0.4, y1: 0.6 }, width, height, (ctx) => ctx.clearRect(0, 0, width, height));
+    this.draw(this.view ?? SOMEWHERE, width, height, (ctx) => ctx.clearRect(0, 0, width, height));
   }
 }

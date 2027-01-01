@@ -1,36 +1,10 @@
 // Everything known about one spot: forecasts, warnings, tides, past accuracy.
 
 import { HOUR } from './clock.js';
+import { getJson, getKept, kept } from './net.js';
 
-/**
- * Get some JSON. Now and then a reply never comes, so after 8 seconds of silence
- * this asks again, and 16 seconds later once more. The earlier requests keep
- * going, because the connection may only be slow, and the first good reply wins.
- */
-function getJson(url, { tries = 3, limit = 60e3 } = {}) {
-  const over = new AbortController(), { host } = new URL(url);
-  let asked = 0, failed = 0, next, end;
-  return new Promise((resolve, reject) => {
-    end = setTimeout(() => reject(new Error(`No reply from ${host}`)), limit);
-    const ask = async () => {
-      const turn = ++asked;
-      if (turn < tries) next = setTimeout(ask, 8e3 * turn);
-      try {
-        const r = await fetch(url, { signal: over.signal });
-        if (!r.ok) throw Object.assign(new Error(`${r.status} from ${host}`), { status: r.status });
-        const data = await r.json();
-        if (r.headers.get('x-saved')) data.saved = +r.headers.get('x-saved'); // our offline copy (see sw.js)
-        resolve(data);
-      } catch (error) {
-        if (over.signal.aborted) return;
-        const final = error.status >= 400 && error.status < 500 && error.status !== 429;
-        if (final || ++failed === tries) reject(error);
-        else if (turn === asked && turn < tries) { clearTimeout(next); next = setTimeout(ask, 800 * turn); }
-      }
-    };
-    ask();
-  }).finally(() => { clearTimeout(next); clearTimeout(end); over.abort(); });
-}
+const FRESH = 10 * 60e3; // a forecast this young is not asked for again
+const DAY = 24 * HOUR;
 
 const query = (base, args) => `${base}?${new URLSearchParams(args)}`;
 const at = (lat, lon) => ({ latitude: +lat.toFixed(4), longitude: +lon.toFixed(4) });
@@ -65,12 +39,37 @@ const FIELDS = {
   cloud: 'cloud_cover', wind: 'wind_speed_10m', gust: 'wind_gusts_10m', dir: 'wind_direction_10m', day: 'is_day',
 };
 
+const forecastAt = (lat, lon) => query('https://api.open-meteo.com/v1/forecast', {
+  ...at(lat, lon), models: POINT_MODELS.map((m) => m.api).join(), hourly: Object.values(FIELDS).join(), daily: 'sunrise,sunset',
+  wind_speed_unit: 'ms', timezone: 'auto', timeformat: 'unixtime', forecast_days: 16,
+});
+
+const recent = new Map(); // address -> { data, at }, oldest first
+
 /** Sixteen days, hour by hour, from every model at once. Temperatures are adjusted to the spot's elevation. */
 export async function forecast(lat, lon) {
-  const d = await getJson(query('https://api.open-meteo.com/v1/forecast', {
-    ...at(lat, lon), models: POINT_MODELS.map((m) => m.api).join(), hourly: Object.values(FIELDS).join(), daily: 'sunrise,sunset',
-    wind_speed_unit: 'ms', timezone: 'auto', timeformat: 'unixtime', forecast_days: 16,
-  }));
+  const url = forecastAt(lat, lon), d = await getKept(url, FRESH), data = arrange(d);
+  if (!data.saved) {
+    recent.delete(url);
+    recent.set(url, { data, at: d.saved ?? Date.now() });
+    if (recent.size > 12) recent.delete(recent.keys().next().value);
+  }
+  return data;
+}
+
+/** The forecast for a spot that was opened a moment ago, with everything that has been added to it since. Or null. */
+export function recentForecast(lat, lon) {
+  const hit = recent.get(forecastAt(lat, lon));
+  return hit && Date.now() - hit.at < FRESH ? hit.data : null;
+}
+
+/** The forecast kept from an earlier visit, with its age in `age`, to look at while the new one is on its way. Null when there is none, or when it will still do. */
+export async function lastForecast(lat, lon) {
+  const d = await kept(forecastAt(lat, lon)), age = Date.now() - d?.saved;
+  return age > FRESH ? Object.assign(arrange(d), { age }) : null;
+}
+
+function arrange(d) {
   const time = hoursOf(d), models = {};
   for (const { id, api } of POINT_MODELS) {
     const m = Object.fromEntries(Object.entries(FIELDS).map(([key, field]) => [key, d.hourly[`${field}_${api}`] ?? []]));
@@ -80,16 +79,16 @@ export async function forecast(lat, lon) {
   if (!Object.keys(models).length) throw new Error('No forecast for this spot.');
   const first = POINT_MODELS[0].api;
   return {
-    zone: d.timezone, elevation: d.elevation, time, models, saved: d.saved, at: d.saved ?? Date.now(),
+    zone: d.timezone, elevation: d.elevation, time, models, saved: Date.now() - d.saved > FRESH ? d.saved : null, // when it is from, if that is worth knowing
     sun: d.daily.time.map((_, i) => ({ up: d.daily[`sunrise_${first}`][i] * 1000, down: d.daily[`sunset_${first}`][i] * 1000 })),
   };
 }
 
 /** How far a spot stands above the land 5 km around it, in metres: hundreds on a summit, about zero in a town. */
-async function standsAbove(lat, lon) {
+async function standsAbove(lat, lon, get) {
   const ring = Array.from({ length: 8 }, (_, i) => i * Math.PI / 4).map((a) => at(lat + 5 / 111.2 * Math.cos(a), lon + 5 / 111.2 / Math.cos(lat * Math.PI / 180) * Math.sin(a)));
   const spots = [at(lat, lon), ...ring];
-  const { elevation: [here, ...around] } = await getJson(query('https://api.open-meteo.com/v1/elevation', { latitude: spots.map((p) => p.latitude).join(), longitude: spots.map((p) => p.longitude).join() }));
+  const { elevation: [here, ...around] } = await get(query('https://api.open-meteo.com/v1/elevation', { latitude: spots.map((p) => p.latitude).join(), longitude: spots.map((p) => p.longitude).join() }), Infinity);
   return here - around.reduce((sum, h) => sum + h, 0) / around.length;
 }
 
@@ -100,16 +99,17 @@ const PRESSURES = [1000, 925, 850, 700, 600, 500, 400, 300, 250]; // hPa, from t
  * either side of it. Models smooth mountains away, so their surface wind reads
  * far too low up there. Adds `ridge` and `ridgeDir` to each model that has it;
  * resolves to false, with nothing added, where the spot is not a summit or ridge.
+ * With `kept` for `get`, it makes do with what this device has.
  */
-export async function addRidgeWind(data, lat, lon) {
-  if (data.elevation < 500 || await standsAbove(lat, lon) < 300) return false;
+export async function addRidgeWind(data, lat, lon, get = getKept) {
+  if (data.elevation < 500 || await standsAbove(lat, lon, get) < 300) return false;
   const from = { ecmwf: 'ecmwf_ifs025', hrrr: 'gfs_hrrr', gfs: 'gfs_global', icon: 'icon_seamless' };
   const usual = 1013.25 * (1 - data.elevation / 44330) ** 5.255, k = PRESSURES.findIndex((p) => p <= usual); // the pressure to expect here
   const levels = PRESSURES.slice(Math.max(0, k - 2), k + 2);
-  const d = await getJson(query('https://api.open-meteo.com/v1/forecast', {
+  const d = await get(query('https://api.open-meteo.com/v1/forecast', {
     ...at(lat, lon), models: Object.values(from).join(), wind_speed_unit: 'ms', timezone: 'auto', timeformat: 'unixtime', forecast_days: 16,
     hourly: levels.flatMap((l) => [`wind_speed_${l}hPa`, `wind_direction_${l}hPa`, `geopotential_height_${l}hPa`]).join(),
-  }));
+  }), FRESH);
   const row = new Map(hoursOf(d).map((t, i) => [t, i]));
   for (const [id, api] of Object.entries(from)) {
     const m = data.models[id];
@@ -194,35 +194,49 @@ async function readings(station) {
   return hours;
 }
 
+const scores = new Map(); // spot -> { at, result: Promise }
+
 /**
  * How far off each model's day-ahead forecast has been lately at the nearest
- * station that reports often enough. US only: it needs National Weather Service readings.
+ * station that reports often enough. US only: it needs National Weather Service
+ * readings. An hour later the answer is still about the same, so it is kept that long.
  */
-export async function accuracy(lat, lon) {
-  const point = await getJson(`https://api.weather.gov/points/${+lat.toFixed(4)},${+lon.toFixed(4)}`);
-  const near = (await getJson(point.properties.observationStations)).features
+export function accuracy(lat, lon) {
+  const spot = `${lat},${lon}`, hit = scores.get(spot);
+  if (hit && Date.now() - hit.at < HOUR) return hit.result;
+  const result = score(lat, lon);
+  scores.set(spot, { at: Date.now(), result });
+  result.catch(() => scores.delete(spot));
+  return result;
+}
+
+async function score(lat, lon) {
+  const point = await getKept(`https://api.weather.gov/points/${+lat.toFixed(4)},${+lon.toFixed(4)}`, 30 * DAY);
+  const near = (await getKept(point.properties.observationStations, 30 * DAY)).features
     .map(({ properties: p, geometry: { coordinates: [x, y] } }) => ({ id: p.stationIdentifier, name: p.name, lat: y, lon: x, km: distance(lat, lon, y, x), height: p.elevation?.value }))
     .sort((a, b) => a.km - b.km).slice(0, 5);
   for (const station of near) {
-    const seen = await readings(station.id).catch(() => new Map());
-    const good = [...seen].filter(([, r]) => r.temp !== undefined);
-    if (good.length < 48) continue;
-    const d = await getJson(query('https://previous-runs-api.open-meteo.com/v1/forecast', {
+    const said = getJson(query('https://previous-runs-api.open-meteo.com/v1/forecast', {
       ...at(station.lat, station.lon), models: POINT_MODELS.map((m) => m.api).join(), hourly: 'temperature_2m_previous_day1,wind_speed_10m_previous_day1',
       wind_speed_unit: 'ms', timeformat: 'unixtime', timezone: 'GMT', past_days: 7, forecast_days: 1,
     }));
+    said.catch(() => {}); // it only matters if the readings are good
+    const seen = await readings(station.id).catch(() => new Map());
+    const good = [...seen].filter(([, r]) => r.temp !== undefined);
+    if (good.length < 48) continue;
+    const d = await said;
     const row = new Map(d.hourly.time.map((s, i) => [s * 1000, i]));
-    const score = (field, key) => {
+    const compare = (field, key) => {
       let n = 0, miss = 0, lean = 0;
       for (const [t, r] of seen) {
-        const said = field?.[row.get(t)];
-        if (r[key] === undefined || said === undefined || said === null) continue;
-        n++; miss += Math.abs(said - r[key]); lean += said - r[key];
+        const value = field?.[row.get(t)];
+        if (r[key] === undefined || value === undefined || value === null) continue;
+        n++; miss += Math.abs(value - r[key]); lean += value - r[key];
       }
       return n >= 40 ? { n, miss: miss / n, lean: lean / n } : null;
     };
     const models = POINT_MODELS.map((m) => ({
-      ...m, temp: score(d.hourly[`temperature_2m_previous_day1_${m.api}`], 'temp'), wind: score(d.hourly[`wind_speed_10m_previous_day1_${m.api}`], 'wind'),
+      ...m, temp: compare(d.hourly[`temperature_2m_previous_day1_${m.api}`], 'temp'), wind: compare(d.hourly[`wind_speed_10m_previous_day1_${m.api}`], 'wind'),
     })).filter((m) => m.temp);
     if (!models.length) continue;
     const times = good.map(([t]) => t);
@@ -239,7 +253,7 @@ const STATES = Object.fromEntries('AL Alabama,AK Alaska,AZ Arizona,AR Arkansas,C
 /**
  * Places matching some text, best guess first, or the spot itself when the text
  * is a pair of coordinates. "Portland, ME" and "mt whitney" work too. `near` is
- * the middle of the map: { lat, lng }.
+ * the middle of the map: { lat, lon }.
  */
 export async function search(text, near) {
   const pair = /^\s*(-?\d{1,2}(?:\.\d+)?)\s*°?\s*[, ]\s*(-?\d{1,3}(?:\.\d+)?)\s*°?\s*$/.exec(text);
@@ -254,7 +268,7 @@ export async function search(text, near) {
   const far = (r) => {
     const size = peak(r) ? r.elevation / 500 : / National Park/.test(r.name) ? 20 : ((r.population ?? 0) / 2000) * (/^PPL[AC]$/.test(r.feature_code) ? 3 : 1);
     const odds = (plain(r.name) === plain(name) ? 1 : 4) * (/^(AIR|DAM|BLDG)/.test(r.feature_code) ? 3 : 1);
-    return ((distance(near.lat, near.lng, r.latitude, r.longitude) + 10) / Math.max(1, size)) * odds;
+    return ((distance(near.lat, near.lon, r.latitude, r.longitude) + 10) / Math.max(1, size)) * odds;
   };
   const places = found.sort((a, b) => far(a) - far(b)).map((r) => {
     const land = /^(PRK|RSV|MT|MTS|PK|PKS|RDGE|HLL|LK|VAL|CNYN|BCH|TRL|CAPE|ISL)$/.test(r.feature_code);

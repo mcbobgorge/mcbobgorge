@@ -2,6 +2,7 @@
 // of times; frames load newest first, then coarse to fine so it can play early.
 
 import { latOf, lonOf } from './grids.js';
+import { thrifty } from './net.js';
 import { radar as colours } from './scales.js';
 
 const MIN = 60e3, HOUR = 60 * MIN;
@@ -82,9 +83,11 @@ function pixels(w, h, fn) {
 // ---------------------------------------------------------------- fetching
 
 async function picture(url, signal) {
-  const r = await fetch(url, { signal: AbortSignal.any([signal, AbortSignal.timeout(30e3)]) });
-  if (!r.ok) throw new Error(`${r.status} from ${new URL(url).host}`);
-  return r.blob();
+  const r = await fetch(url, { signal: AbortSignal.any([signal, AbortSignal.timeout(30e3)]) }), { host } = new URL(url);
+  if (!r.ok) throw new Error(`${r.status} from ${host}`);
+  const blob = await r.blob();
+  if (!blob.type.startsWith('image/')) throw new Error(`No picture from ${host}`); // some servers send an error as text and call it a success
+  return blob;
 }
 
 const EARTH = 20037508.342789;
@@ -97,17 +100,25 @@ const wms = (base, args) => `${base}?${new URLSearchParams({ SERVICE: 'WMS', VER
 const middle = (view) => ({ lon: lonOf((((view.x0 + view.x1) / 2) % 1 + 1) % 1), lat: latOf((view.y0 + view.y1) / 2) });
 const inLower48 = ({ lat, lon }) => lat > 22 && lat < 51 && lon > -128 && lon < -64;
 
-/** NOAA keeps about eight hours of US radar and is quick; Iowa State has the archive. */
+/**
+ * Several machines answer for Iowa State. Now and then one of them cannot find its pictures, and a connection
+ * stays with the machine it got. Another name is another connection, so after an error the next one is used.
+ */
+const ARCHIVE = ['mesonet', 'mesonet2', 'mesonet3'];
+let archive = 0;
+
+/** NOAA is quick, but keeps only its last 97 pictures of US radar, which is six to eight hours. Iowa State has the archive. */
 function usRadar({ view, w, h, end, hours }) {
   const last = floorTo(Math.min(end, Date.now() - 5 * MIN), 5 * MIN); // the newest scan is five to nine minutes old
   const rowOf = Array.from({ length: h }, (_, j) => {
     const n = latOf(view.y0), s = latOf(view.y1);
     return Math.min(h - 1, Math.floor((n - latOf(view.y0 + (view.y1 - view.y0) * (j + 0.5) / h)) / (n - s) * h));
   });
+  const recent = (t) => Date.now() - t < 6 * HOUR;
   return {
-    times: between(last - hours * HOUR, last, spacing(hours)), atOnce: 3, credit: 'NOAA and Iowa State radar',
+    times: between(last - hours * HOUR, last, spacing(hours)), atOnce: 3, server: (t) => (recent(t) ? 'NOAA' : 'Iowa State'), credit: 'NOAA and Iowa State radar',
     async load(t, signal) {
-      if (Date.now() - t < 7.25 * HOUR) {
+      if (recent(t)) {
         const blob = await picture(wms('https://nowcoast.noaa.gov/geoserver/observations/weather_radar/ows', {
           LAYERS: 'conus_base_reflectivity_mosaic', SRS: 'EPSG:3857', BBOX: metres(view), WIDTH: w, HEIGHT: h, FORMAT: 'image/png', TRANSPARENT: 'true', TIME: iso(t),
         }), signal);
@@ -115,9 +126,12 @@ function usRadar({ view, w, h, end, hours }) {
         return decode(pixels(w, h, (ctx) => ctx.drawImage(bitmap, 0, 0)), NOAA);
       }
       const box = [lonOf(view.x0), latOf(view.y1), lonOf(view.x1), latOf(view.y0)].map((d) => d.toFixed(4)).join();
-      const blob = await picture(wms('https://mesonet.agron.iastate.edu/cgi-bin/wms/nexrad/n0q-t.cgi', {
+      const turn = archive, blob = await picture(wms(`https://${ARCHIVE[turn]}.agron.iastate.edu/cgi-bin/wms/nexrad/n0q-t.cgi`, {
         LAYERS: 'nexrad-n0q-wmst', SRS: 'EPSG:4326', BBOX: box, WIDTH: w, HEIGHT: h, FORMAT: 'image/png', TRANSPARENT: 'TRUE', TIME: iso(t),
-      }), signal);
+      }), signal).catch((error) => {
+        if (archive === turn && !signal.aborted) archive = (turn + 1) % ARCHIVE.length;
+        throw error;
+      });
       const bitmap = await createImageBitmap(blob);
       const flat = decode(pixels(w, h, (ctx) => ctx.drawImage(bitmap, 0, 0)), IOWA);
       const out = new Uint8Array(w * h); // its rows are evenly spaced in latitude: move each to its place on this map
@@ -185,31 +199,67 @@ async function isBlack(photo) {
 
 // ---------------------------------------------------------------- playing
 
+const keyOf = (q) => [q.layer, q.view.key, q.w, q.h, q.end, q.hours].join('|');
+const planFor = async (q) => (q.layer === 'satellite' ? satellite(q) : inLower48(middle(q.view)) ? usRadar(q) : worldRadar(q));
+
+export const ENOUGH = 6; // pictures to have before a loop starts to move
+
 export class Loop {
   constructor(overlay, onChange) {
-    Object.assign(this, { overlay, onChange, frames: [], at: 0, key: '' });
+    Object.assign(this, { overlay, onChange, frames: [], at: 0, key: '', plans: {} });
+  }
+
+  /** The plan for `q`, with the pictures that are here already in `ready`. The last one for each layer is kept, for when someone comes back to it. */
+  planned(q) {
+    const key = keyOf(q), last = this.plans[q.layer];
+    if (last?.key === key) return last;
+    last?.control.abort();
+    const mine = this.plans[q.layer] = { key, control: new AbortController(), ready: new Map(), plan: planFor(q) };
+    mine.plan.catch(() => this.forget(q, mine));
+    return mine;
+  }
+
+  /** Ask again next time. */
+  forget({ layer }, plan) { if (this.plans[layer] === plan) delete this.plans[layer]; }
+
+  /** Have the newest picture ready for when someone asks for this loop. `q` is the same as for `open`. */
+  async prepare(q) {
+    const key = keyOf(q);
+    if (this.key === key || this.plans[q.layer]?.key === key) return;
+    const mine = this.planned(q), { ready, control: { signal } } = mine;
+    try {
+      const { times, load } = await mine.plan;
+      for (const t of [...times].reverse()) {
+        const data = load(t, signal);
+        ready.set(t, data);
+        if (await data) return;
+      }
+    } catch { this.forget(q, mine); }
   }
 
   close() {
     this.control?.abort();
-    Object.assign(this, { frames: [], plan: null, key: '', error: null, drawn: null });
+    clearTimeout(this.soon);
+    Object.assign(this, { frames: [], plan: null, key: '', error: null, drawn: null, ahead: false });
   }
 
-  /** `q`: { layer, view, w, h, end, hours, live }. Keeps its place in time when only the view changes. */
+  /** `q`: { layer, view, w, h, end, hours, live }. Keeps its place in time when only the view changes, and its pictures when only the time does. */
   async open(q) {
-    const key = [q.layer, q.view.key, q.w, q.h, q.end, q.hours].join('|');
+    const key = keyOf(q);
     if (key === this.key) return;
-    const keep = this.q?.layer === q.layer && this.q.hours === q.hours && this.at < this.frames.length - 1 ? this.time : null;
-    const filling = this.filling && this.q?.layer === q.layer;
+    const { q: was, frames } = this, same = was?.layer === q.layer;
+    const keep = same && was.hours === q.hours && this.at < frames.length - 1 ? this.time : null;
+    const have = new Map(same && was.view === q.view && was.w === q.w && was.h === q.h ? frames.map((f) => [f.t, f.data]) : []);
+    const filling = this.filling && same;
     this.close();
-    Object.assign(this, { key, q, filling, loading: true });
-    const control = this.control = new AbortController();
+    const control = this.control = new AbortController(), { plan: coming, ready } = this.planned(q);
+    Object.assign(this, { key, q, filling, ready, loading: true });
     this.onChange();
     try {
-      const plan = await (q.layer === 'satellite' ? satellite(q) : inLower48(middle(q.view)) ? usRadar(q) : worldRadar(q));
+      const plan = await coming;
       if (control.signal.aborted) return;
       this.plan = plan;
-      this.frames = plan.times.map((t) => ({ t, data: null, tries: 0 }));
+      this.frames = plan.times.map((t) => ({ t, data: have.get(t) ?? null, tries: 0 }));
       this.at = this.frames.length - 1;
       if (keep) this.at = this.frames.reduce((best, f, i) => (Math.abs(f.t - keep) < Math.abs(this.frames[best].t - keep) ? i : best), 0);
     } catch (error) {
@@ -218,11 +268,13 @@ export class Loop {
     }
     this.loading = false;
     this.show(this.at);
+    if (!thrifty()) this.soon = setTimeout(() => { this.ahead = true; this.pump(); }, 700); // most people want to see it move
   }
 
   get time() { return this.frames[this.at]?.t; }
   get waiting() { return this.loading || (this.frames.length > 0 && !this.frames[this.at].data); }
   get loaded() { return this.frames.filter((f) => f.data).length; }
+  get coming() { return Boolean(this.filling) && this.frames.some((f) => !f.data && f.tries < 3); }
 
   show(i) {
     this.at = Math.max(0, Math.min(this.frames.length - 1, i));
@@ -247,27 +299,34 @@ export class Loop {
   /** The frame on screen first, then every eighth, fourth, second and last, newest to oldest. */
   *order() {
     yield this.at;
-    if (!this.filling) return;
+    if (!this.filling && !this.ahead) return;
     for (const gap of [8, 4, 2, 1]) for (let i = this.frames.length - 1; i >= 0; i -= gap) yield i;
   }
 
+  /** Load what comes next, with no more than `atOnce` requests at a time to each server. */
   pump() {
-    if (!this.plan || !this.frames.length) return;
+    const { plan, frames } = this;
+    if (!plan || !frames.length) return;
+    const count = (test) => frames.filter(test).length, server = plan.server ?? (() => '');
     for (const i of this.order()) {
-      if (this.frames.filter((f) => f.busy).length >= this.plan.atOnce) return;
-      const f = this.frames[i];
-      if (!f.data && !f.busy && f.tries < 3) this.load(f);
+      const f = frames[i];
+      if (i !== this.at && !this.filling && count((g) => g.busy || g.data || g.tries) >= ENOUGH) return;
+      if (f.data || f.busy || f.resting || f.tries === 3) continue;
+      if (count((g) => g.busy && server(g.t) === server(f.t)) < plan.atOnce) this.load(f);
     }
   }
 
   async load(frame) {
-    const { control, plan } = this;
+    const { control, plan, ready } = this;
     frame.busy = true;
     try {
-      frame.data = await plan.load(frame.t, control.signal);
+      frame.data = await ((!frame.tries && ready.get(frame.t)) || plan.load(frame.t, control.signal));
+      if (ready.size < ENOUGH + 2) ready.set(frame.t, frame.data);
     } catch (error) {
       if (control.signal.aborted) return;
       frame.tries++;
+      frame.resting = true; // a busy server is not helped by asking again at once
+      setTimeout(() => { frame.resting = false; this.pump(); }, 800 * frame.tries);
       console.warn('Loop frame failed to load:', error);
     }
     frame.busy = false;
