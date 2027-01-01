@@ -2,7 +2,7 @@
 // of times; frames load newest first, then coarse to fine so it can play early.
 
 import { latOf, lonOf } from './grids.js';
-import { thrifty } from './net.js';
+import { getJson, getText, insist, thrifty } from './net.js';
 import { radar as colours } from './scales.js';
 
 const MIN = 60e3, HOUR = 60 * MIN;
@@ -82,12 +82,34 @@ function pixels(w, h, fn) {
 
 // ---------------------------------------------------------------- fetching
 
-async function picture(url, signal) {
-  const r = await fetch(url, { signal: AbortSignal.any([signal, AbortSignal.timeout(30e3)]) }), { host } = new URL(url);
-  if (!r.ok) throw new Error(`${r.status} from ${host}`);
-  const blob = await r.blob();
-  if (!blob.type.startsWith('image/')) throw new Error(`No picture from ${host}`); // some servers send an error as text and call it a success
-  return blob;
+const LIMIT = 30e3;
+
+/** Get a picture. When no reply comes, this asks a second time. Whatever else goes wrong is for the loop to deal with. */
+function picture(url, signal) {
+  const { host } = new URL(url);
+  return insist(async (over, heard) => {
+    try {
+      const r = await fetch(url, { signal: over });
+      if (!r.ok) throw new Error(`${r.status} from ${host}`);
+      heard();
+      const blob = await r.blob();
+      if (!blob.type.startsWith('image/')) throw new Error(`No picture from ${host}`); // some servers send an error as text and call it a success
+      return blob;
+    } catch (error) { throw Object.assign(error, { final: true }); }
+  }, { tries: 2, limit: LIMIT, signal, from: host });
+}
+
+const LATE = 2000;
+
+/**
+ * Wait for something that was asked for ahead, at the time `since`. It may be stuck on its way, so once it is
+ * late, whoever waits for it gets a request of their own, and the first of the two to arrive will do.
+ */
+function orAnew(early, since, signal, anew) {
+  let here = false;
+  const first = Promise.resolve(early).finally(() => { here = true; });
+  const late = new Promise((done) => { setTimeout(done, since + LATE - performance.now()); });
+  return Promise.race([first, late.then(() => (here || signal.aborted ? first : anew()))]);
 }
 
 const EARTH = 20037508.342789;
@@ -143,9 +165,7 @@ function usRadar({ view, w, h, end, hours }) {
 
 /** Everywhere else: RainViewer's worldwide mosaic, which goes back two hours. */
 async function worldRadar({ view, w, h }) {
-  const r = await fetch('https://api.rainviewer.com/public/weather-maps.json', { signal: AbortSignal.timeout(15e3) });
-  if (!r.ok) throw new Error(`${r.status} from RainViewer`);
-  const { host, radar } = await r.json();
+  const { host, radar } = await getJson('https://api.rainviewer.com/public/weather-maps.json', { limit: LIMIT });
   const paths = new Map(radar.past.map((f) => [f.time * 1000, f.path]));
   const z = Math.max(0, Math.min(7, Math.round(Math.log2(w / (view.x1 - view.x0) / 256)))), n = 2 ** z;
   const tiles = [];
@@ -172,7 +192,7 @@ async function satellite({ view, w, h, end, hours }) {
   const layer = lon < -105 ? 'GOES-West_ABI_GeoColor' : 'GOES-East_ABI_GeoColor';
   const from = floorTo(end - hours * HOUR, 10 * MIN);
   // Newest pictures appear 30 to 80 minutes late, so look a little further back than asked.
-  const list = await (await fetch(`https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/1.0.0/${layer}/default/GoogleMapsCompatible_Level7/all/${iso(from - 90 * MIN)}--${iso(end)}.xml`, { signal: AbortSignal.timeout(20e3) })).text();
+  const list = await getText(`https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/1.0.0/${layer}/default/GoogleMapsCompatible_Level7/all/${iso(from - 90 * MIN)}--${iso(end)}.xml`, { limit: LIMIT });
   const spans = /<Domain>([^<]*)<\/Domain>/.exec(list)?.[1].split(',') ?? [];
   const all = spans.flatMap((s) => {
     const [a, b = a] = s.split('/');
@@ -209,12 +229,12 @@ export class Loop {
     Object.assign(this, { overlay, onChange, frames: [], at: 0, key: '', plans: {} });
   }
 
-  /** The plan for `q`, with the pictures that are here already in `ready`. The last one for each layer is kept, for when someone comes back to it. */
+  /** The plan for `q`, with the pictures that are here already in `ready`, or null where there is none. The last plan for each layer is kept, for when someone comes back to it. */
   planned(q) {
     const key = keyOf(q), last = this.plans[q.layer];
     if (last?.key === key) return last;
     last?.control.abort();
-    const mine = this.plans[q.layer] = { key, control: new AbortController(), ready: new Map(), plan: planFor(q) };
+    const mine = this.plans[q.layer] = { key, control: new AbortController(), ready: new Map(), since: performance.now(), plan: planFor(q) };
     mine.plan.catch(() => this.forget(q, mine));
     return mine;
   }
@@ -252,11 +272,11 @@ export class Loop {
     const have = new Map(same && was.view === q.view && was.w === q.w && was.h === q.h ? frames.map((f) => [f.t, f.data]) : []);
     const filling = this.filling && same;
     this.close();
-    const control = this.control = new AbortController(), { plan: coming, ready } = this.planned(q);
-    Object.assign(this, { key, q, filling, ready, loading: true });
+    const control = this.control = new AbortController(), { plan: coming, ready, since } = this.planned(q);
+    Object.assign(this, { key, q, filling, ready, since, loading: true });
     this.onChange();
     try {
-      const plan = await coming;
+      const plan = await orAnew(coming, since, control.signal, () => planFor(q));
       if (control.signal.aborted) return;
       this.plan = plan;
       this.frames = plan.times.map((t) => ({ t, data: have.get(t) ?? null, tries: 0 }));
@@ -317,11 +337,11 @@ export class Loop {
   }
 
   async load(frame) {
-    const { control, plan, ready } = this;
+    const { control, plan, ready, since } = this, early = !frame.tries && ready.has(frame.t), anew = () => plan.load(frame.t, control.signal);
     frame.busy = true;
     try {
-      frame.data = await ((!frame.tries && ready.get(frame.t)) || plan.load(frame.t, control.signal));
-      if (ready.size < ENOUGH + 2) ready.set(frame.t, frame.data);
+      frame.data = await (early ? orAnew(ready.get(frame.t), since, control.signal, anew) : anew());
+      if (ready.has(frame.t) || ready.size < ENOUGH + 2) ready.set(frame.t, frame.data);
     } catch (error) {
       if (control.signal.aborted) return;
       frame.tries++;

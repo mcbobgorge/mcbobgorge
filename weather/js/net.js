@@ -35,7 +35,7 @@ function refusal(status, host) {
   return Object.assign(new Error(`${status} from ${host}`), { status, final: status < 500 && status !== 429 });
 }
 
-function getText(url, options) {
+export function getText(url, options) {
   const { host } = new URL(url);
   return insist(async (signal, heard) => {
     const r = await fetch(url, { signal });
