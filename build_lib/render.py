@@ -8,9 +8,11 @@ import re
 from pathlib import Path
 from string import Template
 
-TEMPLATES = Path(__file__).resolve().parent.parent / "templates"
+ROOT = Path(__file__).resolve().parent.parent
+TEMPLATES = ROOT / "templates"
 
 import posts as posts_lib  # noqa: E402
+import images  # noqa: E402
 
 
 def _tpl(name: str) -> Template:
@@ -429,7 +431,12 @@ def age_today(today: datetime.date | None = None) -> int:
 def render_about_page() -> str:
     """The About page states Nate's age; the build fills it in and inline JS
     keeps a cached copy correct after his birthday."""
-    return _tpl("about.html").substitute(age=age_today())
+    pond = images.picture(
+        'class="pond" src="wooding-pond.jpg" alt="The Wooding Pond sign"',
+        images.responsive(ROOT / "wooding-pond.jpg", "wooding-pond.jpg"),
+        images.POND_SIZES,
+    )
+    return _tpl("about.html").substitute(age=age_today(), pond=pond)
 
 
 def render_data_page(reviews) -> str:
@@ -467,7 +474,7 @@ def render_post_page(p) -> str:
         long_date=p.long_date,
         subtitle_html=f'  <p class="post-subtitle">{html.escape(p.subtitle, quote=False)}</p>\n' if p.subtitle else "",
         image=p.image or "wooding-pond.jpg",
-        body=posts_lib.body_html(p.body),
+        body=posts_lib.body_html(p.body, photo=lambda src: images.responsive(ROOT / "blog" / src, src)),
     )
 
 
