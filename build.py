@@ -8,6 +8,8 @@ water ranking, canonical to best-coconut-water.html), coconut-water.html, feed.x
 sitemap.xml, about.html, and copies style.css.
 Exits non-zero with a clear message if validation fails.
 """
+import hashlib
+import json
 import shutil
 import sys
 import tomllib
@@ -111,6 +113,18 @@ def stage(out_dir: Path, reviews, brands, posts) -> None:
     # Nate's weather map at /weather (noindex, not linked, not in the sitemap).
     if (ROOT / "weather").exists():
         shutil.copytree(ROOT / "weather", out_dir / "weather", ignore=shutil.ignore_patterns("README.md"))
+        list_weather_files(out_dir / "weather")
+
+
+def list_weather_files(folder: Path) -> None:
+    """Write files.json: every file of the weather page with its SHA-256. With it, weather/sw.js can tell
+    when a phone has the whole of a new version, and opens the page from the phone until then."""
+    files = {
+        path.relative_to(folder).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest()
+        for path in sorted(folder.rglob("*"))
+        if path.is_file() and path.name != "sw.js" and not path.name.startswith(".")
+    }
+    (folder / "files.json").write_text(json.dumps(files, indent=1) + "\n", encoding="utf-8")
 
 
 def main() -> int:

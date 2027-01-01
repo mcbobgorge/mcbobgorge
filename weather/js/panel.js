@@ -2,7 +2,8 @@
 // along the clock is drawn inside the time strip, so it scrolls with the map.
 
 import { HOUR, fromNow } from './clock.js';
-import { POINT_MODELS, accuracy, addRidgeWind, alerts, forecast, tides, waves } from './place.js';
+import { kept, thrifty } from './net.js';
+import { POINT_MODELS, accuracy, addRidgeWind, alerts, forecast, lastForecast, recentForecast, tides, waves } from './place.js';
 import { LAYERS, UNITS, compass, ticks } from './scales.js';
 
 const $ = (id) => document.getElementById(id);
@@ -30,6 +31,8 @@ function tinted(ramp, value, html, cls) {
   return `<td class="${cls}" style="background:rgb(${on(r)},${on(g)},${on(b)});color:${light ? '#111' : '#fff'}">${html}</td>`;
 }
 
+const pause = (ms) => new Promise((resolve) => { setTimeout(resolve, ms); });
+
 const icon = (name) => `<svg class="icon" aria-hidden="true"><use href="#${name}"/></svg>`;
 const arrow = (from) => `<svg class="arrow" style="transform:rotate(${Math.round(from + 180)}deg)" aria-hidden="true"><use href="#i-arrow"/></svg>`;
 
@@ -45,6 +48,8 @@ function sky(code, day) {
   if (code >= 1) return code === 1 ? [day ? 'i-sun' : 'i-moon', 'Mostly clear'] : [day ? 'i-partly' : 'i-partly-night', 'Partly cloudy'];
   return [day ? 'i-sun' : 'i-moon', 'Clear'];
 }
+
+const PATIENCE = 6000; // ms to wait for a slow network before showing a forecast that is half a day old or more
 
 const chartHeight = () => (matchMedia('(min-width: 900px)').matches ? 150 : 120); // px
 
@@ -70,41 +75,65 @@ export class Panel {
     $('tab-sea').hidden = true;
     if (this.tab === 'sea') this.tab = 'hourly';
     if (this.field === 'ridge') this.field = 'wind';
-    this.show(this.tab);
+    this.press();
     await this.load();
   }
 
-  /** Fetch the forecast, then the extras that may or may not apply here. */
+  /**
+   * Ask for the forecast, and at the same time for the extras that may or may not
+   * apply here. A forecast kept from an earlier visit is shown until the new one is in.
+   */
   async load() {
-    const { place } = this;
-    try {
-      const data = await forecast(place.lat, place.lon);
-      if (this.place !== place) return;
-      place.data = data;
-    } catch (error) {
-      if (this.place !== place) return;
-      if (!place.data) $('place-note').textContent = navigator.onLine === false ? 'You are offline, and this place was not saved.' : 'The forecast did not load. Close this and try again.';
-      return;
-    }
-    this.app.placeReady();
-    this.draw();
-    const { data } = place;
-    addRidgeWind(data, place.lat, place.lon).then((high) => { if (high && this.place === place && place.data === data) { data.high = true; this.draw(); } }, () => {});
-    alerts(place.lat, place.lon).then(
+    const { place } = this, { lat, lon } = place, here = () => this.place === place;
+    let shown, done = false;
+    const ready = new Promise((resolve) => { shown = resolve; });
+    const show = (data) => { place.data = data; this.app.placeReady(); this.draw(); shown(); };
+    const ridge = (data, get) => (data.rest ??= addRidgeWind(data, lat, lon, get).then((high) => { data.high = high; }, () => { data.rest = null; }));
+    let data = recentForecast(lat, lon);
+    if (data) show(data); else if (!place.data) this.draw();
+
+    alerts(lat, lon).then(
       (list) => { place.alerts = list; return false; },
       (error) => error.status !== 400 && error.status !== 404, // outside the US there is nothing to ask
-    ).then((failed) => {
-      if (this.place !== place) return;
+    ).then(async (failed) => {
+      await ready;
+      if (!here()) return;
       this.drawAlert();
       if (failed !== Boolean(place.noAlerts)) { place.noAlerts = failed; this.draw(); }
     });
-    waves(place.lat, place.lon).then(async (sea) => {
-      const tide = await tides(place.lat, place.lon).catch(() => null);
-      if (this.place !== place || !(sea || tide)) return;
+    waves(lat, lon).then(async (sea) => {
+      const tide = await tides(lat, lon).catch(() => null);
+      await ready;
+      if (!here() || !(sea || tide)) return;
       Object.assign(place, { sea, tide });
       $('tab-sea').hidden = false;
       if (this.tab === 'sea') this.show('sea');
     }, () => {});
+
+    if (!data) {
+      if (!place.data) {
+        lastForecast(lat, lon).then(async (old) => {
+          if (!old) return;
+          await Promise.all([ridge(old, kept), old.age > 12 * HOUR && pause(PATIENCE)]);
+          if (here() && !done) show(old);
+        }).catch(() => {}); // the new one is on its way
+      }
+      try { data = await forecast(lat, lon); } catch {
+        if (here() && !place.data) $('place-note').textContent = navigator.onLine === false ? 'You are offline, and this place was not saved.' : 'The forecast did not load. Close this and try again.';
+        return;
+      }
+      const rest = ridge(data);
+      if (place.data?.high) await Promise.race([rest, pause(2000)]); // that row is on screen already: replace the table as a whole
+      if (!here()) return;
+      done = true;
+      show(data);
+    }
+    if (data.high === undefined) {
+      await ridge(data);
+      if (!here() || place.data !== data) return;
+      if (data.high) this.draw();
+    }
+    if (!thrifty()) setTimeout(() => { if (here() && !document.hidden) this.loadAccuracy(); }, 2500); // it takes a few seconds, so have it ready
   }
 
   close() {
@@ -115,9 +144,13 @@ export class Panel {
 
   show(tab) {
     this.tab = tab;
-    for (const b of $('tabs').children) b.setAttribute('aria-pressed', b.dataset.tab === tab);
+    this.press();
     this.draw();
-    if (tab === 'accuracy') this.loadAccuracy();
+  }
+
+  press() {
+    for (const b of $('tabs').children) b.setAttribute('aria-pressed', b.dataset.tab === this.tab);
+    if (this.tab === 'accuracy') this.loadAccuracy();
   }
 
   /** The model the table shows: the map's, or the first one that covers this spot. */
@@ -336,7 +369,7 @@ export class Panel {
         this.table ? '' : readout,
         el('p', { class: 'fine' }, el('span', { id: 'readout-time' }), { rain: `${this.unit}, added up from now`, ridge: `${this.unit}, wind in open air at this height, as on an exposed summit` }[this.field] ?? this.unit));
     } else if (tab === 'accuracy') {
-      box.replaceChildren(place.accuracy ? this.accuracyTable(place.accuracy) : el('p', { class: 'fine' }, place.accuracyNote ?? 'Comparing the last few days of forecasts with a nearby weather station. This takes a few seconds.'));
+      box.replaceChildren(place.accuracy && this.data ? this.accuracyTable(place.accuracy) : el('p', { class: 'fine' }, place.accuracyNote ?? 'Comparing the last few days of forecasts with a nearby weather station. This takes a few seconds.'));
     } else if (tab === 'sea') {
       const { sea, tide } = place, { units } = app, temp = UNITS.temp[units.temp], bits = [];
       const water = sea?.water.find((x) => x !== null);
@@ -352,13 +385,16 @@ export class Panel {
 
   async loadAccuracy() {
     const { place } = this;
-    if (!place || place.accuracy || place.checking) return;
+    if (!place || place.checked || place.checking) return;
     place.checking = true;
+    place.accuracyNote = null;
     try {
       place.accuracy = await accuracy(place.lat, place.lon);
+      place.checked = true;
       if (!place.accuracy) place.accuracyNote = 'No weather station near here has enough readings to compare with.';
     } catch (error) {
-      place.accuracyNote = error.status === 404 ? 'This comparison uses US weather stations, so it is not available here.' : 'The station readings did not load. Open this tab again to retry.';
+      place.checked = error.status === 404;
+      place.accuracyNote = place.checked ? 'This comparison uses US weather stations, so it is not available here.' : 'The station readings did not load. Open this tab again to retry.';
     }
     place.checking = false;
     if (this.place === place && this.tab === 'accuracy') this.drawBelow();

@@ -3,7 +3,9 @@
 // Every grid answers one question: for a picture of W x H pixels covering a
 // piece of the map, which four grid points surround each pixel, and how much
 // does each count? The answer (a "lookup") depends only on the view, so it is
-// built once and reused for every hour of the forecast.
+// built once and reused for every hour of the forecast. Its `spots` say which
+// stretches of the file hold those grid points: `ranges` to read, `count` numbers,
+// put in place from number `at` on.
 
 const RAD = Math.PI / 180;
 
@@ -18,7 +20,14 @@ export const latOf = (y) => Math.atan(Math.sinh(Math.PI * (1 - 2 * y))) / RAD;
 
 /** A lookup with every pixel switched off (NaN weights stay NaN when sampled). */
 function emptyLookup(w, h) {
-  return { w, h, index: new Int32Array(w * h * 4), weight: new Float32Array(w * h * 4).fill(NaN), ranges: null };
+  return { w, h, index: new Int32Array(w * h * 4), weight: new Float32Array(w * h * 4).fill(NaN), spots: null, count: 0 };
+}
+
+/** One block of rows and columns. */
+function block(lookup, r0, r1, c0, c1) {
+  lookup.count = (r1 - r0) * (c1 - c0);
+  lookup.spots = [{ ranges: [{ start: r0, end: r1 }, { start: c0, end: c1 }], at: 0, count: lookup.count }];
+  return lookup;
 }
 
 /** Blend the four neighbours of every pixel. Missing data comes out as NaN. */
@@ -85,8 +94,7 @@ export class LatLonGrid {
         out.weight[k + 2] = fy * (1 - fx); out.weight[k + 3] = fy * fx;
       }
     }
-    out.ranges = [{ start: r0, end: r1 }, { start: c0, end: c1 }];
-    return out;
+    return block(out, r0, r1, c0, c1);
   }
 }
 
@@ -144,15 +152,15 @@ export class LambertGrid {
       out.weight[k] = (1 - fy) * (1 - fx); out.weight[k + 1] = (1 - fy) * fx;
       out.weight[k + 2] = fy * (1 - fx); out.weight[k + 3] = fy * fx;
     }
-    out.ranges = [{ start: r0, end: r1 }, { start: c0, end: c1 }];
-    return out;
+    return block(out, r0, r1, c0, c1);
   }
 }
 
 /**
  * ECMWF's own 9 km grid (O1280): rings of latitude from north to south, each
  * ring starting at Greenwich and holding fewer points towards the poles. The
- * file is one long list, so a view reads the whole band of rings it touches.
+ * file is one long list, so a view reads a stretch of each ring it touches, or two
+ * where it crosses Greenwich.
  */
 export class OctahedralGrid {
   constructor(lines) {
@@ -177,25 +185,37 @@ export class OctahedralGrid {
     const top = Math.max(0, Math.floor(ringOf(latOf(view.y0))));
     const bottom = Math.min(rings - 1, Math.floor(ringOf(latOf(view.y1))) + 1);
     if (bottom <= top) return out;
-    const start = this.ringStart(top), end = this.ringStart(bottom + 1);
     const turn = new Float64Array(w); // longitude as a fraction of a full turn from Greenwich
     for (let i = 0; i < w; i++) turn[i] = (((view.x0 + (view.x1 - view.x0) * (i + 0.5) / w - 0.5) % 1) + 1) % 1;
+    const around = view.x1 - view.x0 > 0.999, over = turn[w - 1] < turn[0]; // the view is as wide as the world, or crosses Greenwich
+    const first = [], at = []; // per ring: the stretch's first point, and where it is put
+    out.spots = [];
+    for (let r = top; r <= bottom; r++) {
+      const n = this.ringSize(r), from = around ? 0 : Math.floor(turn[0] * n) % n;
+      const count = around ? n : Math.min(n, Math.floor(turn[w - 1] * n) + 2 + (over ? n : 0) - from); // up to the neighbour right of the last pixel
+      first.push(from);
+      at.push(out.count);
+      for (const [start, end] of [[from, Math.min(n, from + count)], [0, from + count - n]]) {
+        if (end <= start) continue;
+        out.spots.push({ ranges: [{ start: 0, end: 1 }, { start: this.ringStart(r) + start, end: this.ringStart(r) + end }], at: out.count, count: end - start });
+        out.count += end - start;
+      }
+    }
     for (let j = 0, k = 0; j < h; j++) {
       const r = ringOf(latOf(view.y0 + (view.y1 - view.y0) * (j + 0.5) / h));
       const ra = Math.floor(r), fy = r - ra;
       if (ra < 0 || ra + 1 >= rings) { k += 4 * w; continue; }
       const na = this.ringSize(ra), nb = this.ringSize(ra + 1);
-      const sa = this.ringStart(ra) - start, sb = this.ringStart(ra + 1) - start;
+      const sa = at[ra - top], sb = at[ra + 1 - top], pa = na - first[ra - top], pb = nb - first[ra + 1 - top];
       for (let i = 0; i < w; i++, k += 4) {
         const xa = turn[i] * na, xb = turn[i] * nb;
         const ia = Math.floor(xa), ib = Math.floor(xb), fa = xa - ia, fb = xb - ib;
-        out.index[k] = sa + ia % na; out.index[k + 1] = sa + (ia + 1) % na;
-        out.index[k + 2] = sb + ib % nb; out.index[k + 3] = sb + (ib + 1) % nb;
+        out.index[k] = sa + (ia + pa) % na; out.index[k + 1] = sa + (ia + 1 + pa) % na;
+        out.index[k + 2] = sb + (ib + pb) % nb; out.index[k + 3] = sb + (ib + 1 + pb) % nb;
         out.weight[k] = (1 - fy) * (1 - fa); out.weight[k + 1] = (1 - fy) * fa;
         out.weight[k + 2] = fy * (1 - fb); out.weight[k + 3] = fy * fb;
       }
     }
-    out.ranges = [{ start: 0, end: 1 }, { start, end }];
     return out;
   }
 }

@@ -11,11 +11,35 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&amp;display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://openmeteo.s3.amazonaws.com" crossorigin>
+<link rel="preconnect" href="https://openmeteo.s3.us-west-2.amazonaws.com" crossorigin>
+<link rel="preconnect" href="https://openmeteo.s3.dualstack.us-west-2.amazonaws.com" crossorigin>
+<link rel="preconnect" href="https://api.open-meteo.com" crossorigin>
+<link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
 <link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css">
 <link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <script type="importmap">{"imports":{"@openmeteo/file-format-wasm":"./vendor/om/wasm/browser.js"}}</script>
 <script type="module" src="js/app.js"></script>
+<link rel="modulepreload" href="js/clock.js">
+<link rel="modulepreload" href="js/data.js">
+<link rel="modulepreload" href="js/field.js">
+<link rel="modulepreload" href="js/files.js">
+<link rel="modulepreload" href="js/grids.js">
+<link rel="modulepreload" href="js/loops.js">
+<link rel="modulepreload" href="js/mapstyle.js">
+<link rel="modulepreload" href="js/net.js">
+<link rel="modulepreload" href="js/overlay.js">
+<link rel="modulepreload" href="js/panel.js">
+<link rel="modulepreload" href="js/particles.js">
+<link rel="modulepreload" href="js/place.js">
+<link rel="modulepreload" href="js/scales.js">
+<link rel="modulepreload" href="js/strip.js">
+<link rel="modulepreload" href="vendor/om/file-reader.js">
+<link rel="modulepreload" href="vendor/om/wasm/browser.js">
+<link rel="modulepreload" href="vendor/om/wasm/runtime.js">
+<link rel="modulepreload" href="vendor/maplibre/maplibre-gl.mjs">
+<link rel="preload" href="vendor/om/wasm/dist/om_file_format.wasm" as="fetch" type="application/wasm" crossorigin>
 </head>
 <body>
 <h1 class="sr">Weather map</h1>
@@ -122,7 +146,7 @@
   <p>Models smooth mountains away, so their ordinary wind number runs far too low on a summit. On a summit or ridge, the hourly table adds <b>Ridge</b>: the wind in open air at that height, which is closer to what an exposed spot gets. On the map, tap the words “Wind at the ground” to choose another height.</p>
   <h3>Limits</h3>
   <p>Rain in a column is what falls in the hour before it. Radar is measured, not forecast, and mountains block it. NWS blend, HRRR and smoke cover the US. Radar goes back years in the lower 48 states and two hours elsewhere. Satellite covers the Americas and goes back about three months.</p>
-  <p>HRRR and NWS blend maps are the most detailed and use the most data, about 1.5 MB for each hour you view on a phone. To stay light, ECMWF maps switch to a 25 km, 3-hour version while they play or when you zoom far out, then sharpen to the exact hour when you stop. Rain stays hourly.</p>
+  <p>So that the next hour or layer is there at once, this page loads what you may want next. On a phone that is 1 to 5 MB when you open it, and at most 15 MB in a visit, on top of what you look at. It loads far less ahead when the browser reports a slow connection or a data saver, but Safari reports neither. Zoomed out, maps take more data: a single hour of ECMWF, HRRR or NWS blend can be 1 to 2 MB. There, ECMWF maps start as a 25 km, 3-hour version, then sharpen to the exact hour when you stop. Rain stays hourly.</p>
   <p>For anything where being wrong is dangerous, check <a href="https://www.weather.gov/">weather.gov</a>.</p>
 </dialog>
 <noscript><p class="noscript">This map needs JavaScript.</p></noscript>

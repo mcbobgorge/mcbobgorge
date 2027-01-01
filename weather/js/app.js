@@ -1,14 +1,14 @@
-import { AttributionControl, Map as MapView, Marker } from '../vendor/maplibre/maplibre-gl.mjs';
 import { Clock, HOUR, fromNow } from './clock.js';
-import { MODELS, latSpanOf, timeline } from './data.js';
+import { MODELS, hoursOf, latSpanOf, timeline } from './data.js';
 import { Field } from './field.js';
 import { mercX, mercY } from './grids.js';
-import { Loop } from './loops.js';
+import { ENOUGH, Loop } from './loops.js';
 import { setInk, style } from './mapstyle.js';
+import { thrifty, warmUp } from './net.js';
 import { Overlay } from './overlay.js';
 import { Panel, el } from './panel.js';
 import { Particles } from './particles.js';
-import { distance, search } from './place.js';
+import { distance, forecast, search } from './place.js';
 import { LAYERS, LEVELS, UNITS, compass, ticks } from './scales.js';
 import { Strip } from './strip.js';
 
@@ -29,8 +29,9 @@ const link = new URLSearchParams(location.hash.slice(1));
 const numbers = (text) => (text ?? '').split(',').map(Number);
 const onEarth = (lat, lon) => Math.abs(lat) <= 85 && Math.abs(lon) <= 180; // false for anything that is not a number
 if (link.has('map')) {
-  const [zoom, lat, lon] = numbers(link.get('map'));
-  if (onEarth(lat, lon) && zoom >= 0 && zoom <= 22) state.view = { zoom, lat, lon };
+  const [zoom, lat, lon] = numbers(link.get('map')), { view } = state;
+  const same = Math.abs(zoom - view.zoom) < 0.006 && Math.abs(lat - view.lat) < 0.0006 && Math.abs(lon - view.lon) < 0.0006; // the address is rounded: this is where we left off
+  if (!same && onEarth(lat, lon) && zoom >= 0 && zoom <= 22) state.view = { zoom, lat, lon };
   state.place = null;
 }
 if (link.has('at')) {
@@ -65,9 +66,9 @@ let level = 0; // height of the wind map: an air pressure in hPa, or 0 for the g
 const observed = () => LAYERS[state.layer].observed === true;
 const height = () => (state.layer === 'wind' ? level : 0);
 
-/** The model behind the map: the chosen one, or the first that has this layer at all. */
-function mapModel() {
-  const has = (id) => MODELS[id].domain(state.layer, { level: height() }) !== null;
+/** The model behind a map: the chosen one, or the first that has this layer at all. */
+function mapModel(layer = state.layer, at = height()) {
+  const has = (id) => MODELS[id].domain(layer, { level: at }) !== null;
   return has(state.model) ? state.model : Object.keys(MODELS).find(has);
 }
 
@@ -103,15 +104,6 @@ const app = {
 
 // ---------------------------------------------------------------- pieces
 
-const map = new MapView({
-  container: 'map', style, center: [state.view.lon, state.view.lat], zoom: state.view.zoom, minZoom: 2, maxZoom: 12,
-  dragRotate: false, pitchWithRotate: false, touchPitch: false, attributionControl: false,
-});
-map.touchZoomRotate.disableRotation();
-map.keyboard.disableRotation();
-map.addControl(new AttributionControl({ compact: true, customAttribution: '<a href="https://open-meteo.com/">Open-Meteo</a>, ECMWF, NOAA, NASA, Iowa State, RainViewer' }), 'bottom-right');
-document.querySelector('.maplibregl-ctrl-attrib').classList.remove('maplibregl-compact-show'); // credits start folded behind their (i)
-
 let settle; // the wait for a finger that has stopped moving
 const strip = new Strip($('strip'), {
   onGrab: pause,
@@ -126,56 +118,75 @@ const strip = new Strip($('strip'), {
   },
 });
 const panel = new Panel(app);
-const pin = new Marker({ element: el('div', { class: 'pin' }, el('span')) });
-
-let overlay, field, loop, particles;
+const overlay = new Overlay(), loop = new Loop(overlay, onLoop), field = new Field(overlay, { onPaint, onStatus: onField, onCalm, early });
+const flag = el('div', { class: 'pin' }, el('span')); // marks the place, with what the map says there
+let map, pin, particles; // these take the longest to start, and the weather does not wait for them
+let gliding = false, held = false; // whether the map is on its way to a place, and a picture waits for it to get there
 let view = null; // the piece of the world that is loaded, a little larger than the screen
 
 // ---------------------------------------------------------------- keeping the map up to date
 
-/** Load a new piece of the world, unless the screen still fits inside the last one. */
-function frameView(force) {
-  const box = map.getContainer(), W = box.clientWidth, H = box.clientHeight;
-  if (!W || !H) return;
-  const zoom = map.getZoom(), centre = map.getCenter().wrap(), world = 512 * 2 ** zoom;
-  const x = mercX(centre.lng), y = mercY(centre.lat), dx = W / 2 / world, dy = H / 2 / world;
-  state.view = { lat: centre.lat, lon: centre.lng, zoom };
-  remember();
-  const fits = view && Math.abs(zoom - view.zoom) < 0.45 && x - dx >= view.x0 && x + dx <= view.x1 && y - dy >= view.y0 - 1e-9 && y + dy <= view.y1 + 1e-9;
-  if (fits && !force) return;
-  const roomy = 1.2, x0 = x - dx * roomy, x1 = x + dx * roomy, y0 = Math.max(0, y - dy * roomy), y1 = Math.min(1, y + dy * roomy);
+/** The piece of the world to load when the map is at `aim`, which is { lat, lon, zoom }. The one we have will do if the screen fits inside it. `roomy` is its size in screens. */
+function viewAt({ lat, lon, zoom }, had = null, roomy = 1.2) {
+  const { clientWidth: W, clientHeight: H } = $('map'), world = 512 * 2 ** zoom, x = mercX(lon), y = mercY(lat), dx = W / 2 / world, dy = H / 2 / world;
+  if (had && Math.abs(zoom - had.zoom) < 0.45 && x - dx >= had.x0 && x + dx <= had.x1 && y - dy >= had.y0 - 1e-9 && y + dy <= had.y1 + 1e-9) return had;
+  const x0 = x - dx * roomy, x1 = x + dx * roomy, y0 = Math.max(0, y - dy * roomy), y1 = Math.min(1, y + dy * roomy);
   const w = (x1 - x0) * world, h = (y1 - y0) * world; // in screen pixels
   const cell = Math.max(2, Math.sqrt(w * h / (phone.matches ? 130e3 : 300e3))), fine = Math.min(1, 1300 / Math.max(w, h));
-  view = {
+  return {
     x0, x1, y0, y1, zoom, key: [x0, x1, y0, y1].map((v) => v.toFixed(7)).join(),
     field: { w: Math.round(w / cell), h: Math.round(h / cell) }, photo: { w: Math.round(w * fine), h: Math.round(h * fine) },
   };
 }
 
+/** Load a new piece of the world if it takes one. `aim` is where the map is going to be, if it is on its way. */
+function frameView({ force = false, aim = null } = {}) {
+  const { clientWidth, clientHeight } = $('map');
+  if (!clientWidth || !clientHeight) return;
+  if (map && !aim) {
+    const { lat, lng } = map.getCenter().wrap();
+    state.view = { lat, lon: lng, zoom: map.getZoom() };
+    remember();
+  }
+  view = viewAt(aim ?? state.view, force ? null : view);
+}
+
+/** What the forecast map has to show, with a `change` or two. */
+const present = (change) => ({ layer: state.layer, level: height(), model: mapModel(), view, ...view.field, t: time, playing: false, quick: false, ...change });
+
+/** What the radar or satellite loop has to show. */
+const past = (layer) => ({ layer, view, ...view.photo, end: archive ?? Math.floor(Date.now() / 300e3) * 300e3, hours: state.hours });
+
+/** Nobody is waiting for anything: get the newest radar and satellite picture ready. */
+function onCalm() { for (const layer of ['radar', 'satellite']) loop.prepare(past(layer)); }
+
 /** Bring the map in line with the current layer, model, view and time. */
 function sync({ quick = false } = {}) {
-  if (!view || !overlay) return;
-  if (observed()) {
-    const end = archive ?? Math.floor(Date.now() / 300e3) * 300e3;
-    loop.open({ layer: state.layer, view, ...view.photo, end, hours: state.hours });
-  } else {
-    field.show({ layer: state.layer, level: height(), model: mapModel(), view, ...view.field, t: time, playing, quick });
-  }
+  if (!view) return;
+  if (observed()) loop.open(past(state.layer)); else field.show(present({ playing, quick }));
 }
+
+let measured = 0;
 
 /** The reach of the current model decides how long the timeline is. */
 async function measure() {
   if (observed() || !view) return;
-  const domain = MODELS[mapModel()].domain(state.layer, { span: latSpanOf(view), level: height() });
+  const domain = MODELS[mapModel()].domain(state.layer, { span: latSpanOf(view), level: height() }), turn = ++measured;
+  const reach = ({ end }) => {
+    if (end === lineEnd) return;
+    lineEnd = end;
+    if (!panel.strip().end) app.redrawStrip(); // a place's table has an end of its own
+  };
+  if (hoursOf(domain)?.whole) reach(hoursOf(domain)); // what we know already, until we know better
   try {
-    const { steps } = await timeline(domain), end = steps.at(-1).t;
-    if (end !== lineEnd) { lineEnd = end; app.redrawStrip(); }
+    const line = await timeline(domain);
+    if (turn === measured) reach(line);
   } catch { /* the map itself reports loading trouble */ }
 }
 
 // ---------------------------------------------------------------- words around the map
 
-let trouble = null;
+let trouble = null, mapless = false;
 
 function say(text, { busy = false, retry = null } = {}) {
   $('status').replaceChildren(text, ...(retry ? [' ', el('button', { type: 'button', onclick: retry }, 'Try again')] : []));
@@ -183,6 +194,7 @@ function say(text, { busy = false, retry = null } = {}) {
 }
 
 function notice(text, action) {
+  if (mapless) { text = 'The base map did not load.'; action = { label: 'Try again', run: () => location.reload() }; }
   $('notice').hidden = !text;
   $('notice').replaceChildren(text ?? '', ...(action ? [el('button', { type: 'button', onclick: action.run }, action.label)] : []));
 }
@@ -190,7 +202,7 @@ function notice(text, action) {
 function showTime() {
   const { clock } = app;
   if (observed()) {
-    const t = loop?.time;
+    const t = loop.time;
     $('time').textContent = t ? `${clock.date(t)}, ${clock.minute(t)}${clock.suffix(t)}` : LAYERS[state.layer].name;
   } else {
     const t = Math.round(time / HOUR) * HOUR;
@@ -203,15 +215,15 @@ function onField(status) {
   trouble = status.error ?? null;
   const name = MODELS[mapModel()].name;
   if (trouble) return say('This hour did not load.', { retry: () => { field.retry(); sync(); } });
-  $('model-run').textContent = `${app.clock.hour(status.run)} run`;
+  $('model-run').textContent = `${Date.now() - status.run > 18 * HOUR ? `${app.clock.day(status.run)} ` : ''}${app.clock.hour(status.run)} run`;
   const past = time > status.end + HOUR / 2;
-  say(past ? `${name} maps end ${app.clock.day(status.end)} ${app.clock.hour(status.end)}` : status.waiting ? 'Loading' : time <= thisHour() ? 'Now' : cap(fromNow(time)), { busy: status.waiting });
+  say(past ? `${name} maps end ${app.clock.day(status.end)} ${app.clock.hour(status.end)}` : status.waiting && !status.near ? 'Loading' : time <= thisHour() ? 'Now' : cap(fromNow(time)), { busy: status.waiting });
 }
 
 const cap = (s) => s[0].toUpperCase() + s.slice(1);
 
 function onPaint(shown) {
-  particles.set(state.motion && shown.layer === 'wind' ? shown : null);
+  particles?.set(state.motion && shown.layer === 'wind' ? shown : null);
   labelPin();
   const seen = shown.a.value.some((v, i) => i % 97 === 0 && v === v);
   notice(seen ? null : shown.layer === 'waves' ? 'No sea in view.' : shown.layer === 'smoke' ? 'Smoke maps cover the US only.' : `${MODELS[mapModel()].name} covers the US only.`,
@@ -227,14 +239,14 @@ function onLoop() {
   const old = loop.time ? cap(fromNow(loop.time)) : '';
   if (error) { say(frames.length ? error.message : 'Nothing to show'); notice(frames.length ? null : error.message); } else {
     notice(null);
-    say(waiting ? 'Loading' : filling && loaded < frames.length ? `${old}. Loaded ${loaded} of ${frames.length}` : `${old}${plan?.short && state.hours > 2 ? '. Only 2 hours are kept outside the US' : ''}`, { busy: waiting || (filling && loaded < frames.length) });
+    say(waiting ? 'Loading' : filling && loaded < frames.length ? `${old}. Loaded ${loaded} of ${frames.length}` : `${old}${plan?.short && state.hours > 2 ? '. Only 2 hours are kept outside the US' : ''}`, { busy: waiting || loop.coming });
   }
   $('loop').setAttribute('aria-valuetext', loop.time ? app.clock.minute(loop.time) : '');
   showTime();
 }
 
 function labelPin() {
-  const { place } = state, text = pin.getElement().firstChild;
+  const { place } = state, text = flag.firstChild;
   if (!place || observed()) { text.textContent = ''; return; }
   const seen = field.read(place.lat, place.lon), layer = LAYERS[state.layer], data = panel.data;
   if (!seen) { text.textContent = ''; return; }
@@ -263,8 +275,9 @@ function drawLegend() {
   } }, layer.unit(units)) : el('span', {}, layer.unit(units));
   const heights = Object.entries(LEVELS).sort(([p], [q]) => (+p && +q ? q - p : p - q)); // the ground, then upwards
   const windAt = (at) => `Wind at ${Array.isArray(at) ? (units.size === 'US' ? `${at[0].toLocaleString('en-US')} ft` : `${at[1].toLocaleString('en-US')} m`) : at}`;
+  const ahead = () => field.offer(heights.map(([p]) => +p).filter((p) => p !== level).map((p) => present({ level: p, model: mapModel('wind', p) }))); // while the menu is open
   const name = state.layer !== 'wind' ? el('span', {}, layer.name) : el('label', { class: 'pick' }, windAt(LEVELS[level]),
-    el('select', { 'aria-label': 'Height of the wind map', onchange: (e) => setLevel(+e.target.value) }, ...heights.map(([p, at]) => el('option', { value: p, selected: +p === level }, windAt(at)))));
+    el('select', { 'aria-label': 'Height of the wind map', onpointerdown: ahead, onfocus: ahead, onchange: (e) => setLevel(+e.target.value) }, ...heights.map(([p, at]) => el('option', { value: p, selected: +p === level }, windAt(at)))));
   box.append(el('div', { class: 'title' }, name, unit), bar(layer.ramp), ...(layer.snow ? [bar(layer.snow)] : []),
     el('div', { class: 'marks' }, ...marks.map((v) => el('span', { style: `left:${((v - a) / (b - a) * 100).toFixed(1)}%` }, String(v)))));
 }
@@ -280,18 +293,18 @@ function drawModels() {
 // ---------------------------------------------------------------- choices
 
 /** White names and coastlines over dark pictures: satellite, and the strong winds higher up. */
-const ink = () => overlay && setInk(map, state.layer === 'satellite' || height() > 0);
+const ink = () => overlay.source && setInk(map, state.layer === 'satellite' || height() > 0);
 
 function setLayer(layer) {
   pause();
   state.layer = layer;
   for (const b of $('layers').children) {
     b.setAttribute('aria-pressed', b.dataset.layer === layer);
-    if (b.dataset.layer === layer) $('layers').scrollTo({ left: b.offsetLeft - ($('layers').clientWidth - b.offsetWidth) / 2, behavior: overlay ? 'smooth' : 'auto' });
+    if (b.dataset.layer === layer) $('layers').scrollTo({ left: b.offsetLeft - ($('layers').clientWidth - b.offsetWidth) / 2, behavior: map ? 'smooth' : 'auto' });
   }
-  overlay?.clear();
+  field.wipe();
   notice(null);
-  if (observed()) { field?.stop(); particles?.set(null); } else loop?.close();
+  if (observed()) { field.stop(); particles?.set(null); } else loop.close();
   ink();
   $('loopbar').hidden = !observed();
   $('strip').hidden = observed() && !state.place;
@@ -309,12 +322,12 @@ function setLayer(layer) {
 function setModel(model) {
   pause();
   state.model = model;
-  overlay.clear();
+  field.wipe();
   notice(null);
   drawModels();
   measure();
-  panel.draw();
   sync();
+  requestAnimationFrame(() => setTimeout(() => panel.draw())); // the map first: a table takes longer to draw
   remember();
 }
 
@@ -322,7 +335,7 @@ function setLevel(pressure) {
   pause();
   level = pressure;
   ink();
-  overlay.clear();
+  field.wipe();
   drawLegend();
   drawModels();
   measure();
@@ -371,7 +384,7 @@ function tick(now) {
   if (!playing) return;
   ticking = requestAnimationFrame(tick);
   if (observed()) {
-    if (now - last < hold || loop.loaded < Math.min(6, loop.frames.length)) return;
+    if (now - last < hold || loop.loaded < Math.min(ENOUGH, loop.frames.length)) return;
     last = now;
     loop.next();
     hold = loop.at === loop.frames.length - 1 ? 1100 : state.hours > 2 ? 75 : 130;
@@ -390,7 +403,7 @@ const label = (lat, lon) => `${lat.toFixed(3)}, ${lon.toFixed(3)}`;
 
 function openPlace(place) {
   state.place = { name: place.name, lat: place.lat, lon: place.lon };
-  pin.setLngLat([place.lon, place.lat]).addTo(map);
+  pin?.setLngLat([place.lon, place.lat]).addTo(map);
   $('strip').hidden = false;
   drawModels();
   drawStar();
@@ -401,7 +414,7 @@ function openPlace(place) {
 
 function closePlace() {
   state.place = null;
-  pin.remove();
+  pin?.remove();
   app.clock = new Clock();
   app.start = thisHour();
   panel.close();
@@ -411,24 +424,58 @@ function closePlace() {
   remember();
 }
 
+let owed = false; // whether to look at the pin again when the map is at rest
+
 function keepPinVisible() {
-  if (!state.place) return;
-  if (!pinInView()) map.easeTo({ center: [state.place.lon, state.place.lat], offset: [0, (roof() - 20) / 2], duration: 350 });
+  if (!state.place || !map || pinInView()) return;
+  if (map.isMoving()) { owed = true; return; } // it may be on its way there
+  map.easeTo({ center: [state.place.lon, state.place.lat], offset: [0, (roof() - 20) / 2], duration: 350 });
 }
 
 const roof = () => document.querySelector('.top').offsetHeight + 40; // the search box and layer buttons, and room for the pin's label
 
 function pinInView() {
-  if (!state.place) return false;
+  if (!state.place || !map) return false;
   const { x, y } = map.project([state.place.lon, state.place.lat]), { clientWidth, clientHeight } = map.getContainer();
   return x > 24 && x < clientWidth - 24 && y > roof() && y < clientHeight - 20;
 }
 
-/** Go to a place from the search box: far ones at once, near ones with a glide. */
-function visit(place) {
-  const camera = { center: [place.lon, place.lat], zoom: Math.max(map.getZoom(), 7.5) }, { lat, lng } = map.getCenter();
-  if (distance(lat, lng, place.lat, place.lon) > 800) map.jumpTo(camera); else map.easeTo({ ...camera, duration: 700 });
-  openPlace(place);
+const aimAt = ({ lat, lon }) => ({ lat, lon, zoom: Math.max(state.view.zoom, 7.5) });
+
+/** How much of the screen a piece of the world fills right now. */
+function filled({ x0, x1, y0, y1 }) {
+  const b = map.getBounds(), w = mercX(b.getWest()), e = mercX(b.getEast()), n = mercY(b.getNorth()), s = mercY(b.getSouth());
+  return Math.max(0, Math.min(e, x1) - Math.max(w, x0)) * Math.max(0, Math.min(s, y1) - Math.max(n, y0));
+}
+
+/** While the map glides to another place, what is on screen stays until the picture for there fills more of it. */
+function early() {
+  const { shown } = field;
+  return held = gliding && Boolean(shown) && shown.view !== view && filled(view) < filled(shown.view);
+}
+
+let aiming;
+
+/** Someone may choose this place next: its forecast can be on its way, and its map too. */
+function expect(place, wait) {
+  clearTimeout(aiming);
+  if (!thrifty()) aiming = setTimeout(() => {
+    forecast(place.lat, place.lon).catch(() => {});
+    if (view && !observed()) field.offer([present({ view: viewAt(aimAt(place), null, 1.5), w: 120, h: 120 })]); // a coarse picture brings the same numbers, and how tall the map will be depends on the forecast
+  }, wait);
+}
+
+/** Go to a place from the search box: far ones at once, near ones with a glide, during which the map there is loading already. */
+async function visit(place) {
+  clearTimeout(aiming);
+  openPlace(place); // first, because it takes room from the map
+  if (!await started) return;
+  const aim = aimAt(place), camera = { center: [aim.lon, aim.lat], zoom: aim.zoom }, { lat, lng } = map.getCenter();
+  if (distance(lat, lng, aim.lat, aim.lon) > 800) return map.jumpTo(camera);
+  map.easeTo({ ...camera, duration: 700 });
+  gliding = map.isMoving();
+  frameView({ aim });
+  sync();
 }
 
 /** Name a tapped spot after the label under the finger, the peak it is on, or the nearest town. */
@@ -470,7 +517,7 @@ function offer(groups) {
   const detail = (p) => [p.detail, p.height ? `${Math.round(size.heightOf(p.height)).toLocaleString('en-US')} ${size.height}` : ''].filter(Boolean).join(' · ');
   list.replaceChildren(...groups.flatMap(({ head, items }) => (items.length ? [
     ...(head ? [el('li', { class: 'head' }, head)] : []),
-    ...items.map((p) => el('li', {}, el('button', { type: 'button', onclick: () => { hideResults(); box.value = ''; visit(p); } }, p.name, detail(p) ? el('small', {}, detail(p)) : null))),
+    ...items.map((p) => el('li', {}, el('button', { type: 'button', onclick: () => { hideResults(); box.value = ''; visit(p); }, onpointerenter: (e) => expect(p, e.pointerType === 'mouse' ? 60 : 0), onfocus: () => expect(p, 200) }, p.name, detail(p) ? el('small', {}, detail(p)) : null))),
   ] : [])));
   list.hidden = !list.children.length;
 }
@@ -481,10 +528,10 @@ async function find() {
   const text = box.value.trim(), turn = ++asked;
   if (text.length < 2) return offer([{ head: 'Saved places', items: state.places }]);
   let items;
-  try { items = await search(text, map.getCenter().wrap()); } catch { items = null; }
+  try { items = await search(text, state.view); } catch { items = null; }
   if (turn !== asked) return;
   offer([{ items: items ?? [] }]);
-  if (!items?.length) {
+  if (items?.length) expect(items[0], 300); else {
     list.replaceChildren(el('li', { class: 'head' }, items ? `Nothing found for "${text}". Try a town, a peak, or coordinates.` : 'Search is not answering. Check your connection.'));
     list.hidden = false;
   }
@@ -522,11 +569,20 @@ $('locate').onclick = () => {
 
 $('layers').append(...Object.entries(LAYERS).map(([key, layer]) => {
   const b = el('button', { type: 'button', 'aria-pressed': key === state.layer, onclick: () => key !== state.layer && setLayer(key) }, layer.name);
+  b.onpointerenter = (e) => { // a head start
+    if (!view || key === state.layer) return;
+    if (layer.observed) return loop.prepare(past(key));
+    clearTimeout(aiming);
+    aiming = setTimeout(() => field.offer([present({ layer: key, level: 0, model: mapModel(key, 0) })]), e.pointerType === 'mouse' ? 50 : 0);
+  };
+  b.onpointerleave = () => clearTimeout(aiming); // the mouse was only passing
+  b.onpointercancel = () => field.offer([]); // the finger is scrolling the buttons
   b.dataset.layer = key;
   return b;
 }));
 $('play').onclick = () => (playing ? pause() : play());
 $('model').onchange = (e) => setModel(e.target.value);
+$('model').onpointerdown = $('model').onfocus = () => view && !observed() && field.offer(Object.keys(MODELS).filter((id) => id !== mapModel()).map((id) => present({ model: id }))); // while the menu is open
 
 $('loop').oninput = (e) => { pause(); loop.fill(); loop.show(+e.target.value); };
 $('loop-hours').append(...[2, 12, 24].map((h) => el('button', { type: 'button', onclick: () => { state.hours = h; drawLoopBar(); sync(); remember(); } }, `${h} hours`)));
@@ -553,7 +609,7 @@ function drawSettings() {
     ...pick('Temperature', [['F', '°F'], ['C', '°C']], units.temp, (v) => setUnit('temp', v)),
     ...pick('Wind', Object.keys(UNITS.wind).map((k) => [k, k]), units.wind, (v) => setUnit('wind', v)),
     ...pick('Rain, snow, height', [['US', 'inches, feet'], ['metric', 'mm, cm, m']], units.size, (v) => setUnit('size', v)),
-    ...pick('Moving wind lines', [[true, 'On'], [false, 'Off']], state.motion, (v) => { state.motion = v; drawSettings(); particles.set(v && state.layer === 'wind' ? field.shown : null); remember(); }),
+    ...pick('Moving wind lines', [[true, 'On'], [false, 'Off']], state.motion, (v) => { state.motion = v; drawSettings(); particles?.set(v && state.layer === 'wind' ? field.shown : null); remember(); }),
   );
 }
 $('open-settings').onclick = () => { drawSettings(); $('settings').showModal(); };
@@ -565,32 +621,62 @@ document.addEventListener('keydown', (e) => {
   if (playing) pause(); else play();
 });
 
-// ---------------------------------------------------------------- start
+// ---------------------------------------------------------------- the base map
 
-map.on('style.load', () => {
-  overlay = new Overlay(map);
-  field = new Field(overlay, { onPaint, onStatus: onField });
-  loop = new Loop(overlay, onLoop);
-  particles = new Particles(map);
-  setLayer(state.layer);
-  if (state.place) openPlace(state.place);
-});
-let pinSeen = false;
-map.on('moveend', () => { frameView(); sync(); pinSeen = pinInView(); });
-map.on('resize', () => { // the forecast below grew or shrank: keep the pin on screen if it was
-  if (pinSeen) requestAnimationFrame(keepPinVisible);
+/** Start the base map, put the weather on it, and follow its moves. */
+async function startMap() {
+  const { AttributionControl, Map: MapView, Marker } = await import('../vendor/maplibre/maplibre-gl.mjs');
+  map = new MapView({
+    container: 'map', style, center: [state.view.lon, state.view.lat], zoom: state.view.zoom, minZoom: 2, maxZoom: 12,
+    dragRotate: false, pitchWithRotate: false, touchPitch: false, attributionControl: false,
+  });
+  map.touchZoomRotate.disableRotation();
+  map.keyboard.disableRotation();
+  map.addControl(new AttributionControl({ compact: true, customAttribution: '<a href="https://open-meteo.com/">Open-Meteo</a>, ECMWF, NOAA, NASA, Iowa State, RainViewer' }), 'bottom-right');
+  document.querySelector('.maplibregl-ctrl-attrib').classList.remove('maplibregl-compact-show'); // credits start folded behind their (i)
+  pin = new Marker({ element: flag });
+  if (state.place) pin.setLngLat([state.place.lon, state.place.lat]).addTo(map);
+
+  map.on('style.load', () => {
+    overlay.attach(map);
+    particles = new Particles(map);
+    ink();
+    if (field.shown) onPaint(field.shown);
+  });
+  let pinSeen = false;
+  map.on('move', () => { if (held && !early()) field.refresh(); });
+  map.on('moveend', () => {
+    gliding = false;
+    frameView();
+    sync();
+    pinSeen = pinInView();
+    if (owed) requestAnimationFrame(keepPinVisible);
+    owed = false;
+  });
+  map.on('resize', () => { // the forecast below grew or shrank: keep the pin on screen if it was
+    if (pinSeen) requestAnimationFrame(keepPinVisible);
+    if (map.isMoving()) return; // what matters is where it ends
+    frameView();
+    sync();
+  });
+
+  let tap;
+  map.on('click', (e) => {
+    clearTimeout(tap);
+    const spot = nameSpot(e.point, e.lngLat.wrap());
+    forecast(spot.lat, spot.lon).catch(() => {}); // on its way while we wait
+    tap = setTimeout(() => openPlace(spot), 230); // unless it turns into a double tap
+  });
+  map.on('dblclick', () => clearTimeout(tap));
+  map.on('zoomstart', () => clearTimeout(tap));
   frameView();
   sync();
-});
+  return true;
+}
 
-let tap;
-map.on('click', (e) => {
-  clearTimeout(tap);
-  tap = setTimeout(() => openPlace(nameSpot(e.point, e.lngLat.wrap())), 230); // unless it turns into a double tap
-});
-map.on('dblclick', () => clearTimeout(tap));
-map.on('zoomstart', () => clearTimeout(tap));
+// ---------------------------------------------------------------- start
 
+for (const type of ['pointerdown', 'keydown', 'wheel']) addEventListener(type, () => warmUp(), { capture: true, passive: true });
 phone.addEventListener('change', () => app.redrawStrip());
 
 /** Coming back to the page after a while: move "now" along and look for newer runs. */
@@ -606,14 +692,36 @@ document.addEventListener('visibilitychange', () => {
   sync();
 });
 
-frameView(true);
 drawLoopBar();
 app.redrawStrip();
-showTime();
+setLayer(state.layer);
+if (state.place) openPlace(state.place); // this decides how much room is left for the map
+frameView({ force: true });
+measure();
+sync();
+const started = startMap().catch((error) => { // no connection, most likely: the forecasts below the map still work
+  console.warn('The base map did not load:', error);
+  mapless = true;
+  notice();
+  return false;
+});
+
+// ---------------------------------------------------------------- the copy on this device
 
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
-  navigator.serviceWorker.register('sw.js');
-  navigator.serviceWorker.ready.then(({ active }) => setTimeout(() => { // by then the page has loaded everything it needs
-    active.postMessage([location.href, ...performance.getEntriesByType('resource').map((e) => e.name)]);
-  }, 4000));
+  const { serviceWorker } = navigator, renew = () => serviceWorker.ready.then(({ active }) => active.postMessage('renew'));
+  // Browsers look for a newer sw.js on their own, but only once the page has gone quiet, and a short visit may end before that.
+  serviceWorker.register('sw.js').then((here) => serviceWorker.controller && here.update()).catch(() => {});
+  if (serviceWorker.controller) renew();
+  serviceWorker.addEventListener('controllerchange', () => setTimeout(renew, 4000)); // sw.js is new here: let the page load everything it needs first
+  let touched = false;
+  for (const type of ['pointerdown', 'keydown', 'wheel']) addEventListener(type, () => { touched = true; }, { once: true, capture: true, passive: true });
+  serviceWorker.addEventListener('message', () => { // a newer version of this page has arrived: use it now if nobody has begun to use this one, or else next time
+    if (touched || performance.now() > 10e3) return;
+    try {
+      if (Date.now() - localStorage.getItem('weather-renewed') < HOUR) return;
+      localStorage.setItem('weather-renewed', Date.now());
+    } catch { return; }
+    location.reload();
+  });
 }
