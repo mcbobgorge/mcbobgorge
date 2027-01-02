@@ -1,18 +1,21 @@
+import { calendar } from './calendar.js';
 import { Clock, HOUR, fromNow } from './clock.js';
 import { MODELS, hoursOf, latSpanOf, timeline } from './data.js';
 import { Field } from './field.js';
 import { mercX, mercY } from './grids.js';
 import { ENOUGH, Loop } from './loops.js';
-import { setInk, style } from './mapstyle.js';
+import { style } from './mapstyle.js';
+import { hints, menu } from './menu.js';
 import { thrifty, warmUp } from './net.js';
 import { Overlay } from './overlay.js';
 import { Panel, el } from './panel.js';
 import { Particles } from './particles.js';
 import { distance, forecast, search } from './place.js';
 import { LAYERS, LEVELS, UNITS, compass, ticks } from './scales.js';
+import { startPainting, sun } from './sky.js';
 import { Strip } from './strip.js';
 
-const $ = (id) => document.getElementById(id);
+const $ = (id) => document.getElementById(id), house = document.querySelector('.app');
 const phone = matchMedia('(max-width: 899px)');
 const HOURS_PER_SECOND = 2.5; // how fast the forecast plays
 
@@ -82,7 +85,7 @@ const app = {
 
   redrawStrip() {
     const table = panel.strip();
-    strip.render({ start: app.start, end: lineEnd, clock: app.clock, px: phone.matches ? 14 : 18, group: 3, ...table });
+    strip.render({ start: app.start, end: lineEnd, clock: app.clock, px: phone.matches ? 14 : 18, group: 3, at: state.place ?? state.view, ...table });
     strip.root.classList.toggle('idle', observed());
   },
 
@@ -139,6 +142,8 @@ function viewAt({ lat, lon, zoom }, had = null, roomy = 1.2) {
   };
 }
 
+let dusk; // the wait before the timeline shows day and night for where the map is now
+
 /** Load a new piece of the world if it takes one. `aim` is where the map is going to be, if it is on its way. */
 function frameView({ force = false, aim = null } = {}) {
   const { clientWidth, clientHeight } = $('map');
@@ -147,6 +152,8 @@ function frameView({ force = false, aim = null } = {}) {
     const { lat, lng } = map.getCenter().wrap();
     state.view = { lat, lon: lng, zoom: map.getZoom() };
     remember();
+    clearTimeout(dusk);
+    dusk = setTimeout(() => { if (state.place) return; strip.shine(state.view); showTime(); }, 400);
   }
   view = viewAt(aim ?? state.view, force ? null : view);
 }
@@ -190,7 +197,7 @@ let trouble = null, mapless = false;
 
 function say(text, { busy = false, retry = null } = {}) {
   $('status').replaceChildren(text, ...(retry ? [' ', el('button', { type: 'button', onclick: retry }, 'Try again')] : []));
-  document.querySelector('.dock').classList.toggle('busy', busy);
+  house.classList.toggle('busy', busy);
 }
 
 function notice(text, action) {
@@ -199,16 +206,27 @@ function notice(text, action) {
   $('notice').replaceChildren(text ?? '', ...(action ? [el('button', { type: 'button', onclick: action.run }, action.label)] : []));
 }
 
+const [hourSign, dateSign, zoneSign] = ['b', 'i', 'i'].map((tag) => $('time').appendChild(el(tag)));
+
 function showTime() {
-  const { clock } = app;
-  if (observed()) {
-    const t = loop.time;
-    $('time').textContent = t ? `${clock.date(t)}, ${clock.minute(t)}${clock.suffix(t)}` : LAYERS[state.layer].name;
-  } else {
-    const t = Math.round(time / HOUR) * HOUR;
-    $('time').textContent = `${clock.date(t)}, ${clock.hour(t)}${clock.suffix(t)}`;
-  }
+  const { clock } = app, t = observed() ? loop.time : Math.round(time / HOUR) * HOUR;
+  hourSign.textContent = !t ? LAYERS[state.layer].name : observed() ? clock.minute(t) : clock.hour(t);
+  dateSign.textContent = t ? ` ${clock.date(t)}` : '';
+  zoneSign.textContent = t ? clock.suffix(t) : '';
+  lamps(t ?? time);
   panel.tick();
+}
+
+let lit = 0, evening;
+
+/** When it is night there at that hour, dusk falls on the house and its lamps go on, a moment after everything that matters has changed. */
+function lamps(t) {
+  evening = t;
+  lit ||= setTimeout(() => {
+    const { lat, lon } = state.place ?? state.view, { up, down } = sun(evening, lat, lon);
+    lit = 0;
+    house.classList.toggle('night', evening < up || evening > down);
+  }, 120);
 }
 
 function onField(status) {
@@ -236,6 +254,7 @@ function onLoop() {
   $('loop').max = Math.max(1, frames.length - 1);
   $('loop').value = at;
   $('loop').disabled = frames.length < 2;
+  $('loop').style.setProperty('--at', `${at / $('loop').max * 100}%`);
   const old = loop.time ? cap(fromNow(loop.time)) : '';
   if (error) { say(frames.length ? error.message : 'Nothing to show'); notice(frames.length ? null : error.message); } else {
     notice(null);
@@ -269,46 +288,51 @@ function drawLegend() {
   }
   const { units } = state, a = layer.of(from, units), b = layer.of(to, units);
   const slack = (b - a) / 200, marks = ticks(a, b).filter((v) => v >= a - slack && v <= b + slack);
-  const unit = layer.flip ? el('button', { type: 'button', title: 'Change units', onclick: () => {
+  const unit = layer.flip ? el('button', { type: 'button', 'data-tip': 'Change units', onclick: () => {
     const all = Object.keys(UNITS[layer.flip]);
     setUnit(layer.flip, all[(all.indexOf(units[layer.flip]) + 1) % all.length]);
   } }, layer.unit(units)) : el('span', {}, layer.unit(units));
-  const heights = Object.entries(LEVELS).sort(([p], [q]) => (+p && +q ? q - p : p - q)); // the ground, then upwards
-  const windAt = (at) => `Wind at ${Array.isArray(at) ? (units.size === 'US' ? `${at[0].toLocaleString('en-US')} ft` : `${at[1].toLocaleString('en-US')} m`) : at}`;
-  const ahead = () => field.offer(heights.map(([p]) => +p).filter((p) => p !== level).map((p) => present({ level: p, model: mapModel('wind', p) }))); // while the menu is open
-  const name = state.layer !== 'wind' ? el('span', {}, layer.name) : el('label', { class: 'pick' }, windAt(LEVELS[level]),
-    el('select', { 'aria-label': 'Height of the wind map', onpointerdown: ahead, onfocus: ahead, onchange: (e) => setLevel(+e.target.value) }, ...heights.map(([p, at]) => el('option', { value: p, selected: +p === level }, windAt(at)))));
+  let name = el('span', {}, layer.name);
+  if (state.layer === 'wind') {
+    const heights = Object.keys(LEVELS).map(Number).sort((p, q) => (p && q ? q - p : p - q)); // the ground, then upwards
+    const say = (at) => (Array.isArray(at) ? (units.size === 'US' ? `${at[0].toLocaleString('en-US')} ft` : `${at[1].toLocaleString('en-US')} m`) : at);
+    name = el('button', { type: 'button', class: 'pick', 'data-tip': 'Choose a height' }, `Wind at ${say(LEVELS[level])}`);
+    menu(name, {
+      label: 'Height of the wind map', kind: 'floors', pick: setLevel,
+      items: () => [...heights].reverse().map((p) => ({ value: p, name: cap(say(LEVELS[p])), on: p === level })), // like the buttons in a lift
+      ahead: () => field.offer(heights.filter((p) => p !== level).map((p) => present({ level: p, model: mapModel('wind', p) }))), // while the menu is open
+    });
+  }
   box.append(el('div', { class: 'title' }, name, unit), bar(layer.ramp), ...(layer.snow ? [bar(layer.snow)] : []),
     el('div', { class: 'marks' }, ...marks.map((v) => el('span', { style: `left:${((v - a) / (b - a) * 100).toFixed(1)}%` }, String(v)))));
 }
 
 function drawModels() {
-  const id = mapModel(), pick = $('model');
-  pick.replaceChildren(...Object.entries(MODELS).map(([key, m]) => el('option', { value: key, selected: key === (observed() ? state.model : id), disabled: !observed() && m.domain(state.layer, { level: height() }) === null }, `${m.name}: ${m.note}`)));
-  $('model-name').textContent = MODELS[observed() ? state.model : id].name;
+  $('model-name').textContent = MODELS[observed() ? state.model : mapModel()].name;
   if (observed()) $('model-run').textContent = 'for the table';
-  document.querySelector('.model').hidden = observed() && !state.place;
+  $('model').hidden = observed() && !state.place;
 }
 
-// ---------------------------------------------------------------- choices
+menu($('model'), {
+  label: 'Weather model', kind: 'models', pick: setModel,
+  items: () => Object.entries(MODELS).map(([key, m]) => ({ value: key, name: m.name, note: m.note, on: key === (observed() ? state.model : mapModel()), off: !observed() && m.domain(state.layer, { level: height() }) === null })),
+  ahead: () => view && !observed() && field.offer(Object.keys(MODELS).filter((id) => id !== mapModel()).map((id) => present({ model: id }))), // while the menu is open
+});
 
-/** White names and coastlines over dark pictures: satellite, and the strong winds higher up. */
-const ink = () => overlay.source && setInk(map, state.layer === 'satellite' || height() > 0);
+// ---------------------------------------------------------------- choices
 
 function setLayer(layer) {
   pause();
   state.layer = layer;
   for (const b of $('layers').children) {
     b.setAttribute('aria-pressed', b.dataset.layer === layer);
-    if (b.dataset.layer === layer) $('layers').scrollTo({ left: b.offsetLeft - ($('layers').clientWidth - b.offsetWidth) / 2, behavior: map ? 'smooth' : 'auto' });
+    if (b.dataset.layer === layer) $('layers').scrollTo({ left: b.offsetLeft - $('layers').offsetLeft - ($('layers').clientWidth - b.offsetWidth) / 2, behavior: map ? 'smooth' : 'auto' });
   }
   field.wipe();
   notice(null);
   if (observed()) { field.stop(); particles?.set(null); } else loop.close();
-  ink();
   $('loopbar').hidden = !observed();
   $('strip').hidden = observed() && !state.place;
-  $('loop-end').min = layer === 'satellite' ? new Date(Date.now() - 90 * 24 * HOUR).toISOString().slice(0, 11) + '00:00' : '2011-01-01T00:00';
   drawLegend();
   drawModels();
   labelPin();
@@ -334,7 +358,6 @@ function setModel(model) {
 function setLevel(pressure) {
   pause();
   level = pressure;
-  ink();
   field.wipe();
   drawLegend();
   drawModels();
@@ -429,15 +452,16 @@ let owed = false; // whether to look at the pin again when the map is at rest
 function keepPinVisible() {
   if (!state.place || !map || pinInView()) return;
   if (map.isMoving()) { owed = true; return; } // it may be on its way there
-  map.easeTo({ center: [state.place.lon, state.place.lat], offset: [0, (roof() - 20) / 2], duration: 350 });
+  map.easeTo({ center: [state.place.lon, state.place.lat], offset: [0, (roof() + floor() - map.getContainer().clientHeight) / 2], duration: 350 });
 }
 
-const roof = () => document.querySelector('.top').offsetHeight + 40; // the search box and layer buttons, and room for the pin's label
+const roof = () => document.querySelector('.top').offsetHeight + 76; // the search box and layer buttons, and room for the pin's sign
+const floor = () => (phone.matches && $('legend').offsetTop || map.getContainer().clientHeight - 8) - 12; // on a phone the scale would cover the pin
 
 function pinInView() {
   if (!state.place || !map) return false;
-  const { x, y } = map.project([state.place.lon, state.place.lat]), { clientWidth, clientHeight } = map.getContainer();
-  return x > 24 && x < clientWidth - 24 && y > roof() && y < clientHeight - 20;
+  const { x, y } = map.project([state.place.lon, state.place.lat]);
+  return x > 24 && x < map.getContainer().clientWidth - 24 && y > roof() && y < floor();
 }
 
 const aimAt = ({ lat, lon }) => ({ lat, lon, zoom: Math.max(state.view.zoom, 7.5) });
@@ -496,7 +520,7 @@ const same = (a, b) => Math.abs(a.lat - b.lat) < 0.005 && Math.abs(a.lon - b.lon
 function drawStar() {
   const on = state.places.some((p) => same(p, state.place));
   $('star').setAttribute('aria-pressed', on);
-  $('star').title = on ? 'Remove from saved places' : 'Save this place';
+  $('star').dataset.tip = on ? 'Remove from saved places' : 'Save this place';
 }
 
 $('star').onclick = () => {
@@ -568,7 +592,8 @@ $('locate').onclick = () => {
 // ---------------------------------------------------------------- controls
 
 $('layers').append(...Object.entries(LAYERS).map(([key, layer]) => {
-  const b = el('button', { type: 'button', 'aria-pressed': key === state.layer, onclick: () => key !== state.layer && setLayer(key) }, layer.name);
+  const b = el('button', { type: 'button', 'aria-pressed': key === state.layer, onclick: () => key !== state.layer && setLayer(key) });
+  b.innerHTML = `<svg aria-hidden="true"><use href="#l-${key}"/></svg><span>${layer.name}</span>`;
   b.onpointerenter = (e) => { // a head start
     if (!view || key === state.layer) return;
     if (layer.observed) return loop.prepare(past(key));
@@ -581,19 +606,15 @@ $('layers').append(...Object.entries(LAYERS).map(([key, layer]) => {
   return b;
 }));
 $('play').onclick = () => (playing ? pause() : play());
-$('model').onchange = (e) => setModel(e.target.value);
-$('model').onpointerdown = $('model').onfocus = () => view && !observed() && field.offer(Object.keys(MODELS).filter((id) => id !== mapModel()).map((id) => present({ model: id }))); // while the menu is open
 
 $('loop').oninput = (e) => { pause(); loop.fill(); loop.show(+e.target.value); };
 $('loop-hours').append(...[2, 12, 24].map((h) => el('button', { type: 'button', onclick: () => { state.hours = h; drawLoopBar(); sync(); remember(); } }, `${h} hours`)));
-$('loop-end').onclick = (e) => { try { e.target.showPicker(); } catch { /* phones open it on their own */ } };
-$('loop-end').onchange = (e) => {
-  const t = Date.parse(e.target.value); // read in this device's time zone
-  archive = t && t < Date.now() - 10 * 60e3 ? t : null;
-  drawLoopBar();
-  sync();
-};
-$('loop-now').onclick = () => { archive = null; $('loop-end').value = ''; drawLoopBar(); sync(); };
+const lookBack = (t) => { archive = t < Date.now() - 10 * 60e3 ? t : null; drawLoopBar(); sync(); };
+$('loop-date').onclick = () => calendar($('calendar'), {
+  at: archive ?? Date.now(), pick: lookBack,
+  first: state.layer === 'satellite' ? Date.now() - 90 * 24 * HOUR : Date.parse('2011-01-01T00:00'), // as far back as the archives go
+});
+$('loop-now').onclick = () => lookBack(Infinity);
 
 function drawLoopBar() {
   [...$('loop-hours').children].forEach((b, i) => b.setAttribute('aria-pressed', [2, 12, 24][i] === state.hours));
@@ -616,7 +637,7 @@ $('open-settings').onclick = () => { drawSettings(); $('settings').showModal(); 
 for (const dialog of document.querySelectorAll('dialog')) dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
 
 document.addEventListener('keydown', (e) => {
-  if (e.key !== ' ' || e.target.closest('input, select, button, a, dialog')) return;
+  if (e.key !== ' ' || e.target.closest('input, button, a, dialog')) return;
   e.preventDefault();
   if (playing) pause(); else play();
 });
@@ -630,6 +651,7 @@ async function startMap() {
     container: 'map', style, center: [state.view.lon, state.view.lat], zoom: state.view.zoom, minZoom: 2, maxZoom: 12,
     dragRotate: false, pitchWithRotate: false, touchPitch: false, attributionControl: false,
   });
+  overlay.begin(map);
   map.touchZoomRotate.disableRotation();
   map.keyboard.disableRotation();
   map.addControl(new AttributionControl({ compact: true, customAttribution: '<a href="https://open-meteo.com/">Open-Meteo</a>, ECMWF, NOAA, NASA, Iowa State, RainViewer' }), 'bottom-right');
@@ -639,8 +661,7 @@ async function startMap() {
 
   map.on('style.load', () => {
     overlay.attach(map);
-    particles = new Particles(map);
-    ink();
+    particles ??= new Particles(map);
     if (field.shown) onPaint(field.shown);
   });
   let pinSeen = false;
@@ -692,6 +713,8 @@ document.addEventListener('visibilitychange', () => {
   sync();
 });
 
+hints();
+overlay.first.then(startPainting);
 drawLoopBar();
 app.redrawStrip();
 setLayer(state.layer);

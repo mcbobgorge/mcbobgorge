@@ -41,7 +41,7 @@ export class Particles {
     const ratio = Math.min(2, devicePixelRatio || 1);
     Object.assign(this.canvas, { width: W * ratio, height: H * ratio });
     this.ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-    this.ctx.lineWidth = 1.2;
+    this.ctx.lineWidth = 1.5;
     this.ctx.lineCap = 'round';
     const zoom = this.map.getZoom(), world = 512 * 2 ** zoom, centre = this.map.getCenter().wrap();
     this.left = mercX(centre.lng) - W / 2 / world;
@@ -83,7 +83,7 @@ export class Particles {
     const { a, b, f, view, w, h } = flow;
     const kx = w / (view.x1 - view.x0), ky = h / (view.y1 - view.y0);
     const ox = (this.left - view.x0) * kx, oy = (this.top - view.y0) * ky, sx = kx / this.world, sy = ky / this.world;
-    const dark = new Path2D(), light = new Path2D();
+    const slow = new Path2D(), brisk = new Path2D(), strong = new Path2D();
     for (let i = 0; i < this.n; i++) {
       if (age[i] === 0) { this.drop(i); continue; }
       age[i]--;
@@ -94,15 +94,12 @@ export class Particles {
       if (b) { u += (b.u[k] - u) * f; v += (b.v[k] - v) * f; }
       if (u !== u) { age[i] = 0; continue; }
       const nx = x[i] + u * pace, ny = y[i] - v * pace;
-      const path = u * u + v * v > 125 ? light : dark; // 11 m/s, 25 mph: where the colours turn dark
+      const speed = u * u + v * v, path = speed < 125 ? slow : speed < 620 ? brisk : strong; // 11 and 25 m/s: where the map turns from blue to red, and then to gold
       path.moveTo(x[i], y[i]);
       path.lineTo(nx, ny);
       x[i] = nx; y[i] = ny;
       if (nx < 0 || ny < 0 || nx > W || ny > H) age[i] = 0;
     }
-    ctx.strokeStyle = 'rgba(24,44,74,.62)';
-    ctx.stroke(dark);
-    ctx.strokeStyle = 'rgba(255,255,255,.9)';
-    ctx.stroke(light);
+    for (const [path, ink] of [[slow, 'rgba(176,214,255,.85)'], [brisk, '#fff3d6'], [strong, 'rgba(109,10,30,.85)']]) { ctx.strokeStyle = ink; ctx.stroke(path); }
   }
 }

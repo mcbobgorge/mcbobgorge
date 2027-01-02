@@ -4,7 +4,7 @@
 
 import { MODELS, Series, cellAt, foresee, forgive, hourCost, hoursOf, keepHour, latSpanOf, news, readHour, sizeUp, timeline } from './data.js';
 import { spared, thrifty } from './net.js';
-import { LAYERS, paint } from './scales.js';
+import { LAYERS } from './scales.js';
 
 const HOUR = 3600e3, DAY = 24 * HOUR;
 const phone = matchMedia('(max-width: 800px)').matches;
@@ -16,6 +16,7 @@ const PATH = phone ? 3 : 2, WORTH = phone ? 4e6 : 12e6, SPARE_MOVED = phone ? 6e
 const SOON = phone ? 1e6 : 2e6, STAY = 3500; // so much of the rest at once, and more when the view has stayed for so many milliseconds
 const DEAR = 5e5, DEAR_MOVED = phone ? 5e5 : 8e6; // the most for all hours of another layer, before and after that
 const HEAVY = 300e3; // from this size on, a single hour is worth a stand-in while it loads
+const STROKE = phone ? 7 : 8; // the room for one brush stroke, in screen pixels
 const CHOICE = phone ? 400e3 : 2e6; // the most to download per variable for each entry of a menu
 
 /** The two hours around a time in a list, and how far it is from one to the other. */
@@ -161,11 +162,7 @@ export class Field {
     const { layer, level, view, w, h } = scene, last = this.shown;
     this.shown = { layer, level, view, w, h, a, b, f, run: from.run, t: this.want.t, ready };
     if (last && last.a === a && last.b === b && last.f === f && last.view === view) return;
-    this.overlay.draw(view, w, h, (ctx) => {
-      if (this.image?.width !== w || this.image?.height !== h) this.image = ctx.createImageData(w, h);
-      paint(new Uint32Array(this.image.data.buffer), layer, a, b, f);
-      ctx.putImageData(this.image, 0, 0);
-    });
+    this.overlay.show({ layer, level, view, w, h, a, b, f, stroke: STROKE, rush: this.want.playing || this.want.quick });
     this.onPaint(this.shown);
   }
 
