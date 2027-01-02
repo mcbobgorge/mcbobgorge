@@ -11,16 +11,19 @@ by which a phone notices a new version. With an old list, phones keep the versio
 
 | File | What it does |
 |---|---|
-| `index.html`, `style.css` | The page |
+| `index.html`, `style.css` | The page, with the drawings on its buttons |
+| `art/`, `fonts/` | The other drawings, and the page's own lettering. `tools/weather/` makes them all |
 | `js/app.js` | Starts the page and connects everything else |
 | `js/net.js` | Requests: the most urgent first, many small ones side by side, again when a reply does not come |
 | `js/files.js` | Downloads and keeps only the needed pieces of a forecast file |
 | `js/data.js`, `js/grids.js` | Models, runs and hours; turn those pieces into a map |
-| `js/field.js`, `js/overlay.js`, `js/particles.js`, `js/scales.js` | Forecast layers and what to load ahead, wind lines, colours and units |
+| `js/field.js`, `js/scales.js` | Forecast layers and what to load ahead, colours and units |
+| `js/overlay.js`, `js/particles.js` | Paint a layer on the map in strokes, and the moving wind lines |
 | `js/loops.js` | Radar and satellite loops |
-| `js/strip.js`, `js/clock.js` | The timeline, and hours in a place's own time zone |
+| `js/strip.js`, `js/sky.js`, `js/clock.js` | The timeline, the sky behind it, and hours in a place's own time zone |
 | `js/place.js`, `js/panel.js` | One place's forecast, model comparison, accuracy, warnings, waves and tide |
-| `js/mapstyle.js` | The base map |
+| `js/menu.js`, `js/calendar.js` | Menus, hints and a calendar of its own |
+| `js/mapstyle.js`, `js/brush.js` | The base map, and its sea and land |
 | `sw.js`, `manifest.webmanifest`, `icons/` | Home screen install, and a saved copy that opens at once and without a signal |
 | `data/tide-stations.json` | NOAA tide prediction stations: `[id, name, lat, lon]` |
 | `vendor/` | MapLibre GL JS 6.23.1 (BSD-3) and Open-Meteo's file reader (MIT), unmodified |
@@ -42,6 +45,20 @@ by which a phone notices a new version. With an old list, phones keep the versio
 - The last maps and forecasts are kept on the device and shown until newer ones are in.
 - The saved copy of the page is checked against `files.json`. A changed file is fetched while the
   page is open, and the page switches to the new version as a whole.
+
+## The look
+
+The page is a painted house at night, after the cholets of El Alto: the map is its big window, the
+timeline a panorama of the days to come beside its tower. Everything is drawn for it, from the letters
+to the menus. Three rules keep it usable and quick:
+
+- Dark glass is for what can be read or pressed, gold for what is chosen. Nothing decorative moves
+  before the answer is on screen, and dusk falls on the house a moment after the map has changed.
+- A map picture is painted once, onto a sheet that then slides along with the map (`js/overlay.js`).
+  While the forecast plays, pictures are painted a little coarser.
+- The table has thousands of cells. Its icons are cell backgrounds, its arrows letters, its colours
+  are written out in `style.css`, without variables, and a line of text is exactly as tall as its row.
+  Each of these saves time at every change.
 
 ## Where the data comes from
 

@@ -24,17 +24,22 @@ export function el(tag, props = {}, ...children) {
 
 const linear = (c) => (c / 255 <= 0.04045 ? c / 3294.6 : ((c / 255 + 0.055) / 1.055) ** 2.4);
 
-/** A table cell in the map's own colours, with whichever ink reads better on it. */
+/** A table cell in the map's own colours, with whichever ink reads better on it: these two have a contrast of 4.5 or more on any colour. */
 function tinted(ramp, value, html, cls) {
-  const [r, g, b, a] = ramp.at(value), on = (c) => Math.round(c * a / 255 + 255 - a);
-  const light = 0.2126 * linear(on(r)) + 0.7152 * linear(on(g)) + 0.0722 * linear(on(b)) > 0.19;
-  return `<td class="${cls}" style="background:rgb(${on(r)},${on(g)},${on(b)});color:${light ? '#111' : '#fff'}">${html}</td>`;
+  const [r, g, b] = ramp.at(value), light = 0.2126 * linear(r) + 0.7152 * linear(g) + 0.0722 * linear(b) > 0.1832;
+  return `<td class="${cls}" style="background:rgb(${r},${g},${b});color:${light ? '#06031a' : '#fff'}">${html}</td>`;
 }
 
 const pause = (ms) => new Promise((resolve) => { setTimeout(resolve, ms); });
 
 const icon = (name) => `<svg class="icon" aria-hidden="true"><use href="#${name}"/></svg>`;
-const arrow = (from) => `<svg class="arrow" style="transform:rotate(${Math.round(from + 180)}deg)" aria-hidden="true"><use href="#i-arrow"/></svg>`;
+const arrow = (from) => `<i class="arrow" style="transform:rotate(${Math.round(from + 180)}deg)" aria-hidden="true">\u2191</i>`; // a letter in our own font
+
+// The weather signs once more as pictures for table cells. There are hundreds of them, and this way each one comes without any elements.
+document.head.append(el('style', { textContent: [...document.querySelectorAll('symbol[stroke]')].map((sign) => {
+  const svg = sign.outerHTML.replace('<symbol', '<svg xmlns="http://www.w3.org/2000/svg"').replace('</symbol', '</svg').replace('0 0 24 24', '-2 -2 28 28');
+  return `.sky .${sign.id}{background-image:url("data:image/svg+xml,${encodeURIComponent(svg)}")}`;
+}).join('\n') }));
 
 /** WMO weather codes, as Open-Meteo sends them. */
 function sky(code, day) {
@@ -102,7 +107,7 @@ export class Panel {
       if (failed !== Boolean(place.noAlerts)) { place.noAlerts = failed; this.draw(); }
     });
     waves(lat, lon).then(async (sea) => {
-      const tide = await tides(lat, lon).catch(() => null);
+      const tide = await tides(lat, lon).catch(() => undefined); // null: no station near; undefined: no answer
       await ready;
       if (!here() || !(sea || tide)) return;
       Object.assign(place, { sea, tide });
@@ -160,8 +165,8 @@ export class Panel {
   }
 
   draw() {
+    if (!this.place) return; // without one, the strip has nothing of ours in it
     this.app.redrawStrip();
-    if (!this.place) return;
     this.drawBelow();
     if (!this.data) return;
     const { data, app } = this, size = UNITS.size[app.units.size];
@@ -194,7 +199,7 @@ export class Panel {
     $('days').replaceChildren(...[...days.values()].filter((d) => d.n > 11).map((d) => {
       const wet = d.snow >= 0.5 ? `${size.snowOf(d.snow).toFixed(size.snow === 'in' ? 1 : 0)} ${size.snow} snow` : size.rainOf(d.rain) >= (size.rain === 'in' ? 0.01 : 0.2) ? `${size.rainOf(d.rain).toFixed(size.rain === 'in' ? 2 : 1)} ${size.rain}` : '';
       const [glyph, words] = sky(d.code, 1), hi = Math.round(temp.of(d.hi)), lo = Math.round(temp.of(d.lo));
-      const chip = el('button', { type: 'button', title: words, 'aria-label': `${app.clock.date(d.t)}: ${words}, high ${hi}, low ${lo}${wet ? `, ${wet}` : ''}` });
+      const chip = el('button', { type: 'button', 'data-tip': words, 'aria-label': `${app.clock.date(d.t)}: ${words}, high ${hi}, low ${lo}${wet ? `, ${wet}` : ''}` });
       chip.dataset.key = d.key;
       chip.innerHTML = `<b>${app.clock.day(d.t)} ${+d.key.slice(8)}</b>${icon(glyph)}<span>${hi}° <i>${lo}°</i></span><small>${wet}</small>`;
       chip.onclick = () => app.goToDay(d.t);
@@ -210,7 +215,6 @@ export class Panel {
     const { data, app } = this, i0 = data.time.indexOf(app.start);
     const sun = data.sun, clock = app.clock;
     const base = {
-      night: (i) => { const day = data.models[this.model].day[i0 + i]; return day === 0; },
       dayNote: (t) => {
         const s = sun.find((x) => clock.parts(x.up).key === clock.parts(t).key);
         return s && s.up > 0 ? `Sun ${clock.minute(s.up)} to ${clock.minute(s.down)}` : '';
@@ -231,7 +235,7 @@ export class Panel {
       return v >= (inches ? 0.005 : 0.05) ? v.toFixed(inches ? 2 : 1) : '';
     };
     const rows = [
-      { name: '<span class="sr">Sky</span>', cls: 'sky', cell: (i, c) => { const [g, words] = sky(m.code[i0 + i], m.day[i0 + i]); return m.code[i0 + i] === null ? none(c) : `<td class="${c}" title="${words}">${icon(g)}<span class="sr">${words}</span></td>`; } },
+      { name: '<span class="sr">Sky</span>', cls: 'sky', cell: (i, c) => { const [g, words] = sky(m.code[i0 + i], m.day[i0 + i]); return m.code[i0 + i] === null ? none(c) : `<td class="${g}${c}" data-tip="${words}"><span class="sr">${words}</span></td>`; } },
       { name: `Temp <i>${temp.label}</i>`, cls: 'temp', cell: (i, c) => { const v = m.temp[i0 + i]; return v === null ? none(c) : tinted(LAYERS.temp.ramp, v, `${round(temp.of(v))}°`, c); } },
       { name: 'Feels', cls: 'feels', cell: (i, c) => { const v = m.feels[i0 + i]; return v === null ? none(c) : `<td class="${c}">${round(temp.of(v))}°</td>`; } },
       {
@@ -358,7 +362,7 @@ export class Panel {
       const readout = el('ul', { class: 'readout' }, ...(this.lines ?? []).map((s) => {
         const value = el('b');
         s.show = (t) => { const v = s.values[Math.round((t - app.start) / HOUR)]; value.textContent = v === null || v === undefined ? '–' : `${v.toFixed(this.digits)}${this.field === 'temp' ? '°' : ''}`; };
-        const toggle = el('button', { type: 'button', 'aria-pressed': !this.hidden.has(s.id), title: `Show or hide ${s.name}`, onclick: () => { this.hidden[this.hidden.has(s.id) ? 'delete' : 'add'](s.id); this.draw(); } },
+        const toggle = el('button', { type: 'button', 'aria-pressed': !this.hidden.has(s.id), 'data-tip': `Show or hide ${s.name}`, onclick: () => { this.hidden[this.hidden.has(s.id) ? 'delete' : 'add'](s.id); this.draw(); } },
           el('i', { style: `background:${s.colour}` }), el('span', {}, s.name), value);
         return el('li', {}, toggle);
       }));
@@ -375,7 +379,7 @@ export class Panel {
       const water = sea?.water.find((x) => x !== null);
       if (water !== undefined) bits.push(`Water ${Math.round(temp.of(water))}${temp.label}.`);
       if (tide) bits.push(`Tide at ${tide.name}, ${this.far(tide.km)} away.`);
-      else bits.push(`No NOAA tide station within ${units.size === 'US' ? '25 miles' : '40 km'}.`);
+      else bits.push(tide === null ? `No NOAA tide station within ${units.size === 'US' ? '25 miles' : '40 km'}.` : 'Tide times did not load.');
       if (sea) bits.push('Waves are for open water; a sheltered beach sees less.');
       box.replaceChildren(el('p', { class: 'fine' }, bits.join(' ')));
     }

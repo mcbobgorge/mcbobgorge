@@ -63,37 +63,37 @@ class Ramp {
 const MPH = 0.44704, FT = 0.3048;
 const fromF = (f) => (f - 32) * 5 / 9;
 
-// Paper-white when nothing is happening, darker as it matters more.
+// A night sea when nothing is happening, then hotter and brighter as it matters more: cobalt, violet, pink, orange, gold, cream.
 const wind = new Ramp([
-  [0, '#fafbfc'], [5 * MPH, '#e3edf5'], [10 * MPH, '#c0d8ea'], [15 * MPH, '#94bcdc'], [20 * MPH, '#659ccc'],
-  [25 * MPH, '#457fbb'], [30 * MPH, '#3f63a9'], [40 * MPH, '#4e4498'], [50 * MPH, '#6b2f8a'], [60 * MPH, '#8a2170'],
-  [75 * MPH, '#a01a4e'], [100 * MPH, '#5c0d28'], [150 * MPH, '#e0963a'], [200 * MPH, '#fbeab0'],
+  [0, '#0a1147'], [5 * MPH, '#122c94'], [10 * MPH, '#1f55dc'], [15 * MPH, '#5a5cf0'], [20 * MPH, '#9a45dc'],
+  [25 * MPH, '#d8349c'], [30 * MPH, '#f7455f'], [40 * MPH, '#ff7a24'], [50 * MPH, '#ffb52b'], [60 * MPH, '#ffe15c'],
+  [75 * MPH, '#fff6d6'], [100 * MPH, '#9df2dc'], [130 * MPH, '#26c9c2'], [165 * MPH, '#0d8f8a'], [200 * MPH, '#0b5a4a'],
 ]);
-// Blues below freezing, warm colours above it: the freezing line is the edge you can see.
+// Blues below freezing, greens above it: the freezing line is the edge you can see.
 const temp = new Ramp([
-  [fromF(-30), '#2f1a5c'], [fromF(-10), '#4d3f98'], [fromF(10), '#5272bf'], [fromF(22), '#83abdd'], [fromF(31.9), '#cfe2f3'],
-  [fromF(32.1), '#eff1e4'], [fromF(42), '#f3ecc0'], [fromF(55), '#f5da8e'], [fromF(65), '#f5c062'], [fromF(75), '#f09c47'],
-  [fromF(85), '#e2703a'], [fromF(95), '#c93d31'], [fromF(105), '#9b1c2d'], [fromF(120), '#560e20'],
+  [fromF(-30), '#1a0b45'], [fromF(-10), '#3f1f96'], [fromF(10), '#2c46d8'], [fromF(22), '#3f8df0'], [fromF(31.9), '#b4e4ff'],
+  [fromF(32.1), '#157f6b'], [fromF(42), '#3fa548'], [fromF(52), '#a9cc3b'], [fromF(62), '#ffdb3d'], [fromF(74), '#ff9c22'],
+  [fromF(85), '#fb5a26'], [fromF(95), '#dc1f3c'], [fromF(105), '#a30f5e'], [fromF(120), '#4d0846'],
 ]);
 const rain = new Ramp([
-  [0, '#b5dcc000'], [0.08, '#b5dcc000'], [0.25, '#b5dcc0b0'], [1, '#7cc296e6'], [2.5, '#3f9f79f2'], [5, '#207a70f5'],
-  [10, '#17586f'], [20, '#1b3464'], [40, '#38135a'],
+  [0, '#137c8c00'], [0.08, '#137c8c00'], [0.25, '#15899ad0'], [1, '#22c6c4f0'], [2.5, '#8fe06cfa'], [5, '#ffe14a'],
+  [10, '#ff9226'], [20, '#ec2f15'], [40, '#a30f5e'],
 ]);
 const snow = new Ramp([
-  [0, '#dccdee00'], [0.08, '#dccdee00'], [0.25, '#dccdeeb8'], [1, '#bf9fdfe6'], [2.5, '#9869c8f2'], [5, '#7039a5f5'],
-  [10, '#4b1e7a'], [20, '#2c0f4e'],
+  [0, '#7a4ad000'], [0.08, '#7a4ad000'], [0.25, '#7a4ad0d0'], [1, '#b56be8f0'], [2.5, '#ec86dcfa'], [5, '#ffb9e0'],
+  [10, '#ffe6ee'], [20, '#ffffff'],
 ]);
-const cloud = new Ramp([[0, '#8d949d00'], [15, '#8d949d14'], [50, '#8d949d80'], [100, '#737b85e0']]);
+const cloud = new Ramp([[0, '#2a49c800'], [12, '#2a49c830'], [40, '#5672e6b0'], [70, '#b3bcf4e8'], [88, '#f3dca6f5'], [100, '#fff7e2']]);
 const waves = new Ramp([
-  [0, '#eef6f7'], [2 * FT, '#c3e2e6'], [4 * FT, '#8cc8d2'], [6 * FT, '#55a6ba'], [10 * FT, '#317ea2'], [15 * FT, '#2b5488'],
-  [20 * FT, '#3b2f6f'], [30 * FT, '#5a1753'],
+  [0, '#0a1459'], [2 * FT, '#1337ac'], [4 * FT, '#1f66e4'], [6 * FT, '#1f9fe6'], [10 * FT, '#2fdcc4'], [15 * FT, '#ffe056'],
+  [20 * FT, '#ff8a2a'], [30 * FT, '#f5366f'],
 ]);
 const smoke = new Ramp([
-  [0, '#efe3cb00'], [4, '#efe3cb00'], [12, '#ecdcbdb0'], [35, '#d9b483e0'], [55, '#bf8a51'], [125, '#94582f'], [250, '#643420'], [500, '#3a1c14'],
+  [0, '#5b305000'], [4, '#5b305000'], [12, '#5b3050b0'], [35, '#9a3f3ce6'], [55, '#d0562c'], [125, '#ff9429'], [250, '#ffd557'], [500, '#fff6d6'],
 ]);
 export const radar = new Ramp([
-  [0, '#cfe5d400'], [9, '#cfe5d400'], [12, '#cfe5d4c0'], [20, '#92cd9eea'], [28, '#4aa565f5'], [36, '#1f7a43'], [40, '#f1d74c'],
-  [45, '#f0a43a'], [50, '#de572e'], [55, '#b31f2c'], [62, '#7a1257'], [75, '#efe2f4'],
+  [0, '#137c8c00'], [9, '#137c8c00'], [12, '#137c8cd0'], [20, '#22bfbff0'], [28, '#58d68a'], [36, '#b9e24a'], [40, '#ffe14a'],
+  [45, '#ff9f28'], [50, '#fa5a22'], [55, '#dc1f2c'], [62, '#e0389c'], [75, '#fff0fa'],
 ]);
 
 /** Heights the wind map can show, by the air pressure (hPa) found there. */
@@ -104,21 +104,22 @@ const speed = (u) => UNITS.wind[u.wind], heat = (u) => UNITS.temp[u.temp], size 
 /**
  * What each map layer is called, how it is coloured, and how its numbers read:
  * `of` converts to the reader's unit, `say` puts a value into words, `flip`
- * names the setting that the legend's unit button changes.
+ * names the setting that the legend's unit button changes. `lean` says how far a brush stroke
+ * may stray from the true value: by a share of it, and by an amount.
  */
 export const LAYERS = {
-  wind: { name: 'Wind', ramp: wind, range: [0, 60 * MPH], aloft: [0, 160 * MPH], flip: 'wind', unit: (u) => speed(u).label, of: (v, u) => speed(u).of(v), say: (v, u) => `${Math.round(speed(u).of(v))} ${speed(u).label}` },
-  gust: { name: 'Gusts', ramp: wind, range: [0, 60 * MPH], flip: 'wind', unit: (u) => speed(u).label, of: (v, u) => speed(u).of(v), say: (v, u) => `Gusts ${Math.round(speed(u).of(v))} ${speed(u).label}` },
+  wind: { name: 'Wind', ramp: wind, lean: [0.1, 2.2 * MPH], range: [0, 60 * MPH], aloft: [0, 160 * MPH], flip: 'wind', unit: (u) => speed(u).label, of: (v, u) => speed(u).of(v), say: (v, u) => `${Math.round(speed(u).of(v))} ${speed(u).label}` },
+  gust: { name: 'Gusts', ramp: wind, lean: [0.1, 2.2 * MPH], range: [0, 60 * MPH], flip: 'wind', unit: (u) => speed(u).label, of: (v, u) => speed(u).of(v), say: (v, u) => `Gusts ${Math.round(speed(u).of(v))} ${speed(u).label}` },
   rain: {
-    name: 'Rain and snow', ramp: rain, snow, range: [0, 10.16], flip: 'size', unit: (u) => `${size(u).rain} per hour`, of: (v, u) => size(u).rainOf(v),
+    name: 'Rain and snow', ramp: rain, snow, lean: [0.35, 0], range: [0, 10.16], flip: 'size', unit: (u) => `${size(u).rain} per hour`, of: (v, u) => size(u).rainOf(v),
     say: (v, u) => (v < 0.08 ? 'Dry' : `${size(u).rainOf(v).toFixed(size(u).rain === 'in' ? 2 : 1)} ${size(u).rain}/h`),
   },
-  temp: { name: 'Temperature', ramp: temp, range: [fromF(-10), fromF(110)], flip: 'temp', unit: (u) => heat(u).label, of: (v, u) => heat(u).of(v), say: (v, u) => `${Math.round(heat(u).of(v))}°` },
-  cloud: { name: 'Clouds', ramp: cloud, range: [0, 100], unit: () => '% of sky', of: (v) => v, say: (v) => `${Math.round(v)}% cloud` },
-  radar: { name: 'Radar', observed: true, ramp: radar, range: [10, 62], words: [['Light', 18], ['Moderate', 37], ['Heavy', 52]] },
+  temp: { name: 'Temperature', ramp: temp, lean: [0, 2.4], range: [fromF(-10), fromF(110)], flip: 'temp', unit: (u) => heat(u).label, of: (v, u) => heat(u).of(v), say: (v, u) => `${Math.round(heat(u).of(v))}°` },
+  cloud: { name: 'Clouds', ramp: cloud, lean: [0.3, 0], range: [0, 100], unit: () => '% of sky', of: (v) => v, say: (v) => `${Math.round(v)}% cloud` },
+  radar: { name: 'Radar', observed: true, ramp: radar, lean: [0.1, 1.5], range: [10, 62], words: [['Light', 18], ['Moderate', 37], ['Heavy', 52]] },
   satellite: { name: 'Satellite', observed: true },
-  waves: { name: 'Waves', ramp: waves, range: [0, 20 * FT], flip: 'size', unit: (u) => size(u).height, of: (v, u) => size(u).heightOf(v), say: (v, u) => `Waves ${size(u).heightOf(v).toFixed(1)} ${size(u).height}` },
-  smoke: { name: 'Smoke', ramp: smoke, range: [0, 250], unit: () => 'µg/m³ near the ground', of: (v) => v, say: (v) => `${Math.round(v)} µg/m³` },
+  waves: { name: 'Waves', ramp: waves, lean: [0.1, 0.9 * FT], range: [0, 20 * FT], flip: 'size', unit: (u) => size(u).height, of: (v, u) => size(u).heightOf(v), say: (v, u) => `Waves ${size(u).heightOf(v).toFixed(1)} ${size(u).height}` },
+  smoke: { name: 'Smoke', ramp: smoke, lean: [0.35, 0], range: [0, 250], unit: () => 'µg/m³ near the ground', of: (v) => v, say: (v) => `${Math.round(v)} µg/m³` },
 };
 
 /** Round numbers from at or below `lo` to at or above `hi`, in about four steps. */
@@ -127,20 +128,4 @@ export function ticks(lo, hi) {
   const step = [1, 2, 2.5, 5, 10].find((k) => k * power >= rough * 0.999) * power, out = [];
   for (let v = Math.floor(lo / step + 1e-9) * step; v < hi + step - 1e-9; v += step) out.push(+v.toFixed(6));
   return out;
-}
-
-/** Paint numbers into pixels. `b` and `f` blend towards the next hour while playing. */
-export function paint(pixels, layer, a, b, f) {
-  const { ramp, snow: snowRamp } = LAYERS[layer];
-  const { table, min, scale } = ramp;
-  const va = a.value, vb = b?.value, sa = a.snow, sb = b?.snow;
-  for (let i = 0; i < pixels.length; i++) {
-    let v = va[i];
-    if (vb) v += (vb[i] - v) * f;
-    if (v !== v) { pixels[i] = 0; continue; }
-    let use = table, lo = min, k = scale;
-    if (sa && (sb && f > 0.5 ? sb[i] : sa[i]) > 0.5) { use = snowRamp.table; lo = snowRamp.min; k = snowRamp.scale; }
-    const n = (v - lo) * k;
-    pixels[i] = use[n < 0 ? 0 : n > 1023 ? 1023 : n | 0];
-  }
 }

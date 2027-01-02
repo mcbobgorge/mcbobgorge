@@ -3,7 +3,6 @@
 
 import { latOf, lonOf } from './grids.js';
 import { getJson, getText, insist, thrifty } from './net.js';
-import { radar as colours } from './scales.js';
 
 const MIN = 60e3, HOUR = 60 * MIN;
 const iso = (t) => new Date(t).toISOString().slice(0, 19) + 'Z';
@@ -41,8 +40,6 @@ const RAINVIEWER = table(unpack(
   '9288719e9375aa9e79b6a97ec2b482cec087d2c48bd6c88fdacc93ded09788ddee6cd1eb51c5e836bae51baee200a3e0009ad50091ca0088bf007fb4' +
   '0077aa0070a300699c006295005b8e005588005180004e78004a70004768ffee00ffe000ffd200ffc500ffb700ffaa00ff9f00ff9500ff8b00ff8100' +
   'ff4400f23600e62800d91b00cd0d00c10000a800008f00007600005d0000ffaaffff9fffff95ffff8bffff81ffff77ffff6cffff62ffff58ffff4eff'), 5, 1);
-
-const PALETTE = Uint32Array.from({ length: 256 }, (_, i) => (i ? colours.pack((i - 1) / 2) : 0));
 
 function decode(image, source) {
   const pixels = new Uint32Array(image.data.buffer), out = new Uint8Array(pixels.length), known = new Map(source);
@@ -364,19 +361,11 @@ export class Loop {
   }
 
   async draw(frame) {
-    const { view, w, h } = this.q;
+    const { layer, view, w, h } = this.q;
     if (this.drawn === frame) return;
     this.drawn = frame;
-    if (this.plan.photo) {
-      const bitmap = await createImageBitmap(frame.data);
-      if (this.drawn === frame) this.overlay.draw(view, w, h, (ctx) => ctx.drawImage(bitmap, 0, 0, w, h));
-      bitmap.close();
-      return;
-    }
-    this.overlay.draw(view, w, h, (ctx) => {
-      const image = ctx.createImageData(w, h), out = new Uint32Array(image.data.buffer);
-      for (let i = 0; i < out.length; i++) out[i] = PALETTE[frame.data[i]];
-      ctx.putImageData(image, 0, 0);
-    });
+    if (!this.plan.photo) return this.overlay.show({ layer, view, w, h, codes: frame.data, stroke: 5.5 });
+    const photo = await createImageBitmap(frame.data);
+    if (this.drawn === frame) this.overlay.show({ layer, view, w, h, photo, stroke: 5.5 }); else photo.close();
   }
 }

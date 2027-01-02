@@ -2,6 +2,7 @@
 // place's forecast table. Whatever sits at the needle is the hour on the map.
 
 import { HOUR } from './clock.js';
+import { panorama, sun } from './sky.js';
 
 export const GUTTER = 70; // px, the column of row names; the needle stands just right of it
 const still = matchMedia('(prefers-reduced-motion: reduce)');
@@ -45,9 +46,10 @@ export class Strip {
   /**
    * `px` is the width of an hour, `group` how many hours share a label, `rows`
    * the table under them: { name, cls, cell(i) } per hour (or per group) or
-   * { name, cls, chart } for something drawn across the whole strip.
+   * { name, cls, chart } for something drawn across the whole strip. `at` is
+   * the spot whose sky lies behind the hours.
    */
-  render({ start, end, px, group, clock, rows = [], night, dayNote }) {
+  render({ start, end, px, group, clock, rows = [], dayNote, at }) {
     const keep = this.time ?? start;
     const n = Math.max(1, Math.round((end - start) / HOUR) + 1);
     const hours = Array.from({ length: n }, (_, i) => clock.parts(start + i * HOUR));
@@ -57,7 +59,6 @@ export class Strip {
     };
     const days = runs((i) => hours[i].key !== hours[i - 1].key);
     const groups = runs((i) => hours[i].h % group === 0 && hours[i].h !== hours[i - 1].h);
-    const dark = (i) => (night?.(i) ? ' night' : '');
     const midnight = (i) => (i && hours[i].h === 0 ? ' midnight' : '');
     const plain = rows.length === 0;
     const hourName = (t) => (clock.whole ? clock.hour(t).replace(' ', '\u2009') : clock.hour(t).replace(/\s([AP])M/, (_, half) => half.toLowerCase())); // 3 PM, or a narrower 3:30p
@@ -68,22 +69,44 @@ export class Strip {
       html.push(`<th colspan="${len}" class="${midnight(i)}">${room > 34 ? `<span>${room > 86 ? clock.date(t) : clock.day(t)}${room > 230 && dayNote ? `<i>${dayNote(t)}</i>` : ''}</span>` : ''}</th>`);
     }
     html.push('</tr><tr class="hours"><td class="gutter"></td>');
-    for (const [i, len] of groups) html.push(`<th colspan="${len}" scope="col" class="${dark(i)}${midnight(i)}">${len * px > 30 ? hourName(start + i * HOUR) : ''}</th>`);
+    for (const [i, len] of groups) html.push(`<th colspan="${len}" scope="col" class="${midnight(i)}">${len * px > 30 ? hourName(start + i * HOUR) : ''}</th>`);
     html.push('</tr></thead><tbody>');
     for (const row of rows) {
       html.push(`<tr class="${row.cls}"><th scope="row" class="gutter">${row.name}</th>`);
       if (row.chart) html.push(`<td colspan="${n}" class="chart">${row.chart}</td>`);
-      else for (const [i, len] of group === 1 ? hours.map((_, k) => [k, 1]) : groups) html.push(row.cell(i, dark(i) + midnight(i), len));
+      else for (const [i, len] of group === 1 ? hours.map((_, k) => [k, 1]) : groups) html.push(row.cell(i, midnight(i), len));
       html.push('</tr>');
     }
     html.push('</tbody></table>');
     Object.assign(this, { start, end: start + (n - 1) * HOUR, px, clock });
     this.scroller.innerHTML = `<div class="track" style="width:calc(100% + ${(n - 1) * px}px)">${html.join('')}</div>`;
+    const middle = plain || rows[0].chart ? 0 : px / 2, x = (t) => GUTTER + middle + (t - start) / HOUR * px; // a column stands for the hour in its middle
+    this.scene = { start, end: this.end, x, px, scenic: plain };
+    this.paintSky(at);
     this.root.classList.toggle('plain', plain);
+    this.root.classList.toggle('tower', plain || rows[0].cls === 'sky'); // there is room for one beside the sky
     this.root.classList.toggle('lines', group > 1);
     this.root.style.setProperty('--px', `${px}px`);
     this.labels = group > 1 && !plain ? [...this.scroller.querySelectorAll('.hours th')].map((th, k) => [groups[k][0] * px, th]) : [];
+    this.notes = [...this.scroller.querySelectorAll('.days i')].map((note) => { const [i, len] = days[note.closest('th').cellIndex - 1]; return [(i + len) * px, note]; });
     this.seek(keep);
+  }
+
+  /** Put the sky of this spot behind the hours. Another table over the same hours keeps the one that is there. */
+  paintSky(at) {
+    const { start, end, x, px, scenic } = this.scene, sky = [start, end, x(start), px, scenic, at.lat, at.lon].join();
+    const same = this.sky?.dataset.of === sky;
+    if (!same) { this.sky?.remove(); this.sky = panorama({ ...this.scene, ...at }); this.sky.dataset.of = sky; }
+    this.spot = at;
+    this.scroller.firstChild.prepend(this.sky);
+    if (!same) this.sky.paint();
+  }
+
+  /** The map has moved: show when it is day there, if that changed enough to see. */
+  shine(at) {
+    if (!this.scene) return;
+    const was = sun(this.start, this.spot.lat, this.spot.lon), is = sun(this.start, at.lat, at.lon);
+    if (Math.max(Math.abs(was.up - is.up), Math.abs(was.down - is.down)) > 0.3 * HOUR) this.paintSky(at);
   }
 
   /** The hour at the needle. */
@@ -100,10 +123,11 @@ export class Strip {
     this.trim();
   }
 
-  /** Drop the hour label that is sliding under the row names, where "12 PM" would read "2 PM". */
+  /** Drop the hour label that is sliding under the row names, where "12 PM" would read "2 PM", and a day's note when there is no room left for it. */
   trim() {
     const left = this.scroller.scrollLeft;
     for (const [x, th] of this.labels) th.classList.toggle('past', x < left - 1);
+    for (const [x, note] of this.notes) note.classList.toggle('past', x - left < 262);
   }
 
   /** Glide to a time as if the reader had scrolled there. */

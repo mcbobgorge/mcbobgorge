@@ -26,12 +26,12 @@ export function distance(lat1, lon1, lat2, lon2) {
 
 /** The models a place can be compared in. Each keeps its colour everywhere. */
 export const POINT_MODELS = [
-  { id: 'ecmwf', api: 'ecmwf_ifs', name: 'ECMWF', colour: '#257de0' },
-  { id: 'nbm', api: 'ncep_nbm_conus', name: 'NWS blend', colour: '#f47230' },
-  { id: 'hrrr', api: 'gfs_hrrr', name: 'HRRR', colour: '#00b894' },
-  { id: 'gfs', api: 'gfs_global', name: 'GFS', colour: '#f2a600' },
-  { id: 'icon', api: 'icon_seamless', name: 'ICON', colour: '#ee7fac' },
-  { id: 'aifs', api: 'ecmwf_aifs025_single', name: 'ECMWF AI', colour: '#008a17' },
+  { id: 'ecmwf', api: 'ecmwf_ifs', name: 'ECMWF', colour: '#c59510' },
+  { id: 'nbm', api: 'ncep_nbm_conus', name: 'NWS blend', colour: '#0298e1' },
+  { id: 'hrrr', api: 'gfs_hrrr', name: 'HRRR', colour: '#fc4299' },
+  { id: 'gfs', api: 'gfs_global', name: 'GFS', colour: '#16915c' },
+  { id: 'icon', api: 'icon_seamless', name: 'ICON', colour: '#9533fc' },
+  { id: 'aifs', api: 'ecmwf_aifs025_single', name: 'ECMWF AI', colour: '#da4a11' },
 ];
 
 const FIELDS = {
